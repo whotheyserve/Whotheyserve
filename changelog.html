@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who They Serve · Methodology Changelog</title>
+<meta name="description" content="Public record of every methodology change to the Who They Serve political accountability index. Versioned, dated, and explained.">
+<meta property="og:title" content="Who They Serve · Methodology Changelog">
+<meta property="og:description" content="Every change to the rubric, dated and explained. Published transparency.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111418;
+  --text: #3a3f48;
+  --text-light: #6a7078;
+  --paper: #fafaf7;
+  --paper2: #f4f3ee;
+  --line: #d8d5cc;
+  --line-soft: #e8e5dc;
+  --accent: #2c5aa0;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(250, 250, 247, 0.92);
+}
+.logo { display: flex; align-items: baseline; gap: 0.5rem; }
+.logo-mark {
+  font-family: var(--serif); font-weight: 900; font-size: 1.4rem;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.logo-mark em { font-style: italic; font-weight: 500; color: var(--accent); }
+.logo-sub {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-light);
+}
+nav { display: flex; gap: 1.5rem; align-items: center; }
+nav a {
+  font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+  color: var(--text); text-decoration: none;
+}
+nav a:hover { color: var(--ink); }
+
+.hero {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 0.65rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.75rem;
+}
+.hero-title {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;
+  color: var(--ink); letter-spacing: -0.025em; margin-bottom: 1rem;
+}
+.hero-lede {
+  font-size: 1.05rem; color: var(--text); line-height: 1.7;
+}
+.hero-lede strong { color: var(--ink); font-weight: 600; }
+
+.current-version {
+  max-width: 800px; margin: 2rem auto 0;
+  padding: 1.5rem 2rem;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.current-label {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.current-version-num {
+  font-family: var(--serif); font-size: 1.6rem;
+  font-weight: 600; color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.current-meta {
+  font-family: var(--mono); font-size: 0.7rem;
+  letter-spacing: 0.05em; color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+.changelog-entry {
+  border-left: 2px solid var(--line);
+  padding: 0 0 2.5rem 1.5rem;
+  position: relative;
+  margin-left: 1rem;
+}
+.changelog-entry::before {
+  content: '';
+  position: absolute;
+  left: -7px; top: 0;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+}
+
+.entry-version {
+  font-family: var(--serif); font-size: 1.4rem;
+  font-weight: 600; color: var(--ink);
+  letter-spacing: -0.01em; margin-bottom: 0.25rem;
+}
+.entry-date {
+  font-family: var(--mono); font-size: 0.62rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  margin-bottom: 1rem;
+}
+.entry-summary {
+  font-family: var(--serif); font-size: 1rem;
+  font-weight: 600; color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.entry-changes {
+  list-style: none;
+  padding: 0;
+}
+.entry-changes li {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.entry-changes li::before {
+  content: '→';
+  color: var(--accent);
+  flex-shrink: 0;
+  font-weight: 600;
+  margin-top: 0.05rem;
+}
+.entry-changes strong { color: var(--ink); font-weight: 600; }
+
+.change-tag {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.55rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+.tag-add { background: rgba(58,122,79,0.12); color: #3a7a4f; }
+.tag-update { background: rgba(44,90,160,0.12); color: var(--accent); }
+.tag-fix { background: rgba(176,96,16,0.12); color: #b06010; }
+.tag-launch { background: var(--ink); color: var(--paper); }
+
+.principles-box {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 3rem;
+}
+.principles-title {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.principles-text {
+  font-size: 0.92rem; line-height: 1.7;
+  color: var(--text);
+}
+.principles-text strong { color: var(--ink); font-weight: 600; }
+
+footer {
+  background: var(--ink);
+  color: rgba(250, 250, 247, 0.65);
+  padding: 2rem;
+  margin-top: 3rem;
+}
+.footer-inner {
+  max-width: 800px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.footer-logo {
+  font-family: var(--serif); font-weight: 600;
+  font-size: 1rem; color: var(--paper);
+}
+.footer-logo em { font-style: italic; font-weight: 400; color: rgba(250,250,247,0.7); }
+.footer-meta {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.04em; color: rgba(250,250,247,0.4);
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  nav { gap: 1rem; }
+  .logo-sub { display: none; }
+  header { padding: 0.85rem 1.25rem; }
+  .hero, .content, .current-version { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-meta { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-mark">Who They <em>Serve</em></span>
+    <span class="logo-sub">Methodology Changelog</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="politicians.html">Database</a>
+    <a href="senate-2026.html">2026 Senate</a>
+    <a href="map.html">Map</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Public Record of Methodology Changes</div>
+  <h1 class="hero-title">Every rubric change. Dated. Explained.</h1>
+  <p class="hero-lede">
+    The trustworthiness of any rating system depends on whether its methodology can change quietly. <strong>Ours cannot.</strong> Every change to the Who They Serve rubric — every weight adjustment, every new criterion, every severity threshold — is documented here with date, rationale, and which scores were affected. If a politician's score changes, this page tells you whether their record changed or whether the rubric did.
+  </p>
+</section>
+
+<div class="current-version">
+  <div>
+    <div class="current-label">Current Version</div>
+    <div class="current-version-num">Methodology v1.0</div>
+    <div class="current-meta">Released April 21, 2026 · Initial public launch</div>
+  </div>
+</div>
+
+<main class="content">
+
+  <div class="principles-box">
+    <div class="principles-title">Versioning Principles</div>
+    <div class="principles-text">
+      <strong>Major versions</strong> (v1.0, v2.0) indicate structural changes — new metrics added, formula reweighting, or new evaluation categories. <strong>Minor versions</strong> (v1.1, v1.2) indicate refinements within existing categories. <strong>Patches</strong> (v1.0.1) indicate corrections to specific scores or sources without methodology changes.<br><br>
+      All version changes are publicly disclosed within 7 days of taking effect. <strong>Major versions</strong> include a 14-day public comment period before deployment.
+    </div>
+  </div>
+
+  <!-- v1.0 ─────────────────────────────────────────────── -->
+  <div class="changelog-entry">
+    <div class="entry-version">v1.0 · Initial public launch</div>
+    <div class="entry-date">April 21, 2026</div>
+    <div class="entry-summary">First public release of the Who They Serve political accountability index.</div>
+    <ul class="entry-changes">
+      <li><span class="change-tag tag-launch">Launch</span> Trustworthiness Rating formula established: Trust = (Accountability × 0.65) + ((100 − Hypocrisy) × 0.35).</li>
+      <li><span class="change-tag tag-launch">Launch</span> Five Accountability Score criteria deployed with fixed weights: Integrity 25% · Financial Disclosure 20% · Donor Transparency 20% · Civic Engagement 20% · Media Sentiment 15%.</li>
+      <li><span class="change-tag tag-launch">Launch</span> Hypocrisy Index severity thresholds set: High = 30 points, Medium = 18 points, Low = 8 points per documented contradiction.</li>
+      <li><span class="change-tag tag-launch">Launch</span> Eight tracked issue areas selected based on AP-NORC and Gallup polling of top 2026 voter concerns: Taxes & Working Families, Healthcare, Workers' Rights, Climate, Abortion, Immigration, Guns, Democracy & Voting.</li>
+      <li><span class="change-tag tag-launch">Launch</span> "Who Actually Benefits" economic-direction tag introduced with four tiers: Low-Income, Working-Class, Mixed, Wealthier.</li>
+      <li><span class="change-tag tag-launch">Launch</span> Letter grading scale established: A (85+), B (72–84), C (58–71), D (44–57), F (below 44).</li>
+      <li><span class="change-tag tag-launch">Launch</span> Lower Confidence flag introduced for candidates with limited public records (typically less than 2 years of voting history).</li>
+      <li><span class="change-tag tag-launch">Launch</span> Initial cohort of 16 politicians evaluated with full profiles. Partial evaluations completed for 70+ additional 2026 Senate candidates.</li>
+    </ul>
+  </div>
+
+  <!-- Future entries placeholder -->
+  <div class="principles-box" style="margin-top: 3rem; border-left: 4px solid var(--line); border-color: var(--line);">
+    <div class="principles-title">Future Changes</div>
+    <div class="principles-text">
+      All future methodology changes will appear above this notice in reverse chronological order. <strong>Subscribers to our quarterly transparency report receive advance notice of pending changes.</strong> Reader feedback on methodology can be submitted to <span style="font-family: var(--mono); font-size: 0.85rem; color: var(--ink);">methodology@whotheyserve.org</span> for consideration in future versions.
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Who They <em>Serve</em></div>
+    <div class="footer-meta">
+      Methodology v1.0 · Last updated April 2026<br>
+      An independent civic research project. No political funding.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

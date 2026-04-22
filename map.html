@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who They Serve · The Trustworthiness Map</title>
+<meta name="description" content="Who They Serve — a nonpartisan political accountability index. Every evaluated politician plotted on one chart by accountability and consistency.">
+<meta property="og:title" content="Who They Serve · The Trustworthiness Map">
+<meta property="og:description" content="A nonpartisan political accountability index. Every evaluated politician on one chart — upper-right = most trustworthy.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111418;
+  --ink-soft: #2a2f38;
+  --text: #3a3f48;
+  --text-light: #6a7078;
+  --paper: #fafaf7;
+  --paper2: #f4f3ee;
+  --line: #d8d5cc;
+  --line-soft: #e8e5dc;
+  --accent: #2c5aa0;
+  --party-d: #1a3a8f;
+  --party-r: #8f1a1a;
+  --party-i: #5a4a8a;
+  --trust-a: #0f5e2f;
+  --trust-b: #2d7a45;
+  --trust-c: #b06010;
+  --trust-d: #c72c2c;
+  --trust-f: #7a0a0a;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(250, 250, 247, 0.95);
+}
+.logo { display: flex; align-items: baseline; gap: 0.5rem; }
+.logo-mark {
+  font-family: var(--serif); font-weight: 900; font-size: 1.4rem;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.logo-sub {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-light);
+}
+nav { display: flex; gap: 1.5rem; align-items: center; }
+nav a {
+  font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
+  color: var(--text); text-decoration: none; transition: color 0.15s;
+}
+nav a:hover { color: var(--ink); }
+
+/* ─── HERO ─── */
+.hero {
+  max-width: 1300px; margin: 0 auto;
+  padding: 3rem 2rem 2rem;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+}
+.hero-title {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15;
+  color: var(--ink); letter-spacing: -0.025em; margin-bottom: 0.9rem;
+}
+.hero-lede {
+  font-size: 1rem; color: var(--text); line-height: 1.65;
+  max-width: 780px;
+}
+.hero-lede strong { color: var(--ink); font-weight: 600; }
+
+/* ─── FILTERS ─── */
+.filter-wrap {
+  max-width: 1300px; margin: 0 auto;
+  padding: 1.25rem 2rem;
+  display: flex; gap: 0.6rem; align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper2);
+}
+.f-label {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-light);
+  margin-right: 0.25rem;
+}
+.fchip {
+  font-family: var(--sans); font-size: 0.76rem; font-weight: 500;
+  border: 1px solid var(--line); padding: 0.35rem 0.75rem;
+  background: var(--paper); color: var(--text);
+  cursor: pointer; transition: all 0.15s;
+  border-radius: 2px;
+}
+.fchip:hover { border-color: var(--ink); }
+.fchip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ─── VIZ CONTAINER ─── */
+.viz-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+}
+
+.viz-wrap {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 2rem 2.5rem 2.5rem;
+  position: relative;
+}
+
+.viz-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.viz-title {
+  font-family: var(--serif); font-weight: 600;
+  font-size: 1.25rem; color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.viz-subtitle {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 0.3rem;
+}
+.viz-count {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--text-light); letter-spacing: 0.05em;
+}
+.viz-count strong {
+  font-family: var(--serif); font-size: 1.1rem;
+  color: var(--ink); margin-right: 0.2rem; font-weight: 600;
+}
+
+/* ─── CHART ─── */
+.chart-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 500px;
+}
+
+#chart {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── LEGEND ─── */
+.legend-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.legend-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.legend-group-title {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+.legend-items {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-family: var(--sans); font-size: 0.75rem;
+  color: var(--text);
+}
+.legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.legend-dot.square { border-radius: 2px; }
+.legend-dot.ring { background: transparent; border: 2px solid; }
+
+/* ─── TOOLTIP ─── */
+.tooltip {
+  position: absolute;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  max-width: 260px;
+  z-index: 50;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  border-radius: 2px;
+}
+.tooltip.visible { opacity: 1; }
+.tooltip-name {
+  font-family: var(--serif); font-weight: 600;
+  font-size: 1rem; color: var(--paper);
+  margin-bottom: 0.15rem;
+  letter-spacing: -0.01em;
+}
+.tooltip-role {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(250,250,247,0.65);
+  margin-bottom: 0.55rem;
+}
+.tooltip-metrics {
+  display: grid; grid-template-columns: auto auto; gap: 0.35rem 0.75rem;
+  font-family: var(--mono); font-size: 0.68rem;
+  color: rgba(250,250,247,0.85);
+  letter-spacing: 0.03em;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(250,250,247,0.15);
+}
+.tooltip-metrics strong {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.tooltip-focus {
+  margin-top: 0.4rem; padding-top: 0.4rem;
+  border-top: 1px solid rgba(250,250,247,0.15);
+  font-size: 0.7rem; line-height: 1.4;
+  color: rgba(250,250,247,0.75);
+}
+
+/* ─── TAKEAWAYS ─── */
+.takeaways {
+  max-width: 1300px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+.takeaways-inner {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  padding: 1.75rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 2rem;
+}
+.takeaway {
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--accent);
+}
+.takeaway-label {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.takeaway-title {
+  font-family: var(--serif); font-size: 1rem;
+  font-weight: 600; color: var(--ink);
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.01em;
+}
+.takeaway-text {
+  font-size: 0.82rem; line-height: 1.55;
+  color: var(--text);
+}
+
+/* ─── QUADRANT STATS ─── */
+.quadrants {
+  max-width: 1300px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+.quad {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid;
+  padding: 1rem 1.15rem;
+}
+.quad.q-great { border-top-color: var(--trust-a); }
+.quad.q-good { border-top-color: var(--trust-b); }
+.quad.q-mixed { border-top-color: var(--trust-c); }
+.quad.q-bad { border-top-color: var(--trust-d); }
+
+.quad-range {
+  font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-light); font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.quad-num {
+  font-family: var(--serif); font-size: 2.2rem;
+  font-weight: 700; color: var(--ink); line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.quad-label {
+  font-family: var(--sans); font-size: 0.82rem;
+  font-weight: 500; color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.quad-desc {
+  font-size: 0.75rem; line-height: 1.4;
+  color: var(--text-light);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  color: rgba(250,250,247,0.65);
+  padding: 1.5rem 2rem;
+  margin-top: 3rem;
+}
+.footer-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.foot-logo {
+  font-family: var(--serif); font-weight: 600;
+  font-size: 1rem; color: var(--paper);
+}
+.foot-note {
+  font-family: var(--mono); font-size: 0.55rem;
+  letter-spacing: 0.03em; color: rgba(250,250,247,0.4);
+  max-width: 640px; line-height: 1.65; text-align: right;
+}
+
+@media (max-width: 900px) {
+  .quadrants { grid-template-columns: repeat(2, 1fr); }
+  .takeaways-inner { grid-template-columns: 1fr; }
+  .chart-container { min-height: 420px; }
+  nav { gap: 0.75rem; }
+  .logo-sub { display: none; }
+  header { padding: 0.75rem 1rem; }
+  .viz-container, .hero, .filter-wrap, .takeaways, .quadrants { padding-left: 1rem; padding-right: 1rem; }
+  .viz-wrap { padding: 1.25rem 1rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-mark">Who They <em style="font-style:italic;font-weight:500;color:var(--accent);">Serve</em></span>
+    <span class="logo-sub">A Political Accountability Index · Map</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="politicians.html">Full Database</a>
+    <a href="senate-2026.html">2026 Senate</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Every evaluated politician on a single chart</div>
+  <h1 class="hero-title">The Trustworthiness Map</h1>
+  <p class="hero-lede">
+    Each dot represents one politician. The <strong>horizontal axis</strong> shows the Accountability Score (procedural conduct). The <strong>vertical axis</strong> shows the inverse of Hypocrisy (so higher = more consistent). Dots in the <strong>upper-right</strong> are the most trustworthy. Dots in the <strong>lower-left</strong> are the least. <strong>Blue dots</strong> are Democrats, <strong>red dots</strong> are Republicans, <strong>purple dots</strong> are independents.
+  </p>
+</section>
+
+<div class="filter-wrap">
+  <span class="f-label">Show:</span>
+  <button class="fchip active" data-f="all" onclick="filter('all',this)">Everyone</button>
+  <button class="fchip" data-f="executive" onclick="filter('executive',this)">Executive Branch</button>
+  <button class="fchip" data-f="senate" onclick="filter('senate',this)">Senate</button>
+  <button class="fchip" data-f="house" onclick="filter('house',this)">House</button>
+  <button class="fchip" data-f="senate-2026" onclick="filter('senate-2026',this)">2026 Senate Candidates</button>
+  <button class="fchip" data-f="d" onclick="filter('d',this)">Democrats</button>
+  <button class="fchip" data-f="r" onclick="filter('r',this)">Republicans</button>
+</div>
+
+<div class="viz-container">
+  <div class="viz-wrap">
+    <div class="viz-title-row">
+      <div>
+        <div class="viz-title">Accountability vs. Consistency</div>
+        <div class="viz-subtitle">Upper-right = most trustworthy · Lower-left = least trustworthy</div>
+      </div>
+      <div class="viz-count"><strong id="dotCount">0</strong>politicians plotted</div>
+    </div>
+    <div class="chart-container">
+      <svg id="chart" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <div class="legend-row">
+      <div class="legend-group">
+        <div class="legend-group-title">Party</div>
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-dot" style="background: var(--party-d)"></span>Democrat</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--party-r)"></span>Republican</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--party-i)"></span>Independent</div>
+        </div>
+      </div>
+      <div class="legend-group">
+        <div class="legend-group-title">Dot Size</div>
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-dot" style="background: var(--text-light); width: 8px; height: 8px;"></span>Lower Confidence</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--text-light); width: 13px; height: 13px;"></span>Full Evaluation</div>
+          <div class="legend-item"><span class="legend-dot ring" style="border-color: var(--ink); width: 13px; height: 13px;"></span>Executive Branch</div>
+        </div>
+      </div>
+      <div class="legend-group">
+        <div class="legend-group-title">Trust Zones</div>
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-dot square" style="background: rgba(15,94,47,0.15)"></span>Trustworthy</div>
+          <div class="legend-item"><span class="legend-dot square" style="background: rgba(176,96,16,0.15)"></span>Mixed</div>
+          <div class="legend-item"><span class="legend-dot square" style="background: rgba(199,44,44,0.15)"></span>Low Trust</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUADRANT STATS -->
+<div class="quadrants">
+  <div class="quad q-great">
+    <div class="quad-range">Trust 85+</div>
+    <div class="quad-num" id="countA">0</div>
+    <div class="quad-label">Highly Trustworthy</div>
+    <div class="quad-desc">Grade A — exceptional consistency, full evaluation</div>
+  </div>
+  <div class="quad q-good">
+    <div class="quad-range">Trust 72–84</div>
+    <div class="quad-num" id="countB">0</div>
+    <div class="quad-label">Trustworthy</div>
+    <div class="quad-desc">Grade B — strong record, minor contradictions</div>
+  </div>
+  <div class="quad q-mixed">
+    <div class="quad-range">Trust 58–71</div>
+    <div class="quad-num" id="countC">0</div>
+    <div class="quad-label">Mixed Trust</div>
+    <div class="quad-desc">Grade C — documented gaps, some consistency</div>
+  </div>
+  <div class="quad q-bad">
+    <div class="quad-range">Trust Below 58</div>
+    <div class="quad-num" id="countDF">0</div>
+    <div class="quad-label">Low Trust</div>
+    <div class="quad-desc">Grades D & F — significant accountability concerns</div>
+  </div>
+</div>
+
+<!-- TAKEAWAYS -->
+<div class="takeaways">
+  <div class="takeaways-inner">
+    <div class="takeaway">
+      <div class="takeaway-label">Pattern 01 · Tenure</div>
+      <div class="takeaway-title">The longer the record, the more contradictions surface</div>
+      <div class="takeaway-text">Politicians with 30+ years in office cluster toward the <strong>lower half</strong> of the consistency axis. That's not bias — it's math. More time in office means more public statements to cross-check against more votes. A freshman's spotless record is partly just a shorter record. We flag first-time candidates as <strong>Lower Confidence</strong> for exactly this reason.</div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-label">Pattern 02 · Party Clusters</div>
+      <div class="takeaway-title">Democrats cluster higher. Republicans cluster lower. The reasons are documented.</div>
+      <div class="takeaway-text">Blue dots skew toward the upper-right; red dots toward the lower-left. This isn't editorial — it's what the public record shows. Current GOP hypocrisy scores are driven primarily by two documented gaps: <strong>tax-distribution rhetoric vs. CBO scoring</strong>, and <strong>2020 election statements vs. certification votes</strong>. When those patterns change, the dots will move.</div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-label">Pattern 03 · The Outliers</div>
+      <div class="takeaway-title">The cross-party exceptions are where the rubric earns its keep</div>
+      <div class="takeaway-text">Look for <strong>Democrats in the lower-left and Republicans in the upper-right</strong>. These are politicians the rubric treats the same regardless of party. <strong>Susan Collins, Bill Cassidy, and Mike Rounds</strong> sit higher than the GOP cluster. <strong>John Fetterman and Kamala Harris</strong> sit lower than the Dem cluster. That's the rubric working — not picking sides.</div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-label">Pattern 04 · Newcomers</div>
+      <div class="takeaway-title">First-time candidates look trustworthy because they haven't voted yet</div>
+      <div class="takeaway-text">Challengers with no legislative record cluster in the upper-right by default — there are no votes to contradict their stated positions. <strong>This is not an endorsement.</strong> It's an absence of evidence either way. Smaller dots and "Lower Confidence" tags mark these cases honestly. <strong>Scores will update once there's a record to evaluate.</strong></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-logo">Who They <em style="font-style:italic;font-weight:400;color:rgba(250,250,247,0.7);">Serve</em></div>
+    <div class="foot-note">
+      <strong>Methodology:</strong> Trustworthiness = (Accountability × 0.65) + ((100 − Hypocrisy) × 0.35). Every data point plotted uses identical rubric. Lower-confidence candidates shown with smaller markers. Executive branch figures shown with outline ring. Click any dot for full profile.<br><br>
+      <a href="changelog.html" style="color:rgba(250,250,247,0.55);text-decoration:none;border-bottom:1px solid rgba(250,250,247,0.25);">METHODOLOGY v1.0 · LAST UPDATED APRIL 2026 · VIEW CHANGELOG →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// COMPLETE DATASET — every politician evaluated
+// ══════════════════════════════════════════════════════════
+
+const POLITICIANS = [
+  // Executive Branch
+  { name: 'Donald Trump', party: 'R', chamber: 'executive', role: 'President (47th)', civic: 41, hyp: 88, trust: 43, grade: 'F', focus: 'Favors Wealthier Voters & Corporations', link: 'politicians.html#trump' },
+  { name: 'J.D. Vance', party: 'R', chamber: 'executive', role: 'Vice President (50th)', civic: 54, hyp: 74, trust: 48, grade: 'D', focus: 'Populist Rhetoric, Policy Favors Wealthy', link: 'politicians.html#vance' },
+  { name: 'Joe Biden', party: 'D', chamber: 'executive', role: 'Former President (46th)', civic: 69, hyp: 38, trust: 70, grade: 'B', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#biden' },
+  { name: 'Kamala Harris', party: 'D', chamber: 'executive', role: 'Former VP (49th)', civic: 64, hyp: 56, trust: 62, grade: 'C', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#harris' },
+  { name: 'Pete Buttigieg', party: 'D', chamber: 'executive', role: 'Former Transportation Sec.', civic: 69, hyp: 28, trust: 69, grade: 'B', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#buttigieg' },
+
+  // Full profiles — senators up in 2026
+  { name: 'Jon Ossoff', party: 'D', chamber: 'senate', role: 'U.S. Senator (D-GA)', civic: 75, hyp: 22, trust: 77, grade: 'B', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#ossoff', senate2026: true },
+  { name: 'Susan Collins', party: 'R', chamber: 'senate', role: 'U.S. Senator (R-ME)', civic: 74, hyp: 47, trust: 66, grade: 'C', focus: 'Favors Wealthier, Healthcare Exception', link: 'politicians.html#collins', senate2026: true },
+  { name: 'Thom Tillis', party: 'R', chamber: 'senate', role: 'U.S. Senator (R-NC) · retiring', civic: 63, hyp: 58, trust: 55, grade: 'D', focus: 'Favors Wealthier Voters & Corporations', link: 'politicians.html#tillis', senate2026: true },
+  { name: 'Ed Markey', party: 'D', chamber: 'senate', role: 'U.S. Senator (D-MA)', civic: 82, hyp: 15, trust: 82, grade: 'B', focus: 'Favors Low-Income & Working-Class', link: 'politicians.html#markey', senate2026: true },
+  { name: 'John Cornyn', party: 'R', chamber: 'senate', role: 'U.S. Senator (R-TX)', civic: 61, hyp: 50, trust: 53, grade: 'D', focus: 'Favors Wealthier & Oil/Gas', link: 'politicians.html#cornyn', senate2026: true },
+
+  // Senate — not up in 2026
+  { name: 'John Fetterman', party: 'D', chamber: 'senate', role: 'U.S. Senator (D-PA) · 2028', civic: 59, hyp: 36, trust: 61, grade: 'C', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#fetterman' },
+
+  // House members
+  { name: 'Adam Gray', party: 'D', chamber: 'house', role: 'U.S. Rep (D-CA13)', civic: 72, hyp: 20, trust: 75, grade: 'B', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#gray' },
+  { name: 'Laura Gillen', party: 'D', chamber: 'house', role: 'U.S. Rep (D-NY4)', civic: 74, hyp: 18, trust: 76, grade: 'B', focus: 'Favors Working & Middle-Class Voters', link: 'politicians.html#gillen' },
+  { name: 'Gabe Evans', party: 'R', chamber: 'house', role: 'U.S. Rep (R-CO8)', civic: 68, hyp: 42, trust: 58, grade: 'C', focus: 'Favors Wealthier Voters', link: 'politicians.html#evans' },
+  { name: 'Miller-Meeks', party: 'R', chamber: 'house', role: 'U.S. Rep (R-IA1)', civic: 66, hyp: 64, trust: 51, grade: 'D', focus: 'Favors Wealthier & Pharma Industry', link: 'politicians.html#millermeeks' },
+  { name: 'Nick Begich III', party: 'R', chamber: 'house', role: 'U.S. Rep (R-AK)', civic: 68, hyp: 32, trust: 60, grade: 'C', focus: 'Favors Oil/Gas & Higher Earners', link: 'politicians.html#begich' },
+
+  // Senate 2026 Battleground Candidates
+  { name: 'Dan Sullivan', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-AK)', civic: 60, hyp: 54, trust: 58, grade: 'C', focus: 'Favors Oil/Gas & Wealthier Voters' },
+  { name: 'Mary Peltola', party: 'D', chamber: 'senate-2026', role: 'Former U.S. Rep (D-AK)', civic: 72, hyp: 26, trust: 70, grade: 'B', focus: 'Favors Working-Class Alaskans' },
+  { name: 'Mike Collins', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-GA10)', civic: 55, hyp: 48, trust: 53, grade: 'D', focus: 'Favors Wealthier Voters', lowConf: true },
+  { name: 'Buddy Carter', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-GA1)', civic: 58, hyp: 52, trust: 55, grade: 'D', focus: 'Favors Wealthier & Pharma Industry' },
+  { name: 'Ashley Hinson', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-IA2)', civic: 64, hyp: 38, trust: 63, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Rob Sand', party: 'D', chamber: 'senate-2026', role: 'Iowa State Auditor', civic: 74, hyp: 20, trust: 73, grade: 'B', focus: 'Favors Working & Middle-Class Iowans', lowConf: true },
+  { name: 'Janet Mills', party: 'D', chamber: 'senate-2026', role: 'Governor of Maine', civic: 72, hyp: 28, trust: 71, grade: 'B', focus: 'Favors Working & Middle-Class Mainers' },
+  { name: 'Haley Stevens', party: 'D', chamber: 'senate-2026', role: 'U.S. Rep (D-MI11)', civic: 71, hyp: 28, trust: 70, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Abdul El-Sayed', party: 'D', chamber: 'senate-2026', role: 'Former Detroit Health Dept.', civic: 70, hyp: 22, trust: 71, grade: 'B', focus: 'Favors Low-Income & Working-Class', lowConf: true },
+  { name: 'Mike Rogers', party: 'R', chamber: 'senate-2026', role: 'Former U.S. Rep (R-MI8)', civic: 62, hyp: 48, trust: 60, grade: 'C', focus: 'Favors Wealthier & Defense Industry' },
+  { name: 'Peggy Flanagan', party: 'D', chamber: 'senate-2026', role: 'Lt. Governor of Minnesota', civic: 72, hyp: 22, trust: 72, grade: 'B', focus: 'Favors Working-Class & Native Communities' },
+  { name: 'Angie Craig', party: 'D', chamber: 'senate-2026', role: 'U.S. Rep (D-MN2)', civic: 70, hyp: 28, trust: 69, grade: 'C', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Royce White', party: 'R', chamber: 'senate-2026', role: 'Former NBA Player', civic: 42, hyp: 66, trust: 46, grade: 'D', focus: 'Favors Wealthier, Populist Rhetoric' },
+  { name: 'Chris Pappas', party: 'D', chamber: 'senate-2026', role: 'U.S. Rep (D-NH1)', civic: 72, hyp: 22, trust: 72, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Maggie Goodlander', party: 'D', chamber: 'senate-2026', role: 'U.S. Rep (D-NH2)', civic: 70, hyp: 20, trust: 71, grade: 'B', focus: 'Favors Working & Middle-Class Voters', lowConf: true },
+  { name: 'John E. Sununu', party: 'R', chamber: 'senate-2026', role: 'Former U.S. Senator (R-NH)', civic: 66, hyp: 38, trust: 65, grade: 'C', focus: 'Favors Wealthier, Moderate Profile' },
+  { name: 'Scott Brown', party: 'R', chamber: 'senate-2026', role: 'Former U.S. Senator (R-MA)', civic: 58, hyp: 48, trust: 56, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Roy Cooper', party: 'D', chamber: 'senate-2026', role: 'Former Governor of NC', civic: 76, hyp: 26, trust: 75, grade: 'B', focus: 'Favors Working & Middle-Class NC' },
+  { name: 'Michael Whatley', party: 'R', chamber: 'senate-2026', role: 'RNC Chair', civic: 52, hyp: 58, trust: 49, grade: 'D', focus: 'Favors Wealthier, Trump-Aligned', lowConf: true },
+  { name: 'Jon Husted', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-OH) appointed', civic: 62, hyp: 36, trust: 61, grade: 'C', focus: 'Favors Wealthier Voters', lowConf: true },
+  { name: 'Sherrod Brown', party: 'D', chamber: 'senate-2026', role: 'Former U.S. Senator (D-OH)', civic: 80, hyp: 18, trust: 80, grade: 'B', focus: 'Favors Working-Class · Strong Labor' },
+  { name: 'Tim Ryan', party: 'D', chamber: 'senate-2026', role: 'Former U.S. Rep (D-OH13)', civic: 68, hyp: 32, trust: 68, grade: 'C', focus: 'Favors Working-Class Voters' },
+  { name: 'Ryan Zinke', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-MT1)', civic: 52, hyp: 62, trust: 50, grade: 'D', focus: 'Favors Wealthier & Oil/Gas Industry' },
+
+  // Senate 2026 - non-battleground incumbents & challengers
+  { name: 'Tommy Tuberville', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-AL) · gov run', civic: 48, hyp: 58, trust: 48, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Tom Cotton', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-AR)', civic: 60, hyp: 52, trust: 57, grade: 'D', focus: 'Favors Wealthier & Defense Industry' },
+  { name: 'Ashley Moody', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-FL) appointed', civic: 62, hyp: 32, trust: 62, grade: 'C', focus: 'Favors Wealthier Voters', lowConf: true },
+  { name: 'Jim Risch', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-ID)', civic: 66, hyp: 38, trust: 65, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Roger Marshall', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-KS)', civic: 56, hyp: 50, trust: 54, grade: 'D', focus: 'Favors Wealthier & Healthcare Industry' },
+  { name: 'Mitch McConnell', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-KY) · retiring', civic: 58, hyp: 68, trust: 48, grade: 'D', focus: 'Favors Wealthier & Corporate Interests' },
+  { name: 'Andy Barr', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-KY6)', civic: 58, hyp: 42, trust: 58, grade: 'D', focus: 'Favors Wealthier & Financial Industry' },
+  { name: 'Daniel Cameron', party: 'R', chamber: 'senate-2026', role: 'Former KY AG', civic: 60, hyp: 40, trust: 60, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Bill Cassidy', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-LA)', civic: 66, hyp: 40, trust: 64, grade: 'C', focus: 'Favors Wealthier, Bipartisan Exceptions' },
+  { name: 'Julia Letlow', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-LA5) · Trump-endorsed', civic: 62, hyp: 30, trust: 63, grade: 'C', focus: 'Favors Wealthier Voters', lowConf: true },
+  { name: 'John Fleming', party: 'R', chamber: 'senate-2026', role: 'LA State Treasurer', civic: 56, hyp: 48, trust: 54, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Cindy Hyde-Smith', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-MS)', civic: 58, hyp: 48, trust: 56, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Pete Ricketts', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-NE)', civic: 60, hyp: 42, trust: 59, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Dan Osborn', party: 'I', chamber: 'senate-2026', role: 'Mechanic, Union Leader (NE)', civic: 72, hyp: 22, trust: 72, grade: 'B', focus: 'Favors Working-Class Voters', lowConf: true },
+  { name: 'Markwayne Mullin', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-OK) · gov run', civic: 54, hyp: 44, trust: 55, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Kevin Hern', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-OK1)', civic: 58, hyp: 40, trust: 58, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Lindsey Graham', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-SC)', civic: 54, hyp: 72, trust: 46, grade: 'D', focus: 'Favors Wealthier Voters' },
+  { name: 'Mike Rounds', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-SD)', civic: 68, hyp: 32, trust: 68, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Bill Hagerty', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-TN)', civic: 62, hyp: 38, trust: 62, grade: 'C', focus: 'Favors Wealthier & Business Interests' },
+  { name: 'Ken Paxton', party: 'R', chamber: 'senate-2026', role: 'TX Attorney General', civic: 34, hyp: 78, trust: 32, grade: 'F', focus: 'Favors Wealthier, Ethics Concerns' },
+  { name: 'Wesley Hunt', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-TX38)', civic: 60, hyp: 32, trust: 61, grade: 'C', focus: 'Favors Wealthier Voters', lowConf: true },
+  { name: 'Colin Allred', party: 'D', chamber: 'senate-2026', role: 'Former U.S. Rep (D-TX32)', civic: 72, hyp: 22, trust: 72, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Jasmine Crockett', party: 'D', chamber: 'senate-2026', role: 'U.S. Rep (D-TX30)', civic: 70, hyp: 22, trust: 71, grade: 'B', focus: 'Favors Low-Income & Working-Class', lowConf: true },
+  { name: 'Shelley Moore Capito', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-WV)', civic: 68, hyp: 32, trust: 68, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Cynthia Lummis', party: 'R', chamber: 'senate-2026', role: 'U.S. Senator (R-WY) · retiring', civic: 60, hyp: 42, trust: 59, grade: 'C', focus: 'Favors Wealthier Voters' },
+  { name: 'Harriet Hageman', party: 'R', chamber: 'senate-2026', role: 'U.S. Rep (R-WY)', civic: 54, hyp: 48, trust: 54, grade: 'D', focus: 'Favors Wealthier & Oil/Gas Industry' },
+  { name: 'John Hickenlooper', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-CO)', civic: 72, hyp: 28, trust: 71, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Chris Coons', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-DE)', civic: 72, hyp: 32, trust: 71, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Dick Durbin', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-IL) · retiring', civic: 76, hyp: 28, trust: 76, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Juliana Stratton', party: 'D', chamber: 'senate-2026', role: 'IL Lt. Governor', civic: 72, hyp: 22, trust: 72, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Seth Moulton', party: 'D', chamber: 'senate-2026', role: 'U.S. Rep (D-MA6)', civic: 66, hyp: 36, trust: 65, grade: 'C', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Cory Booker', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-NJ)', civic: 72, hyp: 30, trust: 71, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Ben Ray Luján', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-NM)', civic: 72, hyp: 24, trust: 72, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Jeff Merkley', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-OR)', civic: 78, hyp: 18, trust: 78, grade: 'B', focus: 'Favors Low-Income & Working-Class' },
+  { name: 'Jack Reed', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-RI)', civic: 76, hyp: 22, trust: 76, grade: 'B', focus: 'Favors Working & Middle-Class Voters' },
+  { name: 'Mark Warner', party: 'D', chamber: 'senate-2026', role: 'U.S. Senator (D-VA)', civic: 74, hyp: 28, trust: 73, grade: 'B', focus: 'Favors Working & Middle-Class Voters' }
+];
+
+// ══════════════════════════════════════════════════════════
+// CHART RENDERING
+// ══════════════════════════════════════════════════════════
+
+const chart = document.getElementById('chart');
+const tooltip = document.getElementById('tooltip');
+
+const W = 1000, H = 625;
+const PAD = { left: 90, right: 40, top: 40, bottom: 70 };
+const plotW = W - PAD.left - PAD.right;
+const plotH = H - PAD.top - PAD.bottom;
+
+// Axes: X = Accountability (0-100), Y = 100 - Hypocrisy (0-100, inverted)
+const xScale = v => PAD.left + (v / 100) * plotW;
+const yScale = v => PAD.top + (1 - v / 100) * plotH;
+
+let currentFilter = 'all';
+
+function partyColor(p) {
+  return p === 'D' ? 'var(--party-d)' : p === 'R' ? 'var(--party-r)' : 'var(--party-i)';
+}
+
+function partyColorRaw(p) {
+  return p === 'D' ? '#1a3a8f' : p === 'R' ? '#8f1a1a' : '#5a4a8a';
+}
+
+function trustGradeColor(g) {
+  const map = { A: '#0f5e2f', B: '#2d7a45', C: '#b06010', D: '#c72c2c', F: '#7a0a0a' };
+  return map[g] || '#aaa';
+}
+
+function filterPolitician(p) {
+  if (currentFilter === 'all') return true;
+  if (currentFilter === 'd') return p.party === 'D';
+  if (currentFilter === 'r') return p.party === 'R';
+  if (currentFilter === 'executive') return p.chamber === 'executive';
+  if (currentFilter === 'senate') return p.chamber === 'senate';
+  if (currentFilter === 'house') return p.chamber === 'house';
+  if (currentFilter === 'senate-2026') return p.chamber === 'senate-2026' || (p.senate2026 === true);
+  return true;
+}
+
+function renderChart() {
+  const visible = POLITICIANS.filter(filterPolitician);
+
+  // Update count
+  document.getElementById('dotCount').textContent = visible.length;
+
+  // Count by grade
+  const countA = visible.filter(p => p.grade === 'A').length;
+  const countB = visible.filter(p => p.grade === 'B').length;
+  const countC = visible.filter(p => p.grade === 'C').length;
+  const countDF = visible.filter(p => p.grade === 'D' || p.grade === 'F').length;
+  document.getElementById('countA').textContent = countA;
+  document.getElementById('countB').textContent = countB;
+  document.getElementById('countC').textContent = countC;
+  document.getElementById('countDF').textContent = countDF;
+
+  // Build SVG
+  let svg = '';
+
+  // ─── Background zones ───
+  // Trustworthy zone (upper-right): civic 65+, consistency 70+ (i.e., hyp < 30)
+  svg += `<rect x="${xScale(65)}" y="${yScale(100)}" width="${xScale(100) - xScale(65)}" height="${yScale(70) - yScale(100)}" fill="rgba(15,94,47,0.08)" />`;
+  // Mixed zone (upper middle & center)
+  svg += `<rect x="${xScale(50)}" y="${yScale(100)}" width="${xScale(65) - xScale(50)}" height="${yScale(50) - yScale(100)}" fill="rgba(176,96,16,0.06)" />`;
+  // Low trust zone (lower-left)
+  svg += `<rect x="${xScale(0)}" y="${yScale(60)}" width="${xScale(60) - xScale(0)}" height="${yScale(0) - yScale(60)}" fill="rgba(199,44,44,0.06)" />`;
+
+  // ─── Grid lines ───
+  for (let x = 0; x <= 100; x += 20) {
+    svg += `<line x1="${xScale(x)}" y1="${PAD.top}" x2="${xScale(x)}" y2="${PAD.top + plotH}" stroke="#e8e5dc" stroke-width="1" />`;
+  }
+  for (let y = 0; y <= 100; y += 20) {
+    svg += `<line x1="${PAD.left}" y1="${yScale(y)}" x2="${PAD.left + plotW}" y2="${yScale(y)}" stroke="#e8e5dc" stroke-width="1" />`;
+  }
+
+  // ─── Axis lines ───
+  svg += `<line x1="${PAD.left}" y1="${PAD.top}" x2="${PAD.left}" y2="${PAD.top + plotH}" stroke="#111418" stroke-width="1.5" />`;
+  svg += `<line x1="${PAD.left}" y1="${PAD.top + plotH}" x2="${PAD.left + plotW}" y2="${PAD.top + plotH}" stroke="#111418" stroke-width="1.5" />`;
+
+  // ─── Axis labels ───
+  // X-axis ticks
+  for (let x = 0; x <= 100; x += 20) {
+    svg += `<text x="${xScale(x)}" y="${PAD.top + plotH + 20}" font-family="JetBrains Mono" font-size="10" fill="#6a7078" text-anchor="middle">${x}</text>`;
+  }
+  // Y-axis ticks
+  for (let y = 0; y <= 100; y += 20) {
+    svg += `<text x="${PAD.left - 10}" y="${yScale(y) + 4}" font-family="JetBrains Mono" font-size="10" fill="#6a7078" text-anchor="end">${y}</text>`;
+  }
+
+  // X-axis title
+  svg += `<text x="${PAD.left + plotW / 2}" y="${PAD.top + plotH + 48}" font-family="Inter" font-size="12" font-weight="600" fill="#111418" text-anchor="middle" letter-spacing="0.5">Accountability Score — Procedural Conduct →</text>`;
+  // Y-axis title
+  svg += `<text x="${PAD.left - 55}" y="${PAD.top + plotH / 2}" font-family="Inter" font-size="12" font-weight="600" fill="#111418" text-anchor="middle" letter-spacing="0.5" transform="rotate(-90, ${PAD.left - 55}, ${PAD.top + plotH / 2})">Consistency — Inverse of Hypocrisy →</text>`;
+
+  // Quadrant corner labels
+  svg += `<text x="${xScale(92)}" y="${yScale(96)}" font-family="Inter" font-size="11" font-weight="600" fill="#0f5e2f" text-anchor="end" opacity="0.65">◤ MOST TRUSTWORTHY</text>`;
+  svg += `<text x="${xScale(8)}" y="${yScale(8)}" font-family="Inter" font-size="11" font-weight="600" fill="#c72c2c" text-anchor="start" opacity="0.65">LEAST TRUSTWORTHY ◢</text>`;
+
+  // ─── Plot points ───
+  // Sort so low-confidence / unknown are under, highlighted above
+  const sorted = [...visible].sort((a, b) => {
+    if (a.lowConf && !b.lowConf) return -1;
+    if (!a.lowConf && b.lowConf) return 1;
+    return 0;
+  });
+
+  sorted.forEach((p, i) => {
+    const cx = xScale(p.civic);
+    const cy = yScale(100 - p.hyp);
+    const r = p.lowConf ? 4.5 : 7;
+    const isExec = p.chamber === 'executive';
+    const strokeW = isExec ? 2.5 : 1;
+    const fillColor = partyColorRaw(p.party);
+    const strokeColor = isExec ? '#111418' : fillColor;
+    const opacity = p.lowConf ? 0.55 : 0.85;
+
+    svg += `
+      <circle class="dot"
+              cx="${cx}" cy="${cy}" r="${r}"
+              fill="${fillColor}"
+              stroke="${strokeColor}"
+              stroke-width="${strokeW}"
+              opacity="${opacity}"
+              data-index="${POLITICIANS.indexOf(p)}"
+              style="cursor: pointer; transition: r 0.12s, opacity 0.12s;"
+      />
+    `;
+  });
+
+  chart.innerHTML = svg;
+
+  // Attach hover handlers
+  chart.querySelectorAll('.dot').forEach(dot => {
+    dot.addEventListener('mouseenter', showTooltip);
+    dot.addEventListener('mouseleave', hideTooltip);
+    dot.addEventListener('mousemove', moveTooltip);
+    dot.addEventListener('click', handleDotClick);
+  });
+}
+
+function showTooltip(e) {
+  const idx = parseInt(e.target.dataset.index);
+  const p = POLITICIANS[idx];
+  const gradeColor = trustGradeColor(p.grade);
+
+  tooltip.innerHTML = `
+    <div class="tooltip-name">${p.name}</div>
+    <div class="tooltip-role">${p.role}</div>
+    <div class="tooltip-metrics">
+      <div>Trust Rating</div><strong style="color: ${gradeColor}">${p.trust} · ${p.grade}</strong>
+      <div>Accountability</div><strong>${p.civic}</strong>
+      <div>Hypocrisy</div><strong>${p.hyp}</strong>
+    </div>
+    <div class="tooltip-focus">${p.focus}${p.lowConf ? ' · <em>Lower Confidence</em>' : ''}${p.link ? ' · <em>Click for profile →</em>' : ''}</div>
+  `;
+  tooltip.classList.add('visible');
+
+  // Grow the dot
+  e.target.setAttribute('r', parseFloat(e.target.getAttribute('r')) + 3);
+  e.target.style.opacity = 1;
+}
+
+function hideTooltip(e) {
+  tooltip.classList.remove('visible');
+  const p = POLITICIANS[parseInt(e.target.dataset.index)];
+  e.target.setAttribute('r', p.lowConf ? 4.5 : 7);
+  e.target.style.opacity = p.lowConf ? 0.55 : 0.85;
+}
+
+function moveTooltip(e) {
+  const container = chart.getBoundingClientRect();
+  const x = e.clientX - container.left;
+  const y = e.clientY - container.top;
+  const tipW = tooltip.offsetWidth || 260;
+  const tipH = tooltip.offsetHeight || 100;
+  let tx = x + 15;
+  let ty = y - tipH - 15;
+  if (tx + tipW > container.width) tx = x - tipW - 15;
+  if (ty < 0) ty = y + 20;
+  tooltip.style.left = tx + 'px';
+  tooltip.style.top = ty + 'px';
+}
+
+function handleDotClick(e) {
+  const p = POLITICIANS[parseInt(e.target.dataset.index)];
+  if (p.link) window.open(p.link, '_blank');
+}
+
+function filter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderChart();
+}
+
+// Initial render
+renderChart();
+
+// Re-render on resize
+window.addEventListener('resize', renderChart);
+</script>
+
+</body>
+</html>

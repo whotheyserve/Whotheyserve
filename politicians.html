@@ -1,0 +1,2911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who They Serve · The Full Record</title>
+<meta name="description" content="Who They Serve — a nonpartisan political accountability index. Full accountability evaluation of every indexed politician. Same rubric, every party.">
+<meta property="og:title" content="Who They Serve · The Full Record">
+<meta property="og:description" content="A nonpartisan political accountability index. Every indexed politician. Same rubric, every party.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whotheyserve.org/politicians.html">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0b0d12;
+  --paper: #f1ece2;
+  --paper2: #e8e2d3;
+  --surface: #fff;
+  --rule: #c9c1b0;
+  --rule2: #a89f8c;
+  --red: #c72c2c;
+  --red-d: #8a1c1c;
+  --red-l: #fbe8e8;
+  --yellow: #e8a93c;
+  --yellow-l: #fdf3db;
+  --green: #1a6b3c;
+  --green-l: #e5f0e9;
+  --blue: #1a3a8f;
+  --party-d: #1a3a8f;
+  --party-r: #8f1a1a;
+  --trust-a: #0f5e2f;
+  --trust-b: #2d7a45;
+  --trust-c: #b06010;
+  --trust-d: #c72c2c;
+  --trust-f: #7a0a0a;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Fraunces', serif;
+  --display: 'Bebas Neue', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(199,44,44,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(26,58,143,0.05) 0%, transparent 50%);
+}
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(11,13,18,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── HEADER ── */
+header {
+  position: sticky; top: 0; z-index: 400;
+  background: var(--ink);
+  border-bottom: 4px solid var(--red);
+  padding: 0 1.75rem; height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hlogo {
+  font-family: var(--display); font-size: 1.75rem; letter-spacing: 0.04em;
+  color: var(--paper); display: flex; align-items: baseline; gap: 0.5rem;
+}
+.hlogo em { color: var(--red); font-style: normal; }
+.hlogo-sep {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em;
+  color: rgba(241,236,226,0.35); text-transform: uppercase;
+  border-left: 1px solid rgba(241,236,226,0.2); padding-left: 0.65rem;
+  align-self: center;
+}
+.hbadge {
+  font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(241,236,226,0.4);
+  border: 1px solid rgba(241,236,226,0.15); padding: 0.25rem 0.6rem;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+  border-bottom: 2px solid var(--ink);
+  display: grid; grid-template-columns: 1fr 320px; gap: 2.5rem; align-items: end;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem;
+}
+.hero-title {
+  font-family: var(--sans); font-weight: 900;
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+  line-height: 0.95; letter-spacing: -0.03em;
+}
+.hero-title em { font-style: italic; color: var(--red); font-weight: 900; }
+.strike { position: relative; display: inline-block; }
+.strike::after {
+  content: ''; position: absolute; left: -3%; right: -3%; top: 54%;
+  height: 7px; background: var(--red); transform: rotate(-2deg);
+}
+.hero-lede {
+  font-size: 1rem; color: #3a3a40; line-height: 1.65;
+  max-width: 620px; margin-top: 1.25rem; font-weight: 400;
+}
+.hero-lede strong { color: var(--ink); font-weight: 600; }
+
+.hero-formula {
+  background: var(--ink); color: var(--paper);
+  padding: 1.5rem; border-left: 4px solid var(--red);
+  position: relative;
+}
+.hero-formula::after {
+  content: 'TRUST';
+  position: absolute; right: -0.5rem; top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: var(--display); font-size: 5rem;
+  color: rgba(241,236,226,0.04); white-space: nowrap; pointer-events: none;
+}
+.formula-title {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.13em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem;
+}
+.formula-body {
+  font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.04em;
+  line-height: 1.4; color: var(--paper); margin-bottom: 0.75rem;
+}
+.formula-body em { color: var(--red); font-style: normal; }
+.formula-note {
+  font-family: var(--mono); font-size: 0.6rem; line-height: 1.7;
+  color: rgba(241,236,226,0.6); letter-spacing: 0.02em;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex; gap: 2.5rem; flex-wrap: wrap;
+}
+.stat {
+  font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(11,13,18,0.5);
+}
+.stat strong {
+  display: block; font-family: var(--display); font-size: 1.8rem;
+  letter-spacing: 0.02em; line-height: 1; color: var(--ink); margin-bottom: 0.15rem;
+}
+.stat strong.red { color: var(--red); }
+.stat strong.green { color: var(--green); }
+.stat strong.blue { color: var(--blue); }
+
+/* ── FILTER / SORT ── */
+.control-bar {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper2);
+}
+.flabel {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--rule2); margin-right: 0.25rem;
+}
+.fchip {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule2); cursor: pointer;
+  background: var(--surface); color: #6a6258; transition: all 0.15s;
+}
+.fchip:hover { border-color: var(--ink); color: var(--ink); }
+.fchip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.divider-v {
+  width: 1px; height: 20px; background: var(--rule2); margin: 0 0.5rem;
+}
+
+/* ── CONTENT WRAP ── */
+.content {
+  position: relative; z-index: 1;
+  max-width: 1320px; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+}
+.section-title {
+  font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.section-sub {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #6a6258; margin-bottom: 1.5rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POLITICIAN CARD
+   ═══════════════════════════════════════════════════════════════ */
+
+.pol-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  margin-bottom: 1.5rem;
+  animation: cardIn 0.5s ease both;
+  overflow: hidden;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CARD HEADER ── */
+.card-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  align-items: stretch;
+  position: relative;
+}
+.card-head::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: var(--party-stripe, var(--ink));
+}
+.card-head.d { --party-stripe: #1a3a8f; }
+.card-head.r { --party-stripe: #8f1a1a; }
+
+.card-title-block { display: flex; flex-direction: column; justify-content: space-between; }
+.card-partybadge {
+  font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.1em;
+  text-transform: uppercase; display: inline-block;
+  padding: 0.2rem 0.5rem; margin-bottom: 0.5rem;
+  align-self: flex-start;
+}
+.party-d { background: rgba(26,58,143,0.1); color: #1a3a8f; border: 1px solid rgba(26,58,143,0.2); }
+.party-r { background: rgba(143,26,26,0.1); color: #8f1a1a; border: 1px solid rgba(143,26,26,0.2); }
+
+.rating-executive { background: #2a2a2a; color: var(--paper); }
+.rating-former { background: var(--rule); color: var(--ink); }
+
+.card-name {
+  font-family: var(--sans); font-weight: 900; font-size: 2.1rem;
+  letter-spacing: -0.02em; line-height: 1.05; color: var(--ink);
+}
+.card-name em { font-style: italic; font-weight: 600; }
+.card-submeta {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.05em;
+  color: #6a6258; margin-top: 0.4rem; line-height: 1.6;
+}
+.card-submeta strong { color: var(--ink); font-weight: 600; }
+
+/* Trust stamp + sub-scores */
+.trust-block {
+  display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;
+}
+
+.trust-stamp {
+  text-align: center;
+  padding: 1rem 1.25rem;
+  background: var(--ink);
+  color: white;
+  position: relative;
+  border: 3px solid var(--ink);
+  min-width: 120px;
+}
+.trust-stamp::before, .trust-stamp::after {
+  content: ''; position: absolute;
+  width: 10px; height: 10px;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.trust-stamp::before { top: 4px; left: 4px; border-right: none; border-bottom: none; }
+.trust-stamp::after { bottom: 4px; right: 4px; border-left: none; border-top: none; }
+
+.trust-label {
+  font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  margin-bottom: 0.25rem;
+}
+.trust-num {
+  font-family: var(--display); font-size: 3.4rem;
+  line-height: 1; letter-spacing: 0.01em;
+}
+.trust-grade {
+  font-family: var(--display); font-size: 1rem;
+  letter-spacing: 0.08em; margin-top: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  display: inline-block;
+}
+
+.sub-metrics {
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.sub-metric {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  background: var(--paper2);
+  min-width: 180px;
+}
+.sub-metric-label {
+  font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #7a7068;
+  flex: 1;
+}
+.sub-metric-num {
+  font-family: var(--display); font-size: 1.3rem;
+  line-height: 1; letter-spacing: 0.01em;
+}
+.sub-metric-bar {
+  width: 50px; height: 4px; background: var(--rule);
+}
+.sub-metric-fill { height: 100%; width: 0%; transition: width 1s cubic-bezier(0.16,1,0.3,1); }
+
+/* Race rating strip */
+.race-strip {
+  padding: 0.5rem 1.75rem;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.race-strip .race-info { color: rgba(241,236,226,0.6); }
+.race-strip .race-info strong { color: var(--paper); }
+.race-rating {
+  padding: 0.2rem 0.5rem; font-weight: 600;
+}
+.rating-tossup { background: var(--yellow); color: var(--ink); }
+.rating-lean-d, .rating-likely-d { background: var(--party-d); color: white; }
+.rating-lean-r, .rating-likely-r, .rating-safe-r { background: var(--party-r); color: white; }
+
+/* ── TAB NAV ── */
+.tab-nav {
+  display: flex;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper2);
+}
+.tab-btn {
+  flex: 1;
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #7a7068;
+  padding: 0.85rem 1rem;
+  background: transparent; border: none;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.tab-btn:hover { color: var(--ink); background: rgba(255,255,255,0.4); }
+.tab-btn.active {
+  color: var(--ink); background: var(--surface);
+  border-bottom-color: var(--red); font-weight: 600;
+}
+.tab-btn-count {
+  display: inline-block;
+  background: var(--red); color: white;
+  font-size: 0.5rem; letter-spacing: 0.04em;
+  padding: 0.1rem 0.35rem; margin-left: 0.3rem;
+}
+.tab-btn.active .tab-btn-count { background: var(--ink); }
+
+.tab-panel { display: none; animation: fadeIn 0.2s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ══════════════════════════════════════════════════════════════
+   LIMITATIONS PANEL — "Why this score might be wrong"
+   ═══════════════════════════════════════════════════════════════ */
+
+.limits-panel {
+  padding: 1.5rem 1.75rem 1.75rem;
+  background: linear-gradient(180deg, #faf5e9 0%, #f7f3ea 100%);
+}
+.limits-intro {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a6220;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.limits-intro::before {
+  content: '⚠';
+  font-size: 0.9rem;
+}
+.limits-headline {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.limits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.limits-item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(176,96,16,0.15);
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+.limits-item:last-child { border-bottom: none; }
+.limits-icon {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  background: rgba(176,96,16,0.15);
+  color: #8a6220;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-top: 0.1rem;
+}
+.limits-body {
+  flex: 1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #3a3530;
+}
+.limits-body strong { color: var(--ink); font-weight: 600; }
+.limits-meta {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px dashed rgba(176,96,16,0.2);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: #8a6220;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CLICKABLE SOURCE CHIPS
+   ═══════════════════════════════════════════════════════════════ */
+
+.src-chip-link {
+  text-decoration: none;
+  transition: opacity 0.15s;
+  cursor: pointer;
+}
+.src-chip-link:hover { opacity: 0.7; }
+.src-chip-link .src-chip {
+  cursor: pointer;
+  position: relative;
+  padding-right: 1.1rem !important;
+}
+.src-chip-link .src-chip::after {
+  content: '↗';
+  position: absolute;
+  right: 0.4rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.6rem;
+  opacity: 0.55;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   ISSUES PANEL — the heart of the new feature
+   ═══════════════════════════════════════════════════════════════ */
+
+.issues-panel { padding: 1.25rem 1.75rem 1.5rem; }
+
+/* ── WHO-BENEFITS TAG ── */
+.benefits-tag {
+  margin-bottom: 1rem;
+  padding: 1rem 1.15rem;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.benefits-tag::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: currentColor; opacity: 0.6;
+}
+.benefits-icon {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  min-width: 44px;
+  text-align: center;
+}
+.benefits-body { flex: 1; }
+.benefits-label {
+  font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.13em;
+  text-transform: uppercase; color: rgba(11,13,18,0.55); margin-bottom: 0.2rem;
+  font-weight: 600;
+}
+.benefits-verdict {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
+}
+.benefits-note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #3a3a40;
+  font-weight: 400;
+}
+
+/* Color variants for who-benefits */
+.benefits-low     { background: #e8f4ec; border-color: #1a6b3c; color: #1a6b3c; }
+.benefits-working { background: #e6f0f9; border-color: #1a3a8f; color: #1a3a8f; }
+.benefits-mixed   { background: #faf0db; border-color: #b06010; color: #b06010; }
+.benefits-wealthy { background: #faeaea; border-color: #c72c2c; color: #c72c2c; }
+
+.issue-group {
+  margin-bottom: 2rem;
+}
+.issue-group:last-child { margin-bottom: 0; }
+
+.issue-group-title {
+  font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.13em;
+  text-transform: uppercase; color: var(--ink);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.issue-group-title span { color: #8a8070; font-weight: 400; }
+
+.issue-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr 80px;
+  gap: 0;
+  margin-bottom: 0.6rem;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  align-items: stretch;
+}
+.issue-row:hover { border-color: var(--ink); }
+
+.issue-name {
+  padding: 0.75rem 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  line-height: 1.1;
+}
+
+.issue-says {
+  padding: 0.6rem 0.75rem;
+  background: #f0f4fa;
+  border-right: 1px solid var(--rule);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #2a3a55;
+  font-weight: 400;
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.issue-does {
+  padding: 0.6rem 0.75rem;
+  background: #faf0f0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #551a1a;
+  font-weight: 400;
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.issue-says-label, .issue-does-label {
+  font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  opacity: 0.7;
+}
+.issue-says-label { color: var(--blue); }
+.issue-does-label { color: var(--red); }
+
+.issue-align {
+  padding: 0.75rem 0.5rem;
+  background: var(--surface);
+  border-left: 1px solid var(--rule);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.55rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  font-weight: 700; text-align: center;
+  line-height: 1.3;
+}
+.align-match { color: var(--green); }
+.align-mixed { color: var(--yellow); }
+.align-gap { color: var(--red); }
+.align-icon { font-size: 1.5rem; margin-bottom: 0.15rem; }
+
+/* Consistent with party but consistent with self */
+.issue-row.match { border-left: 3px solid var(--green); }
+.issue-row.mixed { border-left: 3px solid var(--yellow); }
+.issue-row.gap { border-left: 3px solid var(--red); }
+
+/* ── SCORES PANEL ── */
+.scores-panel { padding: 1.5rem 1.75rem; }
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.score-item {
+  background: var(--paper2); border: 1px solid var(--rule);
+  padding: 0.95rem 1rem; position: relative;
+}
+.score-weight {
+  position: absolute; top: 0.45rem; right: 0.7rem;
+  font-family: var(--mono); font-size: 0.48rem; color: #bbb;
+  letter-spacing: 0.05em;
+}
+.score-label {
+  font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #7a7068;
+  margin-bottom: 0.5rem; line-height: 1.4;
+}
+.score-val { font-family: var(--display); font-size: 2rem; letter-spacing: 0.01em; line-height: 1; }
+.score-bar { height: 3px; background: var(--rule); margin: 0.45rem 0; }
+.score-fill { height: 100%; width: 0%; transition: width 1s cubic-bezier(0.16,1,0.3,1); }
+.score-note { font-size: 0.72rem; color: #5a5248; line-height: 1.55; font-weight: 400; }
+
+.analysis-summary {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  background: #f8f4e8;
+  border: 1px solid #dfd3b7;
+  border-left: 3px solid var(--yellow);
+}
+.analysis-label {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--yellow); margin-bottom: 0.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.analysis-label::before { content: '●'; font-size: 0.6rem; }
+.analysis-text { font-size: 0.88rem; line-height: 1.7; color: var(--ink); font-weight: 400; }
+
+/* ── HYPOCRISY PANEL ── */
+.hyp-panel { padding: 1.25rem 1.75rem 1.5rem; }
+
+.contra-item {
+  margin-bottom: 1rem;
+  padding: 1rem 1.15rem;
+  background: #fff9ef;
+  border: 1px solid #e9d9b4;
+  border-left: 4px solid var(--red);
+  position: relative;
+}
+.contra-item:last-child { margin-bottom: 0; }
+
+.contra-headline {
+  font-family: var(--sans); font-weight: 900;
+  font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 0.75rem; padding-right: 6rem;
+}
+.contra-headline em { font-style: italic; color: var(--red); font-weight: 900; }
+
+.contra-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem; align-items: stretch;
+  margin-bottom: 0.75rem;
+}
+.contra-side {
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font-size: 0.8rem; line-height: 1.55;
+  color: #3a3a40; font-weight: 400;
+}
+.contra-side strong {
+  display: block;
+  font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #8a8070;
+  margin-bottom: 0.45rem; font-weight: 500;
+}
+.contra-side.personal { border-left: 3px solid var(--blue); }
+.contra-side.voting   { border-left: 3px solid var(--red); }
+.contra-vs {
+  font-family: var(--display); font-size: 1.3rem; color: var(--red);
+  align-self: center; text-align: center; letter-spacing: 0.05em;
+}
+
+.contra-evidence {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.02em;
+  color: #6a6258; line-height: 1.7; padding-top: 0.55rem;
+  border-top: 1px dashed var(--rule);
+}
+.contra-evidence strong {
+  color: var(--ink); text-transform: uppercase;
+  font-size: 0.52rem; letter-spacing: 0.1em; font-weight: 600;
+  margin-right: 0.3rem;
+}
+
+.contra-severity {
+  position: absolute; top: 1rem; right: 1.15rem;
+  font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  padding: 0.15rem 0.45rem;
+}
+.sev-high { background: var(--red); color: white; }
+.sev-med  { background: var(--yellow); color: var(--ink); }
+.sev-low  { background: #b8b0a2; color: var(--ink); }
+
+.consist-item {
+  padding: 0.65rem 0.9rem;
+  background: var(--green-l);
+  border: 1px solid #bcd5c5;
+  border-left: 3px solid var(--green);
+  font-size: 0.82rem; line-height: 1.55;
+  color: #1a3a25; font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.consist-item:last-child { margin-bottom: 0; }
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  color: rgba(11,13,18,0.4);
+  font-style: italic;
+}
+
+/* ── FOOTER OF CARD ── */
+.card-footer {
+  background: var(--paper2); padding: 0.85rem 1.75rem;
+  border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.footer-meta {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.06em;
+  color: #6a6258;
+}
+.footer-meta strong { color: var(--ink); font-weight: 600; }
+.footer-sources { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.src-chip {
+  font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.05em;
+  padding: 0.18rem 0.5rem; background: var(--surface);
+  border: 1px solid var(--rule2); color: #6a6258;
+}
+
+/* ── MANIFESTO ── */
+.manifesto {
+  max-width: 1320px; margin: 2rem auto; padding: 2.5rem 2rem;
+  background: var(--ink); color: var(--paper);
+  position: relative; overflow: hidden;
+}
+.manifesto::before {
+  content: 'TRUST';
+  position: absolute; right: -1.5rem; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: var(--display); font-size: 7rem;
+  color: rgba(241,236,226,0.04); white-space: nowrap; pointer-events: none;
+  letter-spacing: 0.15em;
+}
+.manifesto-title {
+  font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.05em;
+  color: var(--red); margin-bottom: 0.75rem;
+  position: relative; z-index: 1;
+}
+.manifesto-body {
+  font-size: 0.95rem; line-height: 1.75;
+  color: rgba(241,236,226,0.85); font-weight: 400;
+  position: relative; z-index: 1; max-width: 780px;
+}
+.manifesto-body strong { color: var(--paper); font-weight: 600; }
+.manifesto-body em { color: var(--red); font-style: italic; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  background: var(--ink); color: var(--paper);
+  padding: 1.5rem 1.75rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem; border-top: 4px solid var(--red);
+}
+.foot-logo { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.05em; }
+.foot-logo em { color: var(--red); font-style: normal; }
+.foot-note {
+  font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.03em;
+  color: rgba(241,236,226,0.35); max-width: 640px; line-height: 1.7;
+}
+.foot-note strong { color: rgba(241,236,226,0.6); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-formula { max-width: 480px; }
+}
+@media (max-width: 760px) {
+  .card-head { grid-template-columns: 1fr; }
+  .trust-block { grid-template-columns: 1fr; }
+  .sub-metrics { flex-direction: row; flex-wrap: wrap; }
+  .sub-metric { min-width: 140px; flex: 1; }
+  .issue-row { grid-template-columns: 1fr; }
+  .issue-name { padding: 0.5rem 0.85rem; font-size: 0.85rem; }
+  .issue-says, .issue-does { border-right: none; border-bottom: 1px solid var(--rule); }
+  .issue-align { border-left: none; padding: 0.5rem; flex-direction: row; gap: 0.4rem; }
+  .align-icon { font-size: 1rem; margin-bottom: 0; }
+  .contra-compare { grid-template-columns: 1fr; }
+  .contra-vs { transform: rotate(90deg); }
+  .contra-headline { padding-right: 0; margin-top: 1.5rem; }
+  .tab-btn { font-size: 0.52rem; padding: 0.7rem 0.4rem; }
+  header { padding: 0 1rem; }
+  .hlogo-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hlogo">
+    Who They <em>Serve</em>
+    <span class="hlogo-sep">A Political Accountability Index · The Full Record</span>
+  </div>
+  <div class="hbadge"><a href="index.html" style="color:rgba(241,236,226,0.6);text-decoration:none;margin-right:1rem;">← Home</a><a href="map.html" style="color:rgba(241,236,226,0.6);text-decoration:none;margin-right:1rem;">Map</a><a href="senate-2026.html" style="color:rgba(241,236,226,0.6);text-decoration:none;">2026 Senate</a></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">▸ One Unified Rating · Built from Procedural Accountability + Documented Hypocrisy</div>
+    <h1 class="hero-title">
+      How much can you<br>
+      <em>actually trust</em> them?
+    </h1>
+    <p class="hero-lede">
+      <strong>The Trustworthiness Rating</strong> combines the Accountability Score (procedural conduct) with the Hypocrisy Index (documented say-do gaps) into one unified 0–100 metric. Then we show you exactly where each politician stands on the <strong>top economic and social issues of 2026</strong> — what they say, what they've done, and whether those match.
+    </p>
+  </div>
+  <div class="hero-formula">
+    <div class="formula-title">⊕ The Formula</div>
+    <div class="formula-body">
+      Trust = <em>Accountability</em><br>
+      minus <em>Hypocrisy</em>
+    </div>
+    <div class="formula-note">
+      <strong>65% Accountability weight</strong> + <strong>35% Hypocrisy penalty</strong><br>
+      Graded A through F. Issue-by-issue say-do gaps drive the hypocrisy number.
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><strong>16</strong>Politicians Indexed</div>
+  <div class="stat"><strong class="blue">9D / 7R</strong>Balanced Cohort</div>
+  <div class="stat"><strong class="green">8</strong>Top 2026 Issues Tracked</div>
+  <div class="stat"><strong class="red">6</strong>Executive Branch Figures</div>
+  <div class="stat"><strong>2026</strong>Midterm Cycle</div>
+</div>
+
+<!-- CONTROLS -->
+<div class="control-bar">
+  <span class="flabel">Filter:</span>
+  <div class="fchip active" data-f="all" onclick="filter('all',this)">All</div>
+  <div class="fchip" data-f="senate" onclick="filter('senate',this)">Senate</div>
+  <div class="fchip" data-f="house" onclick="filter('house',this)">House</div>
+  <div class="fchip" data-f="executive" onclick="filter('executive',this)">Executive Branch</div>
+  <div class="fchip" data-f="d" onclick="filter('d',this)">Democrats</div>
+  <div class="fchip" data-f="r" onclick="filter('r',this)">Republicans</div>
+  <div class="divider-v"></div>
+  <span class="flabel">Sort:</span>
+  <div class="fchip active" data-s="trust-high" onclick="sort('trust-high',this)">Most Trustworthy ↓</div>
+  <div class="fchip" data-s="trust-low" onclick="sort('trust-low',this)">Least Trustworthy</div>
+  <div class="fchip" data-s="civic-high" onclick="sort('civic-high',this)">Best Accountability</div>
+  <div class="fchip" data-s="hyp-high" onclick="sort('hyp-high',this)">Most Hypocritical</div>
+  <div class="fchip" data-s="name" onclick="sort('name',this)">A–Z</div>
+</div>
+
+<!-- CONTENT -->
+<main class="content">
+  <div class="section-title">The Record</div>
+  <div class="section-sub">Trustworthiness · Issue Positions · Full Scorecard · Hypocrisy · Consistency</div>
+  <div id="cardList"></div>
+</main>
+
+<!-- MANIFESTO -->
+<div class="manifesto">
+  <div class="manifesto-title">"I Fight For Working Americans"</div>
+  <div class="manifesto-body">
+    Every politician claims to help the working class. <strong>Few actually vote that way.</strong> A senator who campaigns on "lowering costs for families" and then votes for a tax cut where 83% of benefits go to the top 10% isn't fighting for you — they're <em>using your voice to help someone else</em>.
+    <br><br>
+    The Issue Positions panel shows what each politician says about <strong>taxes, healthcare, abortion, climate, immigration, workers, guns, and democracy</strong> — then what they actually voted for. When those match, you see green. When they diverge, you see red. <strong>You decide what to do with the information.</strong>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">Civic<em>Score</em></div>
+  <div class="foot-note">
+    <strong>TRUSTWORTHINESS FORMULA:</strong> Trust = (Accountability × 0.65) + ((100 − Hypocrisy) × 0.35). Issue positions evaluated on 8 top-polled 2026 concerns per AP-NORC and Gallup: Taxes & Working Families, Healthcare, Abortion, Climate, Immigration, Workers' Rights, Guns, Democracy & Voting. Say-Do alignment flagged as Match / Mixed / Gap. All data from Congress.gov, GovTrack, OpenSecrets, FEC. AI-synthesized analysis — verify primary sources. Nonpartisan methodology.<br><br>
+    <a href="changelog.html" style="color:rgba(241,236,226,0.55);text-decoration:none;border-bottom:1px solid rgba(241,236,226,0.25);font-family:var(--mono);font-size:0.55rem;letter-spacing:0.06em;">METHODOLOGY v1.0 · LAST UPDATED APRIL 2026 · VIEW CHANGELOG →</a>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════════
+
+const WEIGHTS = { integrity:0.25, financial:0.20, donor:0.20, media:0.15, civic:0.20 };
+const CRIT_LABELS = {
+  integrity: 'Integrity (Values vs. Votes)',
+  financial: 'Financial Disclosure',
+  donor:     'Donor Transparency',
+  media:     'Media Sentiment',
+  civic:     'Civic Engagement'
+};
+
+// The 8 top issues of 2026
+const ECONOMIC_ISSUES = ['taxes', 'healthcare', 'workers', 'climate'];
+const SOCIAL_ISSUES   = ['abortion', 'immigration', 'guns', 'democracy'];
+
+const ISSUE_META = {
+  taxes:       { name: 'Taxes & Working Families', group: 'economic' },
+  healthcare:  { name: 'Healthcare & Drug Prices', group: 'economic' },
+  workers:     { name: "Workers' Rights & Wages",   group: 'economic' },
+  climate:     { name: 'Climate & Energy',          group: 'economic' },
+  abortion:    { name: 'Abortion & Reproductive Rights', group: 'social' },
+  immigration: { name: 'Immigration',               group: 'social' },
+  guns:        { name: 'Gun Policy',                group: 'social' },
+  democracy:   { name: 'Democracy & Voting Rights', group: 'social' }
+};
+
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+
+const POLS = [
+  // ══════════════════════════════════════════════════════
+  // DONALD TRUMP (45th & 47th President)
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'trump',
+    name: 'Donald', nameItalic: 'Trump',
+    party: 'R', chamber: 'Executive', state: 'Federal',
+    title: '47th President of the United States', term: 'Current (2025–2029)',
+    race: 'President', raceClass: 'rating-executive',
+    economicFocus: {
+      tier: 'wealthy',
+      verdict: 'Policies Favor Wealthier Voters & Large Corporations',
+      note: 'The One Big Beautiful Bill Act (2025) cut federal healthcare spending $1T+ while extending top-heavy 2017 tax cuts. Tariffs function as a regressive consumption tax — estimated $1,500/household in 2026, hitting lower-income families hardest as % of income. Deregulation agenda benefits corporate interests.'
+    },
+    scores: {
+      integrity:  { score: 42, note: 'Campaigns on helping working-class Americans; policies consistently benefit wealthy and corporations. Frequent documented position reversals on tariffs, foreign policy, and key commitments.' },
+      financial:  { score: 38, note: 'Refused to release tax returns as candidate. Business empire creates extensive conflict-of-interest exposure. Multiple ongoing legal matters related to business dealings. Emoluments concerns documented in first term.' },
+      donor:      { score: 45, note: 'Heavy reliance on mega-donors and self-funding. Unprecedented post-presidency fundraising via Save America PAC and Super PACs. Donor concentration raises significant policy-capture concerns.' },
+      media:      { score: 32, note: 'Historic volume of documented falsehoods (30,000+ in first term per fact-checkers). Two impeachments. Multiple criminal indictments and one felony conviction. Polarizing coverage driven by factual record.' },
+      civic:      { score: 48, note: 'Commands massive rally engagement and media presence. However, has declined many debates and traditional press engagements. Has governed heavily via executive order (254+ in second term by April 2026).' }
+    },
+    issues: {
+      taxes: {
+        says: 'Tax cuts for working families and American workers.',
+        does: 'Signed One Big Beautiful Bill Act (2025) extending 2017 TCJA provisions that delivered 65% of benefits to top 20%. Tariffs add regressive $1,500/household tax burden in 2026, hitting lower incomes harder as % of income.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'Protects Medicare, wants "great healthcare" and lower drug prices.',
+        does: 'OBBBA (2025) cut $1T+ from federal healthcare spending including Medicaid. Repeatedly tried to repeal ACA (first term). Has NOT advanced comprehensive replacement. Policy reduces, not expands, coverage.',
+        align: 'gap'
+      },
+      workers: {
+        says: 'Champion of American workers; revitalize manufacturing.',
+        does: 'Tariffs create some manufacturing incentive but raise consumer prices. Opposed PRO Act. First term NLRB appointees rolled back union protections. Mixed — pro-manufacturing rhetoric, anti-organized-labor policy.',
+        align: 'mixed'
+      },
+      climate: {
+        says: '"Drill baby drill" — energy independence through fossil fuels.',
+        does: 'Withdrew from Paris Agreement (twice). Rolled back EPA regulations. Cut climate investments. Policy matches rhetoric — consistent anti-climate-action posture.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Proud of overturning Roe; wants states to decide.',
+        does: 'Three Supreme Court appointees provided Dobbs majority. Policy matches stated goal of ending federal abortion right. Consistency.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Mass deportation, border security, America first.',
+        does: 'Invoked Alien Enemies Act for deportations. OBBBA funds $170B for enforcement. Policy matches aggressive rhetoric. Consistency (regardless of merit).',
+        align: 'match'
+      },
+      guns: {
+        says: 'Strong Second Amendment defender.',
+        does: 'Signed Bipartisan Safer Communities Act NOT applicable (Biden). First term directed bump stock ban then reversed. Generally pro-gun-rights votes and appointments. Mostly consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Defends American democracy and Constitution.',
+        does: 'Refused to concede 2020 election. Incited Jan 6 per House investigation. Pardoned Jan 6 defendants. VP Vance asserted judges "aren\'t allowed to control executive\'s legitimate power." Major contradiction between stated and demonstrated positions on democratic norms.',
+        align: 'gap'
+      }
+    },
+    summary: "Trump shows sharp consistency on social and cultural issues (immigration, abortion, climate) where policy matches rhetoric. But massive gaps on economic claims — 'working class champion' branding vs. consistently top-heavy tax policy and healthcare cuts. The democracy alignment is the most severe — stated constitutional defense vs. documented actions around 2020 election and Jan 6.",
+    contradictions: [
+      {
+        headline: "Claims to be a <em>working-class champion</em> — signed law cutting $1T+ from healthcare for working families",
+        severity: 'high',
+        personal: { label: 'Campaign Brand', text: "Core 2024 campaign positioning: 'forgotten men and women,' champion of working-class Americans left behind by globalization and elites." },
+        voting:   { label: 'Signed Into Law', text: "One Big Beautiful Bill Act (July 2025) cut federal healthcare spending by $1 trillion+ per CBO, added 80-hour/month work requirements to Medicaid, and extended top-heavy tax cuts. Distributional impact falls hardest on working-class voters." },
+        evidence: "CBO scoring of OBBBA, NILC analysis, White House record"
+      },
+      {
+        headline: "Preached <em>constitutional order</em> — pardoned Jan 6 defendants who attacked Capitol Police",
+        severity: 'high',
+        personal: { label: 'Public Position', text: "Campaigns on rule of law, supporting police ('back the blue'), and constitutional order." },
+        voting:   { label: 'Actual Actions', text: "On day one of second term, pardoned Jan 6 defendants including those convicted of assaulting Capitol Police officers. Refused to accept 2020 election results. VP Vance publicly asserted judges cannot check executive power." },
+        evidence: "Executive orders Jan 2025, Jan 6 committee report, federal court rulings"
+      },
+      {
+        headline: "Said tariffs would be <em>'paid by foreign countries'</em> — economists document they're paid by Americans",
+        severity: 'high',
+        personal: { label: 'Public Claim', text: "Repeatedly stated that tariffs are 'paid by China' or foreign exporters — not American consumers or businesses." },
+        voting:   { label: 'Economic Reality', text: "Tax Policy Center and Tax Foundation estimate tariffs amount to $1,500/household tax increase in 2026, with 0.9 percentage-point rise in federal tax rate for bottom quintile (largest since 1993). Supreme Court struck down IEEPA tariffs as exceeding presidential authority Feb 2026." },
+        evidence: "Tax Policy Center tariff tracker, Tax Foundation analysis, Trump v. IEEPA SCOTUS ruling 2/2026"
+      }
+    ],
+    consistency: [
+      "Immigration: rhetoric and policy genuinely aligned. Mass deportation promises being executed through executive action, detention expansion, and agency restructuring.",
+      "Climate/energy: consistent 'drill baby drill' position from campaign through Paris withdrawal and EPA rollbacks.",
+      "Abortion: consistent — promised conservative SCOTUS nominees, delivered them, Dobbs followed."
+    ],
+    sources: ['CBO', 'White House', 'Tax Policy Center', 'Supreme Court', 'Federal Register', 'OpenSecrets'],
+    sourceSlug: { opensecrets: 'N00023864' },
+    limitations: {
+      headline: "This score reflects a polarizing two-term president whose record has unusual evaluation challenges.",
+      items: [
+        "<strong>Aggregating two non-consecutive terms is unusual.</strong> Trump's first term (2017–2021) and second term (2025–present) are scored as one record. Some critics argue these should be evaluated separately given different staff, priorities, and political contexts.",
+        "<strong>Executive actions are weighted equally to legislation.</strong> Many of Trump's most significant policy moves are executive orders rather than signed laws. The rubric treats both as 'actions taken' but reasonable people may weight them differently.",
+        "<strong>Public statements span 40+ years and 75,000+ tweets.</strong> Selecting which statements to compare against actions necessarily involves judgment about which are core positions vs. rhetorical flourishes. We prioritize repeated, on-record campaign promises.",
+        "<strong>The 'working-class champion' contradiction depends on CBO distributional analysis.</strong> CBO methodology has been disputed by some conservative economists. Our score reflects mainstream nonpartisan economic consensus but is not the only legitimate analysis."
+      ],
+      confidence: "Medium-High. Long public record provides extensive data, but volume of statements and unique constitutional position create interpretive challenges."
+    },
+  },
+
+  // ══════════════════════════════════════════════════════
+  // JD VANCE (50th Vice President)
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'vance',
+    name: 'J.D.', nameItalic: 'Vance',
+    party: 'R', chamber: 'Executive', state: 'Federal',
+    title: '50th Vice President of the United States', term: 'Current (2025–2029)',
+    race: 'Vice President', raceClass: 'rating-executive',
+    economicFocus: {
+      tier: 'mixed',
+      verdict: 'Populist Rhetoric, Policies Favor Wealthier Voters',
+      note: 'Cast tie-breaking vote for One Big Beautiful Bill Act with top-heavy tax cuts and Medicaid reductions. Championed some genuinely populist measures (insulin cap cosponsor, bank exec clawback). Backed by billionaire tech donors (Thiel, Musk). Rhetoric outpaces policy distribution.'
+    },
+    scores: {
+      integrity:  { score: 45, note: 'Most dramatic position evolution of any figure indexed. Publicly called Trump "cultural heroin" and "America\'s Hitler" in 2016; became most loyal Trump surrogate. Has stated the reversal was genuine belief change.' },
+      financial:  { score: 65, note: 'Senate disclosures filed on time. Venture capital background via Peter Thiel-backed firm creates complex financial picture but no violations documented.' },
+      donor:      { score: 48, note: 'Senate campaign heavily funded by Peter Thiel ($15M) and tech/crypto billionaires. Selection as VP directly connected to tech mogul advocacy (Thiel, Musk, Sacks per reporting). Documented donor-pipeline pattern.' },
+      media:      { score: 52, note: 'Mixed coverage. Hillbilly Elegy gave him national credibility; VP tenure has drawn criticism for pro-Trump-executive-power positions. No formal ethics investigations.' },
+      civic:      { score: 55, note: 'Missed 22% of Senate votes (Feb 2023-Jan 2025) — much worse than Senate median of 2.8%. As VP has cast multiple tie-breaking votes. Active foreign policy portfolio.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Tax relief for working-class and middle-class families.',
+        does: 'Cast tie-breaking vote for OBBBA extending top-heavy tax cuts. Classic populist-rhetoric-vs-distributional-reality gap.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'Lower drug prices; cosponsored insulin cap bill as senator.',
+        does: 'GENUINELY cosponsored Medicare drug negotiation support and insulin cap bills as senator. Cast tie-breaking VP vote for OBBBA cutting $1T from healthcare. Rare case of genuine-but-incomplete alignment.',
+        align: 'mixed'
+      },
+      workers: {
+        says: 'Revitalizing American manufacturing for working-class families.',
+        does: 'Some genuinely populist positions (bank exec clawback, community banks). Opposed PRO Act. Backed tariffs for manufacturing. Mixed record — more pro-worker rhetoric than most GOP but constrained by Trump agenda.',
+        align: 'mixed'
+      },
+      climate: {
+        says: 'Energy dominance; skeptical of climate policy costs.',
+        does: 'Consistent anti-climate-regulation votes. Supports oil/gas expansion. Matches rhetoric.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Pro-life; states should decide post-Dobbs.',
+        does: 'Consistent pro-life voting record. Has supported natalist policy proposals.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Secure border, mass deportation for those here illegally.',
+        does: 'Immigration was top legislative focus as senator (19% of sponsored bills). Consistent hawkish positions.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Strong Second Amendment supporter.',
+        does: 'Consistent pro-gun voting record.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Reform federal government; restore executive authority.',
+        does: 'Publicly wrote "judges aren\'t allowed to control the executive\'s legitimate power" after courts blocked Trump actions. Has questioned 2020 election legitimacy in past statements. Major democratic-norms concern.',
+        align: 'gap'
+      }
+    },
+    summary: "Vance is the most ideologically interesting figure in the dataset — he has genuinely populist instincts (insulin caps, bank accountability) mixed with loyalty to a policy agenda that contradicts them. His dramatic Trump-position reversal (from 'America's Hitler' to most loyal defender) is unique in modern American politics. The rhetoric-reality gap on working-class economics is sharp.",
+    contradictions: [
+      {
+        headline: "Called Trump <em>'America's Hitler'</em> in 2016 — now defends Trump's every executive action",
+        severity: 'high',
+        personal: { label: 'Documented Past Statements', text: "In 2016 private messages and interviews, Vance called Trump 'cultural heroin,' 'noxious,' 'reprehensible,' and 'America's Hitler.' Was one of the sharpest Never-Trump voices." },
+        voting:   { label: 'Current Position', text: "Most loyal Trump surrogate. Cast tie-breaking votes for controversial cabinet nominees (Hegseth). Wrote that 'judges aren't allowed to control executive's legitimate power.' Complete positional reversal." },
+        evidence: "Vance 2016 text messages (disclosed), 2016 interviews and writings, current VP statements"
+      },
+      {
+        headline: "Populist <em>'working class champion'</em> — cast tie-breaking vote cutting working-class healthcare",
+        severity: 'high',
+        personal: { label: 'Brand Position', text: "Built entire political identity on representing forgotten working-class from Middletown, Ohio. Hillbilly Elegy brand." },
+        voting:   { label: 'Actual Vote', text: "Cast tie-breaking VP vote for One Big Beautiful Bill Act cutting $1T+ from Medicaid and healthcare programs that disproportionately serve working-class families. Directly opposite of stated constituency's interests." },
+        evidence: "Senate tie-breaking vote record, CBO OBBBA scoring"
+      },
+      {
+        headline: "Rose through <em>billionaire tech donor network</em> — campaigns against coastal elites",
+        severity: 'med',
+        personal: { label: 'Campaign Framing', text: "Frames political rise as grassroots working-class voice against coastal elites and the establishment." },
+        voting:   { label: 'Donor Reality', text: "Senate run backed by $15M from Peter Thiel. VP selection reportedly influenced by Musk, Thiel, Sacks. Rose through venture capital via Thiel-backed Mithril Capital. His path was explicitly through billionaire networks he rhetorically opposes." },
+        evidence: "FEC 2022 Ohio Senate filings, reporting on VP selection process"
+      }
+    ],
+    consistency: [
+      "Genuinely broke with GOP on some economic populist measures as senator — Medicare drug negotiation support, insulin cap cosponsorship, community bank protection.",
+      "Immigration: consistent hawkish positioning from senator to VP.",
+      "Catholic social teaching influence: has consistently cited it and pursued natalist policy proposals."
+    ],
+    sources: ['Senate Roll Call', 'CBO', 'FEC', 'GovTrack', 'Federal Register'],
+    sourceSlug: { govtrack: 'V000137', opensecrets: 'N00033240' },
+    limitations: {
+      headline: "Score reflects a short Senate record (2 years) followed by a Vice Presidency where the role itself reduces independent voting visibility.",
+      items: [
+        "<strong>Only ~24 months of Senate voting record</strong> before transitioning to VP. Statistical confidence on voting patterns is lower than for senators with multiple terms.",
+        "<strong>Vice President role limits independent action.</strong> As VP, Vance's votes are tie-breakers in the Senate and his policy stances reflect administration positions. Disentangling personal record from administration alignment is genuinely difficult.",
+        "<strong>The 'Trump position reversal' is heavily weighted.</strong> The shift from 2016 'America's Hitler' comments to current loyalty is one of the most-cited contradictions, but reasonable observers may consider this a normal political evolution rather than a hypocrisy.",
+        "<strong>Pre-political writings (Hillbilly Elegy era) inform interpretation.</strong> We treat his published views from 2016 as part of his public record. Some would argue private-citizen statements before political office should be weighted less."
+      ],
+      confidence: "Medium. Limited Senate tenure plus VP role complications mean this score will firm up significantly with additional cycles."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // JOE BIDEN (46th President)
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'biden',
+    name: 'Joe', nameItalic: 'Biden',
+    party: 'D', chamber: 'Executive', state: 'Federal',
+    title: '46th President of the United States', term: 'Former (2021–2025)',
+    race: 'Former President', raceClass: 'rating-former',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class & Middle-Class Voters',
+      note: 'Inflation Reduction Act delivered Medicare drug negotiation, insulin cap, and corporate minimum tax. Bipartisan Infrastructure Law and CHIPS Act created manufacturing jobs. Child Tax Credit expansion cut child poverty nearly in half. Voting record genuinely matched working-family rhetoric.'
+    },
+    scores: {
+      integrity:  { score: 72, note: 'Stated priorities on infrastructure, climate, drug prices, and unions were delivered through legislation. Age and mental fitness concerns created political integrity questions (withdrawal from 2024 race). Hunter Biden pardon contradicted prior public commitment.' },
+      financial:  { score: 78, note: 'Presidential financial disclosures filed. No personal corruption findings despite extensive Republican investigation of Biden family finances. Hunter Biden business dealings raised appearance concerns but no direct evidence of presidential corruption.' },
+      donor:      { score: 68, note: 'Traditional Democratic fundraising apparatus. Heavy reliance on large-dollar donors alongside small-donor base. Standard Democratic donor concentration in finance, legal, tech, entertainment.' },
+      media:      { score: 58, note: 'Mixed coverage. Positive on legislative achievements and COVID response; highly negative on inflation, Afghanistan withdrawal, age/fitness, Hunter Biden. Statistically lowest approval of modern presidents at end of term.' },
+      civic:      { score: 62, note: 'Limited press engagement compared to predecessors. Reduced public schedule in final year raised transparency concerns. Delivered major bipartisan legislation but communication of accomplishments was notably weak.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Wealthy and corporations should pay more; middle-class tax cuts.',
+        does: 'IRA corporate minimum tax (15%) on companies earning $1B+. CTC expansion (2021) cut child poverty nearly in half. Consistent with stated priorities. Did not raise top individual rates due to Senate math.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Lower drug prices; protect Medicare; build on ACA.',
+        does: 'IRA enabled Medicare drug negotiation, capped insulin at $35/month, $2,000 annual drug cap (2025). Expanded ACA subsidies. Major consistency.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Most pro-union president in history; restore manufacturing.',
+        does: 'NLRB appointees strengthened union protections. Walked UAW picket line (first president to do so). CHIPS Act created manufacturing jobs. Did not pass PRO Act but consistent pro-labor actions.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Most significant climate action in US history.',
+        does: 'IRA provided $369B in climate investments — largest in US history. Rejoined Paris Agreement. Protected 12.5M acres in 2023. Delivered on stated priority.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Supports codifying Roe into federal law.',
+        does: 'Championed Womens Health Protection Act (blocked by filibuster). Executive actions to protect abortion access post-Dobbs. Consistent with stated position within structural constraints.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Humane reform with security; end family separation.',
+        does: 'Ended travel bans; reunified separated families. But had historic border numbers in 2023. Supported 2024 bipartisan border bill (blocked by GOP at Trump request). Mixed outcome but intent matched stated commitments.',
+        align: 'mixed'
+      },
+      guns: {
+        says: 'Universal background checks, assault weapons ban.',
+        does: 'Signed Bipartisan Safer Communities Act (2022) — first major federal gun legislation in 30 years. Full AWB not achieved due to filibuster math. Delivered what was possible.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Defend democracy; voting rights; peaceful transfer of power.',
+        does: 'Supported Freedom to Vote Act (blocked). Peaceful transfer to Trump (Jan 2025) despite political opposition. Appointed Justice Jackson. Consistent.',
+        align: 'match'
+      }
+    },
+    summary: "Biden's issue alignment is among the strongest in this dataset — his legislative record genuinely matched his campaign promises on infrastructure, climate, drug prices, and labor. The primary hypocrisies are personal-political: the Hunter Biden pardon after publicly committing not to, and handling of age/fitness concerns through 2024 until political pressure forced withdrawal.",
+    contradictions: [
+      {
+        headline: "Promised <em>he would not pardon Hunter</em> — then pardoned him after losing 2024 election",
+        severity: 'high',
+        personal: { label: 'Public Commitment', text: "Biden explicitly and repeatedly stated throughout 2023 and 2024 that he would NOT pardon his son Hunter Biden, including during a June 2024 ABC interview." },
+        voting:   { label: 'Actual Action', text: "In December 2024, after losing the election, Biden issued a sweeping pardon for Hunter Biden covering a 10-year period — directly contradicting months of public statements. Largest presidential reversal on a specific personal commitment in recent memory." },
+        evidence: "ABC News interview June 2024, White House pardon proclamation Dec 2024, multiple public statements throughout 2024"
+      },
+      {
+        headline: "Insisted he was <em>fit for second term</em> — withdrew after debate performance",
+        severity: 'med',
+        personal: { label: 'Public Position', text: "Through spring and early summer 2024, Biden and his team repeatedly dismissed age/fitness concerns and insisted he would run and win a second term." },
+        voting:   { label: 'Actual Events', text: "After June 2024 debate performance, Democratic Party and donor pressure forced withdrawal on July 21, 2024. Internal White House mobility and cognitive accommodations were reported post-administration. Raised questions about transparency during his term." },
+        evidence: "Biden public statements 2024, debate broadcast June 2024, withdrawal letter July 21 2024"
+      }
+    ],
+    consistency: [
+      "Bipartisan Infrastructure Law: delivered on core 2020 campaign promise — $1.2T investment, largest infrastructure bill in decades.",
+      "Pro-union commitments: walked UAW picket line (first president ever), NLRB strengthened, manufacturing investment delivered.",
+      "Climate commitments: IRA was largest climate bill in US history, matching stated ambition within Senate math constraints.",
+      "Drug price commitments: Medicare negotiation, insulin cap, and drug cap delivered through IRA — matched decades of stated position."
+    ],
+    sources: ['CBO', 'White House Archives', 'Congressional Record', 'GovTrack'],
+    sourceSlug: { govtrack: 'B000444' },
+    limitations: {
+      headline: "Score reflects a 50-year political career, with most weight on the 2021–2025 presidency.",
+      items: [
+        "<strong>Hunter Biden pardon weighting is judgment-laden.</strong> The pardon contradicts an earlier explicit public commitment, but observers disagree on how heavily personal/family decisions should weigh against policy contradictions.",
+        "<strong>2024 withdrawal context is contested.</strong> Whether the late-cycle withdrawal reflects integrity or earlier denial of declining capacity is a matter of interpretation. We document both the public commitment and the timeline.",
+        "<strong>Pre-presidential Senate record (1973–2009) is included but lightly weighted.</strong> Some critics argue earlier votes (e.g., 1994 Crime Bill) should weigh more; others argue old votes don't reflect current positions.",
+        "<strong>Inflation Reduction Act distributional analysis depends on CBO and JCT scoring.</strong> Both are nonpartisan but methodologically contested by some economists."
+      ],
+      confidence: "High. Extensive public record across multiple decades and roles provides strong evaluative basis."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // KAMALA HARRIS (49th Vice President)
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'harris',
+    name: 'Kamala', nameItalic: 'Harris',
+    party: 'D', chamber: 'Executive', state: 'California',
+    title: '49th Vice President of the United States', term: 'Former (2021–2025)',
+    race: 'Former VP · 2024 Nominee', raceClass: 'rating-former',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class & Middle-Class Voters',
+      note: 'Cast 33 tie-breaking Senate votes — most in VP history — passing American Rescue Plan and IRA with drug price negotiation, corporate minimum tax, and climate investment. Senate record championed paid family leave, affordable housing, free tuition. Consistent with working-family rhetoric.'
+    },
+    scores: {
+      integrity:  { score: 58, note: 'Documented position reversals between 2019 primary positions (Medicare for All, fracking ban, mandatory gun buybacks) and 2024 campaign. Campaign explained changes as policy evolution; critics called them opportunistic.' },
+      financial:  { score: 75, note: 'Senate and VP financial disclosures filed on time. No STOCK Act violations. Spouse Doug Emhoff\'s legal practice created some complexity but handled via ethics agreements.' },
+      donor:      { score: 62, note: '2024 presidential campaign raised record $1B+ quickly. Heavy reliance on large-dollar donors and traditional Democratic infrastructure. Some transparency around bundlers. Standard Democratic donor concentration.' },
+      media:      { score: 54, note: 'Mixed coverage throughout VP tenure. Criticized for border portfolio outcomes, staff turnover, communication style. 2024 campaign coverage was more positive but compressed timeline limited scrutiny.' },
+      civic:      { score: 68, note: 'Active VP engagement on abortion rights (post-Dobbs tour), voting rights, small business. Cast more tie-breaking votes than any VP in history. Some criticism of limited press conferences as VP.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Wealthy pay fair share; middle-class tax cuts and CTC expansion.',
+        does: 'Cast tie-breaking vote for IRA corporate minimum tax. 2024 campaign supported CTC expansion. Senate record aligned. Consistent.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Lower drug prices, expand ACA, protect reproductive healthcare.',
+        does: 'Tie-breaking vote for IRA drug price negotiation. Led post-Dobbs reproductive rights advocacy. Consistent.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Pro-union; paid family leave; raise minimum wage.',
+        does: 'Senate cosponsor of PRO Act, paid leave bills. VP vote for ARP and IRA provisions aiding workers. Consistent.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Climate crisis is existential; aggressive clean energy investment.',
+        does: '2019 supported fracking ban; 2024 abandoned that position — called it policy evolution. Tie-breaking IRA vote delivered climate legislation. Mixed consistency due to position shift.',
+        align: 'mixed'
+      },
+      abortion: {
+        says: 'Pro-choice; codify Roe; protect access.',
+        does: 'Became administration\'s lead post-Dobbs voice. Visited abortion clinic as sitting VP (first ever). Consistent long-term record.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Comprehensive reform with border security.',
+        does: 'Biden gave her "root causes" portfolio, not border enforcement. Criticized for both. 2024 shifted to tougher enforcement rhetoric. Mixed on execution; consistent on comprehensive reform intent.',
+        align: 'mixed'
+      },
+      guns: {
+        says: 'Background checks, assault weapons ban.',
+        does: '2019 supported mandatory buybacks; 2024 did not. Supported Safer Communities Act. Some position shift but consistent on core safety measures.',
+        align: 'mixed'
+      },
+      democracy: {
+        says: 'Protect voting rights, democratic norms, peaceful transfer of power.',
+        does: 'Presided over Jan 6 certification of her own loss (Jan 2025) — notable democratic norm adherence. Led voting rights advocacy as VP. Consistent.',
+        align: 'match'
+      }
+    },
+    summary: "Harris has strong issue alignment on healthcare, labor, abortion, and democracy — but documented position reversals between 2019 primary and 2024 campaign create consistency concerns on climate (fracking), guns (buybacks), and immigration (enforcement). She framed these as evolution; critics called them opportunistic. Her VP record of 33 tie-breaking votes genuinely passed major working-family legislation.",
+    contradictions: [
+      {
+        headline: "Supported <em>fracking ban in 2019</em> — abandoned position in 2024 campaign",
+        severity: 'med',
+        personal: { label: '2019 Position', text: "During 2019 Democratic primary, Harris explicitly supported banning fracking, part of aggressive climate platform." },
+        voting:   { label: '2024 Position', text: "In 2024 campaign, reversed position and stated she would not ban fracking — seen as strategic move for Pennsylvania vote. Campaign framed as policy evolution; critics characterized as opportunistic reversal." },
+        evidence: "2019 CNN town hall, 2024 campaign statements"
+      },
+      {
+        headline: "Prosecutor career marketed as <em>'progressive prosecutor'</em> — record more punitive than branding",
+        severity: 'med',
+        personal: { label: 'Political Brand', text: "Rose through California politics partially on 'progressive prosecutor' framing, suggesting reform-oriented criminal justice approach." },
+        voting:   { label: 'Actual Record', text: "As SF DA and CA AG, fought to uphold wrongful convictions, resisted DNA testing in some cases, implemented truancy prosecution of parents. Progressive critics documented significant gap between brand and prosecutorial record. Harris acknowledged some critiques in 2019/2024 campaigns." },
+        evidence: "CA AG records, academic analysis of prosecutor tenure, 2019 presidential campaign controversies"
+      },
+      {
+        headline: "Supported <em>Medicare for All</em> in 2019 — dropped position by 2024",
+        severity: 'low',
+        personal: { label: '2019 Position', text: "Cosponsored Bernie Sanders' Medicare for All bill in Senate and supported in 2019 primary, though with documented waffling." },
+        voting:   { label: '2024 Position', text: "Dropped Medicare for All support; campaigned on strengthening ACA and public option. Position evolved across multiple campaigns." },
+        evidence: "Senate cosponsorship records, 2024 campaign policy documents"
+      }
+    ],
+    consistency: [
+      "Abortion rights: consistent and became lead administration voice post-Dobbs — visited clinic as sitting VP (first ever).",
+      "Labor: long-standing union support, paid family leave cosponsorship, PRO Act backing.",
+      "Cast 33 tie-breaking Senate votes — most in VP history — passing major progressive legislation (ARP, IRA).",
+      "Democratic norms: presided over Jan 6 certification of her own loss to Trump (Jan 2025)."
+    ],
+    sources: ['Senate Roll Call', 'GovTrack', 'White House Archives', 'CBO', 'FEC'],
+    sourceSlug: { govtrack: 'H001075', opensecrets: 'N00036915' },
+    limitations: {
+      headline: "Score reflects a Senator-then-VP path with documented position shifts between 2019 primary and 2024 campaign.",
+      items: [
+        "<strong>The 2019 vs. 2024 position changes are heavily weighted.</strong> Reasonable observers may classify these as legitimate evolution rather than hypocrisy. Our rubric treats explicit campaign-cycle reversals as documented contradictions.",
+        "<strong>VP role limits direct vote attribution.</strong> The 33 tie-breaking votes are credited to her, but most legislative outcomes are White House/Congress products where her individual influence is harder to isolate.",
+        "<strong>Short Senate tenure (2017–2021) limits voting-record statistical power.</strong> Senators with longer records have more data points to evaluate consistency.",
+        "<strong>Prosecutor record (CA AG, SF DA) predates this evaluation window.</strong> Some critics argue early-career law enforcement positions are relevant; we focus on federal record where comparison is cleaner."
+      ],
+      confidence: "Medium-High. Federal record is robust; pre-Senate California record is documented but less central to the score."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // PETE BUTTIGIEG (Former Secretary of Transportation)
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'buttigieg',
+    name: 'Pete', nameItalic: 'Buttigieg',
+    party: 'D', chamber: 'Executive', state: 'Michigan',
+    title: 'Former U.S. Secretary of Transportation', term: 'Former Cabinet (2021–2025)',
+    race: 'Former Cabinet', raceClass: 'rating-former',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class & Middle-Class Voters',
+      note: 'Oversaw implementation of Bipartisan Infrastructure Law — largest transportation investment in decades, creating union construction jobs nationwide. Airline consumer protections, disability access rules, and rail safety improvements targeted everyday travelers. Policy outcomes matched working-family rhetoric.'
+    },
+    scores: {
+      integrity:  { score: 72, note: 'Stated DOT priorities (safety, jobs, equity, climate, innovation) largely delivered through Bipartisan Infrastructure Law implementation. Campaign critiques from 2020 (McKinsey background, high-dollar fundraising) created some integrity tension but not position reversals.' },
+      financial:  { score: 74, note: 'Executive branch disclosures filed on time and certified compliant by agency ethics official in 2024. 2011 mayoral campaign finance forms destroyed per Indiana state law — created historical transparency gap but no violation.' },
+      donor:      { score: 60, note: '2020 primary campaign drew progressive scrutiny over bundler disclosures and McKinsey background. Briefly stopped disclosing bundlers fall 2019, then resumed under pressure. Post-campaign dark-money nonprofit Win the Era Action Fund accepted non-disclosed large gifts.' },
+      media:      { score: 58, note: 'Mixed coverage. Praised for communication skills and infrastructure delivery; criticized heavily on East Palestine response timing and Southwest holiday meltdown handling. No formal ethics investigations.' },
+      civic:      { score: 78, note: 'Highly accessible to press and public throughout cabinet tenure. Delivered first-ever Airline Passengers with Disabilities Bill of Rights. Navy Reserve service and South Bend mayoral record demonstrate long civic engagement.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Wealthy should pay their fair share; tax relief for working families.',
+        does: 'As DOT Secretary implemented IRA clean energy tax credits reaching working-family consumers. Oversaw distribution of infrastructure tax incentives. Supported corporate minimum tax.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Lower drug prices and universal access through public option.',
+        does: 'Supported IRA drug price provisions as Cabinet official. Prior 2020 campaign proposed "Medicare for all who want it" — public option path, consistent with actions.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Pro-union; infrastructure investment creates working-class jobs.',
+        does: 'Bipartisan Infrastructure Law created hundreds of thousands of union construction jobs. DOT prioritized project labor agreements. Supported PRO Act. Union endorsements in 2020 primary.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Climate action through EV transition and transportation electrification.',
+        does: 'Implemented IRA EV incentives and charging infrastructure. Set first-ever fuel economy standards raising to 49 mpg by 2026. Delivered on stated priority.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Pro-choice; supports codifying Roe.',
+        does: 'Consistent pro-choice positioning. Limited direct policy role as Transportation Secretary but supported administration post-Dobbs actions.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Comprehensive reform with path to citizenship.',
+        does: 'Supported Biden administration positions. No direct role as Transportation Secretary. Consistent with Democratic caucus.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Background checks, assault weapons ban.',
+        does: 'Supported Bipartisan Safer Communities Act. No direct cabinet role on gun policy but consistent stated support.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Voting rights, peaceful transfer of power.',
+        does: 'Supported Democratic voting rights legislation. Peacefully transitioned DOT to new administration January 2025.',
+        align: 'match'
+      }
+    },
+    summary: "Buttigieg has strong issue alignment — his cabinet record largely delivered on stated priorities, particularly infrastructure, climate transition, and worker/union support. His hypocrisy exposure is primarily around 2020 primary campaign-finance tensions (McKinsey background, bundler disclosure lapses, dark-money nonprofit) and post-East Palestine response timing. Procedurally clean cabinet record.",
+    contradictions: [
+      {
+        headline: "Campaigned on <em>grassroots transparency</em> — briefly stopped disclosing bundlers in 2019",
+        severity: 'med',
+        personal: { label: 'Campaign Brand', text: "2020 primary campaign emphasized transparency and accessibility, positioning against establishment fundraising practices." },
+        voting:   { label: 'Reality', text: "Stopped disclosing bundlers for several weeks in fall 2019. Resumed retroactively after criticism from Elizabeth Warren and press scrutiny. Post-campaign Win the Era Action Fund accepted non-itemized large gifts not subject to FEC disclosure." },
+        evidence: "Washington Post 12/9/2019, campaign statements, Jacobin/Center for Public Integrity reporting"
+      },
+      {
+        headline: "Promised <em>proactive crisis response</em> — acknowledged late East Palestine arrival",
+        severity: 'med',
+        personal: { label: 'Public Position', text: "Cabinet role emphasized safety, responsiveness, and proactive federal engagement with transportation crises." },
+        voting:   { label: 'Acknowledged Failure', text: "Buttigieg himself acknowledged in CNN interview he 'should have gone to East Palestine, Ohio earlier' after February 2023 Norfolk Southern toxic train derailment. Delayed visit by nearly three weeks; acknowledged he 'failed to anticipate political fallout.'" },
+        evidence: "CNN interview 3/5/2023, Buttigieg public statements"
+      }
+    ],
+    consistency: [
+      "Delivered Bipartisan Infrastructure Law implementation — largest transportation investment in decades, creating union jobs nationwide.",
+      "First-ever Airline Passengers with Disabilities Bill of Rights matched stated accessibility priorities.",
+      "Navy Reserve service and Afghanistan deployment — public service commitments backed by personal action.",
+      "Eight years as South Bend mayor before cabinet role shows sustained civic engagement track record."
+    ],
+    sources: ['DOT Records', 'White House Archives', 'FEC', 'Washington Post', 'Ballotpedia'],
+    sourceSlug: { opensecrets: 'N00041700' },
+    limitations: {
+      headline: "Score reflects a cabinet secretary record without prior federal voting history.",
+      items: [
+        "<strong>No congressional voting record exists to evaluate.</strong> Buttigieg has never held federal legislative office, so the rubric relies on cabinet decisions and 2020 primary statements rather than roll call votes.",
+        "<strong>Cabinet decisions reflect collective administration policy.</strong> Disentangling individual judgment from White House direction is genuinely difficult for any cabinet evaluation.",
+        "<strong>Mayoral record (South Bend, 2012–2020) is local-scale.</strong> Some skills and patterns translate to federal roles; others do not. We weight federal record more heavily.",
+        "<strong>2020 primary positions span a compressed campaign window.</strong> Some statements made under primary pressure may not reflect long-term positions, but our rubric treats on-record campaign statements as part of the public record."
+      ],
+      confidence: "Medium. Federal cabinet record is documented but lacks the voting-history depth of long-serving senators."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // JON OSSOFF
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'ossoff',
+    name: 'Jon', nameItalic: 'Ossoff',
+    party: 'D', chamber: 'Senate', state: 'Georgia',
+    title: 'U.S. Senator, D-GA', term: 'Running 2026',
+    race: 'Tossup', raceClass: 'rating-tossup',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class & Middle-Class Voters',
+      note: 'Votes consistently support expanded Child Tax Credit, Medicare drug negotiation, minimum wage increases, and pro-union labor reform. Economic record broadly aligns with working-family rhetoric.'
+    },
+    scores: {
+      integrity:  { score: 80, note: 'Voting record aligns closely with 2020 campaign commitments on voting rights, infrastructure, and Georgia-focused economic policy.' },
+      financial:  { score: 74, note: 'Annual Senate disclosures filed on time. Modest holdings with no STOCK Act violations.' },
+      donor:      { score: 62, note: 'Record-breaking $100M+ 2020 runoff raised concerns about PAC/bundler infrastructure despite grassroots rhetoric.' },
+      media:      { score: 72, note: 'Broadly positive coverage as a freshman senator. No ethics investigations on record.' },
+      civic:      { score: 85, note: '~97% Senate vote attendance. Frequent Georgia town halls. Led bipartisan child-sex-trafficking investigation.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Supports tax cuts for working families and restoring the Child Tax Credit expansion that lifted millions of kids out of poverty.',
+        does: 'Voted FOR American Rescue Plan CTC expansion (2021). Voted AGAINST 2017 tax cuts when in campaign mode. Record matches rhetoric.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Championed Medicare drug price negotiation and lower insulin costs.',
+        does: 'Voted FOR Inflation Reduction Act (2022) which enabled Medicare drug negotiation and capped insulin at $35/month for seniors.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Pro-union, backs PRO Act and higher minimum wage.',
+        does: 'Co-sponsored PRO Act. Voted to raise federal minimum wage to $15. Consistent with labor commitments.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Supports major clean energy investment to create Georgia jobs.',
+        does: 'Voted FOR IRA climate provisions ($369B). Secured EV battery plant investments in Georgia. Delivered on stated priority.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Pro-choice; supports codifying Roe v. Wade into federal law.',
+        does: 'Voted FOR Womens Health Protection Act. Consistent voting record on reproductive rights.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Supports comprehensive immigration reform with border security.',
+        does: 'Supported bipartisan Senate border bill (2024). Voted against Title 42 extensions. Mixed alignment with some progressive expectations.',
+        align: 'mixed'
+      },
+      guns: {
+        says: 'Supports background checks and red flag laws.',
+        does: 'Voted FOR Bipartisan Safer Communities Act (2022). Consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Democracy reform including filibuster modification and federal voting rights protections.',
+        does: 'Voted FOR Freedom to Vote Act, Voting Rights Advancement Act. Supported filibuster carveout in 2022 (failed). Has not pushed issue consistently since.',
+        align: 'mixed'
+      }
+    },
+    summary: "Ossoff is procedurally clean and his issue positions largely match his votes. His weak spot is funding-source hypocrisy — anti-PAC rhetoric vs. $100M+ runoff machine.",
+    contradictions: [
+      {
+        headline: "Campaigned <em>against PAC money</em> — raised $100M+ with heavy PAC infrastructure",
+        severity: 'med',
+        personal: { label: 'Campaign Position', text: "Early 2020 Senate run emphasized grassroots fundraising and rhetorical pledge to reject corporate PAC money." },
+        voting:   { label: 'Reality', text: "His 2020 runoff raised $100M+ including substantial Democratic PAC infrastructure, party committee transfers, and out-of-state bundler networks." },
+        evidence: "FEC reports 2020 Georgia runoff, OpenSecrets donor analysis"
+      },
+      {
+        headline: "Promised <em>filibuster reform</em> — largely dormant issue since 2022",
+        severity: 'low',
+        personal: { label: 'Campaign Promise', text: "Campaigned on democracy reform including modifying the filibuster to pass voting rights legislation." },
+        voting:   { label: 'Record', text: "Supported carveouts in 2022 which failed when Manchin and Sinema opposed. Has not pushed issue consistently since — though vote math hasn't changed." },
+        evidence: "2020 platform archive, Senate floor speeches 2022"
+      }
+    ],
+    consistency: [
+      "Delivered Georgia infrastructure: Port of Savannah, rural broadband — kept 'show up for Georgia' promises.",
+      "Near-perfect Senate vote attendance matches 'do the work' campaign rhetoric.",
+      "Led bipartisan prison child-sex-trafficking probe — matched accountability commitments."
+    ],
+    sources: ['FEC', 'OpenSecrets', 'Senate Roll Call', 'Congress.gov'],
+    sourceSlug: { govtrack: 'O000174', opensecrets: 'N00040675', senate: 'https://www.ossoff.senate.gov' },
+    limitations: {
+      headline: "Score reflects one full Senate term — a relatively short evaluation window.",
+      items: [
+        "<strong>Single-term record (2021–present) limits long-term consistency assessment.</strong> Six years is shorter than ideal for evaluating evolution vs. consistency on issues.",
+        "<strong>Anti-PAC rhetoric vs. fundraising scale is interpretation-dependent.</strong> The $100M+ runoff was driven significantly by ActBlue small-donor aggregation, which arguably differs from traditional PAC dependence. Reasonable observers may weight this differently.",
+        "<strong>Filibuster-reform position dormancy may reflect strategic patience rather than abandonment.</strong> We flag the gap between past advocacy and current silence; we don't claim to know motivation.",
+        "<strong>Georgia-specific legislative wins are weighted favorably.</strong> Some critics argue this overweights state delivery vs. national-impact voting patterns."
+      ],
+      confidence: "Medium-High. Six-year record is meaningful but second-term data would significantly strengthen the evaluation."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // JOHN FETTERMAN
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'fetterman',
+    name: 'John', nameItalic: 'Fetterman',
+    party: 'D', chamber: 'Senate', state: 'Pennsylvania',
+    title: 'U.S. Senator, D-PA', term: 'Next election 2028',
+    race: 'Not on 2026 Ballot', raceClass: 'rating-former',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class & Middle-Class Voters',
+      note: 'Voted hard NO on OBBBA, explicitly opposing Medicaid/SNAP cuts to fund billionaire tax breaks. Longstanding advocate for $15 minimum wage, union protections, and Medicaid/Medicare expansion. Economic record consistently aligns with working-class Pennsylvania rhetoric.'
+    },
+    scores: {
+      integrity:  { score: 56, note: 'Has publicly renounced the "progressive" label he once embraced. Dramatic post-stroke shift on Israel/Gaza from what many supporters expected. Has framed evolution as ideological consistency; critics call it reversal. Economic positions remained stable.' },
+      financial:  { score: 72, note: 'Senate financial disclosures filed on time. No STOCK Act violations documented. Lieutenant Governor and mayoral tenure provide long public record.' },
+      donor:      { score: 68, note: 'Labor union heavy donor base in Senate race, consistent with stated pro-worker commitments. AIPAC-aligned and pro-Israel donor engagement has grown. Standard Democratic donor mix with some defense/Israel-aligned concentration.' },
+      media:      { score: 52, note: 'Heavily polarized coverage. Praised by centrists and moderates for independent voice; sharp criticism from left over Israel positions and "I\'m not a progressive" statements. No ethics investigations. Health recovery coverage generally positive.' },
+      civic:      { score: 48, note: 'Missed 13.6% of Senate votes Feb 2023-Apr 2026 — much worse than Senate median of 2.8% per GovTrack. Initial post-stroke depression hospitalization 2023 accounts for significant portion. Has been highly accessible to press and Pennsylvania constituents when present.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Wealthy and corporations should pay more; tax relief for Pennsylvania working families.',
+        does: 'Voted NO on 2025 OBBBA cutting Medicaid/SNAP to fund billionaire tax cuts. Supports corporate minimum tax. Consistent.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Healthcare is a right; expand Medicare; lower drug prices.',
+        does: 'Voted for IRA drug price negotiation (as LG advocate, supported at federal level). Vocal defender of Medicaid/SNAP against OBBBA cuts. Consistent.',
+        align: 'match'
+      },
+      workers: {
+        says: '$15 federal minimum wage; strong unions; protect American manufacturing jobs.',
+        does: 'Longstanding and consistent on minimum wage, PRO Act support, and pro-union votes. Labor unions are his donor base. Strong consistency.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Balance climate action with Pennsylvania energy jobs; transition not ban.',
+        does: 'Supports fracking in PA (unlike many progressives). Voted for IRA. Positioned between progressive climate goals and PA energy economy. Matches stated position.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Pro-choice; "between a woman and her physician" not politicians.',
+        does: 'Consistent pro-choice votes. Supported Womens Health Protection Act. Strong consistency.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Border security with reform; supported bipartisan 2024 border bill.',
+        does: 'Supported 2024 bipartisan border bill. Has taken more hawkish immigration positions than many Democrats. Consistent with moderate border-security stance.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Background checks; assault weapons ban support.',
+        does: 'Voted for Bipartisan Safer Communities Act. Consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Democratic institutions, rule of law, voting rights.',
+        does: 'Voted for Electoral Count Reform Act. Voted for voting rights legislation. ONLY Democrat to vote with GOP for cloture on ICC sanctions bill (Jan 2025) — breaks with caucus on international rule-of-law issue while supporting domestic democratic norms.',
+        align: 'mixed'
+      }
+    },
+    summary: "Fetterman has one of the strongest economic-issue alignment records in the Senate — his working-class rhetoric matches his tax, labor, and healthcare votes precisely. The significant tensions are: (1) his dramatic shift on Israel/Gaza from what supporters expected, (2) his explicit renunciation of the 'progressive' label he campaigned on, and (3) his 13.6% missed-vote rate which is nearly 5x the Senate median.",
+    contradictions: [
+      {
+        headline: "Campaigned as a <em>progressive</em> — now explicitly says 'I'm not a progressive'",
+        severity: 'med',
+        personal: { label: '2022 Campaign', text: "Fetterman ran with strong progressive support and was described as a progressive voice. Key endorsements and fundraising came from progressive organizations. Platform included Medicare for All language, $15 minimum wage, marijuana legalization, criminal justice reform." },
+        voting:   { label: '2024+ Statements', text: "Publicly stated 'I'm not a progressive' in 2024 interviews. Told Financial Times (2025) that progressives 'won the 2024 election for Trump.' Dramatically shifted Israel/Gaza positioning, becoming one of Senate's most vocal Israel supporters. Economic positions remained progressive; foreign policy and self-identification did not." },
+        evidence: "2022 campaign materials, 2024-2025 interviews, Financial Times 2025 interview, Times of Israel 3/24/2024"
+      },
+      {
+        headline: "13.6% Senate <em>missed vote rate</em> — nearly 5x the Senate median of 2.8%",
+        severity: 'med',
+        personal: { label: 'Campaign Position', text: "Campaigned on showing up for Pennsylvania and fighting for working-class constituents. Positioned as accessible, direct, and present." },
+        voting:   { label: 'Attendance Record', text: "Missed 194 of 1,424 roll call votes from Feb 2023 to April 2026 (13.6%) per GovTrack — substantially worse than Senate median of 2.8%. Part attributable to 2023 post-stroke depression hospitalization, but rate has remained elevated. Direct conflict with 'show up for PA' rhetoric." },
+        evidence: "GovTrack Fetterman attendance record through 4/2026"
+      }
+    ],
+    consistency: [
+      "Economic positions are rock-solid consistent — $15 minimum wage, pro-union, Medicaid/Medicare expansion, opposition to billionaire tax cuts from 2016 through 2025.",
+      "Voted hard NO on OBBBA, breaking publicly with GOP's Medicaid/SNAP cuts to fund tax breaks — matched his stated working-class commitments.",
+      "Abortion rights: consistent since lieutenant governor tenure, matched Senate voting record.",
+      "Marijuana legalization: consistent advocacy from mayoral tenure through Senate, before it was mainstream Democratic position."
+    ],
+    sources: ['GovTrack', 'Senate Roll Call', 'Financial Times', 'Times of Israel', 'CSMonitor'],
+    sourceSlug: { govtrack: 'F000479', opensecrets: 'N00026057', senate: 'https://www.fetterman.senate.gov' },
+    limitations: {
+      headline: "Score reflects a 3-year Senate tenure with significant post-stroke and post-2024 position evolution.",
+      items: [
+        "<strong>Stroke recovery period affected vote attendance metrics.</strong> The 13.6% missed-vote rate includes the recovery period; post-recovery attendance has improved. Whether to weight this as health context or accountability lapse is interpretation-dependent.",
+        "<strong>Israel/Gaza position shift is heavily weighted.</strong> The departure from earlier progressive positioning is documented, but observers disagree on whether this represents hypocrisy or post-Oct 7 evolution.",
+        "<strong>Explicit 'progressive' label renunciation is unusual data.</strong> Most politicians don't formally renounce labels they previously embraced. We treat this as a documented position shift; some may view it as honest re-self-identification.",
+        "<strong>Short tenure plus health complications mean trend lines are unreliable.</strong> One additional term would dramatically improve evaluation confidence."
+      ],
+      confidence: "Medium. Recent dramatic position shifts and short tenure mean this score is more provisional than for longer-serving senators."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // SUSAN COLLINS
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'collins',
+    name: 'Susan', nameItalic: 'Collins',
+    party: 'R', chamber: 'Senate', state: 'Maine',
+    title: 'U.S. Senator, R-ME', term: 'Running 2026',
+    race: 'Lean R', raceClass: 'rating-lean-r',
+    economicFocus: {
+      tier: 'mixed',
+      verdict: 'Policies Favor Wealthier Voters — With Healthcare Exception',
+      note: 'Tax votes favor top earners; anti-labor on PRO Act and minimum wage. However, consistently protects ACA and Medicare expansions — her healthcare record genuinely helps working- and middle-class voters.'
+    },
+    scores: {
+      financial:  { score: 82, note: '28 years of Senate disclosures filed on time. No STOCK Act violations. Exemplary procedural record.' },
+      donor:      { score: 58, note: 'Appropriations chairmanship + finance/defense/healthcare donor profile = textbook donor-committee overlap.' },
+      media:      { score: 69, note: 'Mixed coverage. No ethics investigations in 28 years — a real distinction.' },
+      civic:      { score: 88, note: 'Exceptional Maine engagement. Committee chair drives significant civic output.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Supports tax relief for middle-class Mainers and small businesses.',
+        does: 'Voted FOR 2017 Tax Cuts and Jobs Act — which delivered 65% of benefits to the top 20% per TPC analysis. Gap between rhetoric and distributional reality.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'Protects affordable healthcare and pre-existing conditions.',
+        does: 'Cast decisive vote AGAINST 2017 ACA repeal at political cost. Has genuinely protected ACA coverage. Words match votes here.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Supports working Mainers through training and small business aid.',
+        does: 'Voted AGAINST PRO Act (union organizing). Voted AGAINST federal $15 minimum wage. Supports workforce development but not organized labor.',
+        align: 'gap'
+      },
+      climate: {
+        says: 'Acknowledges climate change and supports some clean energy.',
+        does: 'Voted AGAINST Inflation Reduction Act (largest climate investment in history). Supports smaller-scale measures but not systemic action.',
+        align: 'mixed'
+      },
+      abortion: {
+        says: 'Pro-choice; supports protecting Roe v. Wade precedent.',
+        does: 'Voted to confirm Kavanaugh and Gorsuch, both of whom voted to overturn Roe. Has voted to codify Roe post-Dobbs. Major historical gap, corrective effort since.',
+        align: 'gap'
+      },
+      immigration: {
+        says: 'Supports comprehensive bipartisan immigration reform.',
+        does: 'Voted FOR bipartisan Senate border bill (2024). Gang of Eight member. Genuine consistency here.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Supports reasonable gun safety measures.',
+        does: 'Voted FOR Bipartisan Safer Communities Act (2022). Took political risk.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Supports democratic institutions and peaceful transfer of power.',
+        does: 'Only GOP senator to vote to CONVICT Trump in both impeachments. Voted for Electoral Count Reform Act.',
+        align: 'match'
+      }
+    },
+    summary: "Collins has exceptional procedural scores but specific high-stakes hypocrisies — especially on tax distribution (says middle-class, voted top-heavy) and the Kavanaugh/Roe promise. Strong on impeachment and some bipartisan issues.",
+    contradictions: [
+      {
+        headline: "Said Kavanaugh <em>would respect Roe</em> — he voted to overturn it",
+        severity: 'high',
+        personal: { label: 'Public Assurance', text: "October 2018: Collins cast decisive vote to confirm Kavanaugh, publicly assuring Maine constituents he had told her Roe was 'settled precedent' and she extracted that commitment." },
+        voting:   { label: 'Actual Outcome', text: "June 2022: Kavanaugh joined majority in Dobbs to overturn Roe. Collins called herself 'surprised' and 'disappointed' — but she provided the confirmation vote." },
+        evidence: "Collins floor speech 10/5/2018, Dobbs v. Jackson 6/24/2022"
+      },
+      {
+        headline: "Claims <em>moderate independence</em> — takes heavy money from industries she appropriates for",
+        severity: 'med',
+        personal: { label: 'Brand Position', text: "Built her career on a moderate, independent brand, frequently citing willingness to work across the aisle." },
+        voting:   { label: 'Donor Reality', text: "As Senate Appropriations Chair, Collins receives substantial contributions from financial services, defense, and healthcare — all sectors her committee directly funds." },
+        evidence: "OpenSecrets industry breakdown, Senate Appropriations jurisdiction"
+      }
+    ],
+    consistency: [
+      "Only Senate Republican to vote to CONVICT Trump in both impeachment trials — matched stated principles on presidential accountability.",
+      "Consistently protected ACA coverage expansions across multiple repeal attempts.",
+      "28 years with zero financial disclosure violations — a procedural consistency almost no one else matches."
+    ],
+    sources: ['OpenSecrets', 'Senate Roll Call', 'TPC', 'FEC'],
+    sourceSlug: { govtrack: 'C001035', opensecrets: 'N00000491', senate: 'https://www.collins.senate.gov' },
+    limitations: {
+      headline: "Score reflects 28+ years in the Senate — exceptional record depth, but the Kavanaugh/Roe contradiction dominates the hypocrisy weight.",
+      items: [
+        "<strong>The Kavanaugh vote weighting is heavily disputed.</strong> Collins maintained Kavanaugh told her precedent would be respected; the Dobbs decision contradicts that public reasoning. Whether this is her hypocrisy or his deception (or both) is genuinely contested.",
+        "<strong>Long tenure means more documented contradictions are inevitable.</strong> 28 years generates many more data points than a freshman's record. The score does not adjust for tenure length, which may understate her relative consistency.",
+        "<strong>Both-impeachment-conviction votes are weighted positively.</strong> Some Republican observers consider these party-disloyal rather than principled; our rubric treats principled crossover votes as accountability indicators.",
+        "<strong>'Moderate Republican' positioning has shifted as the party has shifted.</strong> Collins's positions haven't changed dramatically; her party's have. Whether to score her against her past party or current party is a real methodological question."
+      ],
+      confidence: "High. Deep, multi-decade public record provides strong evaluative basis even where individual contradictions are interpretively contested."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // THOM TILLIS
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'tillis',
+    name: 'Thom', nameItalic: 'Tillis',
+    party: 'R', chamber: 'Senate', state: 'North Carolina',
+    title: 'U.S. Senator, R-NC', term: 'Running 2026',
+    race: 'Lean R', raceClass: 'rating-lean-r',
+    economicFocus: {
+      tier: 'wealthy',
+      verdict: 'Policies Favor Wealthier Voters & Large Corporations',
+      note: 'Voted for 2017 TCJA, against Medicare drug negotiation, against PRO Act, against minimum wage increase, and against climate investment. Working-family rhetoric does not match distributional impact of his votes.'
+    },
+    scores: {
+      integrity:  { score: 63, note: 'Mixed record. Occasional bipartisan breaks but publicly reversed position on executive emergency powers.' },
+      financial:  { score: 70, note: 'Disclosures filed on time; no STOCK Act violations.' },
+      donor:      { score: 54, note: 'Heavy pharma, finance, real estate donors aligned with Finance and Judiciary work.' },
+      media:      { score: 55, note: 'Mixed profile — periodic independence vs. criticism during COVID.' },
+      civic:      { score: 71, note: 'Adequate NC engagement. Town hall frequency criticized as insufficient.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Fights for NC working families and small business owners.',
+        does: 'Voted FOR 2017 Tax Cuts and Jobs Act. Opposed IRA tax provisions on corporations. Tax record favors business over working families.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'Wants affordable healthcare and lower drug costs for North Carolinians.',
+        does: 'Voted AGAINST Medicare drug price negotiation in the IRA — despite NC having high insulin costs and major retiree population. Took big pharma money.',
+        align: 'gap'
+      },
+      workers: {
+        says: 'Pro-worker, supports job creation.',
+        does: 'Voted AGAINST PRO Act. Voted AGAINST $15 federal minimum wage. Pro-business, not pro-organized-labor.',
+        align: 'gap'
+      },
+      climate: {
+        says: 'Supports an "all of the above" energy strategy.',
+        does: 'Voted AGAINST Inflation Reduction Act. Received substantial fossil fuel donations. Rhetoric obscures consistent anti-climate-policy votes.',
+        align: 'gap'
+      },
+      abortion: {
+        says: 'Pro-life; supports most restrictions with some exceptions.',
+        does: 'Consistently votes pro-life. Supported 15-week federal ban. Words match votes.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Supports border security AND comprehensive reform.',
+        does: 'Genuinely participated in bipartisan Gang of Eight reform at political cost. Supported 2024 border bill. Actual bipartisan work.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Second Amendment supporter; open to some safety measures.',
+        does: 'Voted FOR Bipartisan Safer Communities Act (2022) — breaking with many in GOP. Consistent with stated openness.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Supports rule of law and peaceful transfer of power.',
+        does: 'Wrote op-ed AGAINST Trump border emergency, voted FOR it 3 weeks later. Voted to acquit Trump on impeachment despite stated concerns about executive overreach.',
+        align: 'gap'
+      }
+    },
+    summary: "Tillis has real consistency on guns and immigration (genuine bipartisan work) but systemic gaps on economic issues — his 'working families' rhetoric doesn't match his tax, healthcare, or labor votes. The 2019 border emergency flip is uniquely well-documented.",
+    contradictions: [
+      {
+        headline: "Wrote an op-ed <em>against Trump's border emergency</em> — voted for it 3 weeks later",
+        severity: 'high',
+        personal: { label: 'Public Statement', text: "February 25, 2019: Tillis published a Washington Post op-ed titled 'I support Trump's vision on border security. But I would vote against the emergency.' Called it dangerous executive overreach." },
+        voting:   { label: 'Actual Vote', text: "March 14, 2019: Voted AGAINST the resolution to terminate Trump's emergency — a complete reversal after White House pressure." },
+        evidence: "Washington Post op-ed 2/25/2019, Senate Roll Call vote 49 (3/14/2019)"
+      },
+      {
+        headline: "Takes <em>big pharma money</em> — voted against Medicare negotiating drug prices",
+        severity: 'high',
+        personal: { label: 'Donor Reality', text: "Pharmaceutical industry is among his top campaign contributors. NC hosts major pharma operations." },
+        voting:   { label: 'Vote Record', text: "Voted against the Inflation Reduction Act's Medicare drug price negotiation — broadly popular with NC seniors but contrary to pharma donor interests." },
+        evidence: "OpenSecrets NC industry analysis, Senate IRA vote 8/7/2022"
+      }
+    ],
+    consistency: [
+      "Genuinely participated in bipartisan immigration reform negotiations at political cost.",
+      "Voted for Bipartisan Safer Communities Act on guns despite political risk."
+    ],
+    sources: ['Washington Post', 'Senate Roll Call', 'OpenSecrets'],
+    sourceSlug: { govtrack: 'T000476', opensecrets: 'N00031685', senate: 'https://www.tillis.senate.gov' },
+    limitations: {
+      headline: "Score reflects two Senate terms ending with retirement rather than reelection — a meaningful confound for accountability scoring.",
+      items: [
+        "<strong>Retirement context affects motivation interpretation.</strong> Tillis's retirement rather than face Trump-backed primary may indicate principled stand or strategic exit. We document the timeline; we don't claim to know motivation.",
+        "<strong>The 2019 border-emergency op-ed reversal is heavily weighted.</strong> The op-ed-then-vote sequence is unusually well-documented for a contradiction, but reasonable observers may consider political context (constituent pressure) as mitigating.",
+        "<strong>Bipartisan work (Safer Communities Act, immigration) is weighted favorably.</strong> Some critics argue these are show votes rather than substantive consistency; we treat documented bill-text contributions as substantive.",
+        "<strong>State legislative record (NC Speaker) precedes federal data.</strong> Earlier patterns (e.g., voter ID legislation) inform interpretation but aren't directly federal-comparable."
+      ],
+      confidence: "High. Two full Senate terms plus state record provide strong evaluative basis."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // ED MARKEY
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'markey',
+    name: 'Ed', nameItalic: 'Markey',
+    party: 'D', chamber: 'Senate', state: 'Massachusetts',
+    title: 'U.S. Senator, D-MA', term: 'Running 2026',
+    race: 'Likely D', raceClass: 'rating-likely-d',
+    economicFocus: {
+      tier: 'low',
+      verdict: 'Policies Favor Low-Income & Working-Class Voters',
+      note: 'Co-sponsors Medicare for All, PRO Act, federal $15 minimum wage, corporate minimum tax, and Green New Deal. Decades of consistent votes supporting progressive economic redistribution.'
+    },
+    scores: {
+      integrity:  { score: 88, note: 'Among most positionally consistent records in Congress over 47 years.' },
+      financial:  { score: 79, note: 'Four decades of on-time filings. Modest holdings. No violations.' },
+      donor:      { score: 65, note: 'Decades of telecom industry donations to a Commerce Committee member — flagged by watchdogs.' },
+      media:      { score: 76, note: 'Broadly positive on climate and consumer protection. No ethics investigations.' },
+      civic:      { score: 80, note: 'Strong Massachusetts engagement. Active youth/climate outreach.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Progressive taxation. Wealthy and corporations should pay more.',
+        does: 'Voted FOR corporate minimum tax in IRA. Consistently supports estate tax preservation and higher top-bracket rates.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Supports Medicare for All and lower drug prices.',
+        does: 'Co-sponsors Medicare for All. Voted FOR IRA drug price negotiation. Long consistency.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Pro-labor, pro-union advocate.',
+        does: 'Co-sponsored PRO Act. Consistent labor vote record across decades.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Climate action is the defining issue; co-authored Green New Deal.',
+        does: 'Co-authored GND resolution with AOC. Voted FOR IRA. 40+ years of consistent climate votes. Exceptional alignment.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Pro-choice, supports codifying Roe.',
+        does: 'Voted FOR Womens Health Protection Act. Consistent pro-choice voting record.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Supports path to citizenship and immigrant rights.',
+        does: 'Co-sponsored multiple comprehensive reform bills. Consistent.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Supports assault weapons ban and background checks.',
+        does: 'Voted FOR Bipartisan Safer Communities Act. Co-sponsored AWB legislation.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Supports filibuster reform and federal voting rights.',
+        does: 'Voted FOR all voting rights legislation including filibuster carveouts. Consistent.',
+        align: 'match'
+      }
+    },
+    summary: "Markey's issue alignment is the strongest in this dataset — 47 years of consistency means his votes match his words across nearly every issue. The hypocrisy exposure is structural (telecom donors) and rhetorical (generational turnover).",
+    contradictions: [
+      {
+        headline: "Champions <em>climate action</em> — takes decades of telecom donor money",
+        severity: 'med',
+        personal: { label: 'Public Brand', text: "Co-authored Green New Deal. 47-year identity around environmental and consumer protection leadership." },
+        voting:   { label: 'Donor Reality', text: "Decades on Commerce Committee, major recipient of telecom industry contributions — the same sector his committee regulates. Watchdogs flagged this long pattern." },
+        evidence: "OpenSecrets career breakdown, Senate Commerce jurisdiction"
+      },
+      {
+        headline: "Preaches <em>'pass the torch'</em> — seeking 9th term at age 80",
+        severity: 'low',
+        personal: { label: 'Rhetoric', text: "2020 primary defense against Joe Kennedy III leaned on progressive energy and proven fighters." },
+        voting:   { label: 'Reality', text: "Born 1946. First elected to Congress 1976. Running 2026 for what would be a 50-year congressional career." },
+        evidence: "Markey biographical record"
+      }
+    ],
+    consistency: [
+      "Climate: 40+ years of near-identical positioning — votes match decades of stated values.",
+      "Net neutrality: consistent champion since issue emerged, despite telecom donor pressure.",
+      "Nuclear nonproliferation: led on arms control across administrations of both parties."
+    ],
+    sources: ['OpenSecrets', 'Senate Roll Call', 'GovTrack'],
+    sourceSlug: { govtrack: 'M000133', opensecrets: 'N00000270', senate: 'https://www.markey.senate.gov' },
+    limitations: {
+      headline: "Score reflects 47 years in Congress — the longest record in this dataset, with corresponding interpretive complexity.",
+      items: [
+        "<strong>Telecom donor history is structural, not vote-driven.</strong> The Energy & Commerce Committee jurisdiction historically aligned with telecom industry; whether this constitutes hypocrisy or normal committee specialization is debated.",
+        "<strong>'Generational turnover' critique is contested.</strong> Moulton primary-challenge framing suggests Markey should retire; voters reelected him in 2020 and primary polling shows continued strong support. Whether age is a legitimate accountability metric is itself disputed.",
+        "<strong>Decades of consistency may reflect ideological fit with Massachusetts rather than principled positions.</strong> A blue-state senator voting blue isn't the same as a senator who breaks with party — though Markey has done both.",
+        "<strong>Co-authored Green New Deal weighted favorably.</strong> Some critics consider this aspirational rather than legislatively serious; our rubric treats formal sponsorship as substantive position-taking."
+      ],
+      confidence: "Very High. 47 years of public record is the most extensive in the dataset."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // JOHN CORNYN
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'cornyn',
+    name: 'John', nameItalic: 'Cornyn',
+    party: 'R', chamber: 'Senate', state: 'Texas',
+    title: 'U.S. Senator, R-TX', term: 'Running 2026',
+    race: 'Safe R', raceClass: 'rating-safe-r',
+    economicFocus: {
+      tier: 'wealthy',
+      verdict: 'Policies Favor Wealthier Voters & Oil/Gas Industry',
+      note: 'Voted for 2017 TCJA adding $1.9T to deficit with top-heavy benefits, against Medicare drug negotiation, against minimum wage, against every major climate bill. Took $2M+ from oil & gas. Voting record maps almost perfectly to donor interests.'
+    },
+    scores: {
+      integrity:  { score: 69, note: 'Largely lockstep with GOP leadership. Notable bipartisan break on 2022 gun safety at political risk.' },
+      financial:  { score: 72, note: 'Annual disclosures filed. No STOCK Act violations.' },
+      donor:      { score: 48, note: 'Among heaviest lobbyist recipients in Senate. Oil/gas/finance/defense dominate.' },
+      media:      { score: 61, note: 'Legislative tactician profile. Criticized on 2020 election messaging.' },
+      civic:      { score: 73, note: 'Adequate Texas engagement. Below-average town halls for his tenure.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Fiscal conservative fighting for Texas working families.',
+        does: 'Voted FOR 2017 TCJA ($1.9T added to deficit per CBO) favoring top earners and corporations. Voted for multiple deficit-financed bills. Rhetoric vs. votes gap.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'Wants affordable healthcare without government takeover.',
+        does: 'Voted AGAINST IRA drug price negotiation. Supported multiple ACA repeal efforts. No alternative enacted.',
+        align: 'gap'
+      },
+      workers: {
+        says: 'Pro-Texas-jobs and workforce opportunity.',
+        does: 'Voted AGAINST PRO Act, AGAINST minimum wage increase. Pro-business but consistently anti-organized-labor.',
+        align: 'gap'
+      },
+      climate: {
+        says: 'Supports energy independence and Texas energy sector.',
+        does: '$2M+ from oil & gas, voted AGAINST every major climate bill. Donor-vote alignment is near-perfect. Zero climate legislation support.',
+        align: 'gap'
+      },
+      abortion: {
+        says: 'Pro-life; supports state-level decisions post-Dobbs.',
+        does: 'Consistent pro-life voting. Supported federal restrictions. Words match votes.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Strong border security combined with legal immigration reform.',
+        does: 'Opposed 2024 bipartisan border bill (broke with Tillis/Collins). Rhetoric emphasizes reform; votes emphasize restriction.',
+        align: 'mixed'
+      },
+      guns: {
+        says: 'Defends Second Amendment, supports targeted safety measures.',
+        does: 'Co-authored Bipartisan Safer Communities Act (2022) at significant political cost in Texas. Major consistency point.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Supports electoral integrity and constitutional order.',
+        does: 'Voted to acquit Trump on impeachment. Supported Electoral Count Reform Act. Mixed record on election integrity initiatives.',
+        align: 'mixed'
+      }
+    },
+    summary: "Cornyn shows the classic structural pattern — consistent on conservative social issues but significant gaps on economic issues where donor interests align. The oil & gas donor-to-vote correlation is textbook. Gun safety bipartisanship is his strongest consistency point.",
+    contradictions: [
+      {
+        headline: "Preaches <em>fiscal conservatism</em> — voted for trillions in deficit expansion",
+        severity: 'high',
+        personal: { label: 'Public Position', text: "Longtime advocate for balanced budgets, reducing national debt, fiscal restraint. Frames Republicans as party of responsible spending." },
+        voting:   { label: 'Actual Votes', text: "Voted YES on 2017 TCJA ($1.9T added to deficit per CBO). Voted for multiple deficit-financed bills. Pattern persists across administrations." },
+        evidence: "CBO cost estimates, Senate Roll Call 323 (2017)"
+      },
+      {
+        headline: "Took <em>$2M+ from oil & gas</em> — opposed every major climate bill",
+        severity: 'high',
+        personal: { label: 'Donor Reality', text: "Oil and gas contributed $2M+ per OpenSecrets — one of top Senate recipients." },
+        voting:   { label: 'Vote Pattern', text: "Voted against IRA (2022), against Green New Deal framework, to block EPA methane rules. Every major climate vote aligns with donor interests." },
+        evidence: "OpenSecrets career totals, Senate Roll Call environmental votes"
+      },
+      {
+        headline: "Advocates <em>term limits</em> — 23 years in office and counting",
+        severity: 'med',
+        personal: { label: 'Public Position', text: "Has voiced support for congressional term limits, citing need for fresh voices." },
+        voting:   { label: 'Personal Record', text: "Elected 2002. Currently 4th term. Seeking 5th in 2026. Never voluntarily stepped aside or sponsored meaningful term limits legislation in 20+ years." },
+        evidence: "Cornyn Senate tenure, Congress.gov legislation history"
+      }
+    ],
+    consistency: [
+      "Co-authored bipartisan 2022 Safer Communities Act on guns at real political cost in Texas — a rare clear case of values matching votes."
+    ],
+    sources: ['OpenSecrets', 'CBO', 'Congress.gov', 'GovTrack'],
+    sourceSlug: { govtrack: 'C001056', opensecrets: 'N00005533', senate: 'https://www.cornyn.senate.gov' },
+    limitations: {
+      headline: "Score reflects 22+ years in the Senate; oil/gas donor-vote correlation is heavily weighted but contextually defensible.",
+      items: [
+        "<strong>Oil/gas industry alignment matches Texas constituent interests.</strong> The donor-vote correlation is real, but separating 'donor influence' from 'representing Texas' is genuinely difficult in a state where energy is a major economic sector.",
+        "<strong>The 2022 Safer Communities Act is weighted favorably as a real bipartisan break.</strong> Some critics argue it was politically calculated rather than principled; our rubric treats documented legislative crossover as substantive.",
+        "<strong>Paxton primary challenge complicates score interpretation.</strong> Cornyn's positioning may shift defensively in response. Current scores reflect record through April 2026 and will update.",
+        "<strong>Long-tenure pattern: more votes = more contradictions.</strong> Senators serving 20+ years inevitably accumulate more documented gaps than freshmen, regardless of underlying integrity."
+      ],
+      confidence: "High. Long Senate tenure provides extensive data; primary challenge dynamics may affect short-term position-taking."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // ADAM GRAY
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'gray',
+    name: 'Adam', nameItalic: 'Gray',
+    party: 'D', chamber: 'House', state: 'California',
+    title: 'U.S. Representative, D-CA13', term: 'Running 2026',
+    race: 'Tossup', raceClass: 'rating-tossup',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class Voters — Especially Ag & Labor',
+      note: 'Voted with Democrats on labor protections, healthcare, and economic relief. District-specific focus on Central Valley agricultural workers, farm labor, and small-farm protection.'
+    },
+    scores: {
+      integrity:  { score: 72, note: 'Ran as centrist Democrat in Trump-leaning district; voting record matches positioning.' },
+      financial:  { score: 76, note: 'Freshman disclosures filed. No violations. Modest holdings.' },
+      donor:      { score: 68, note: 'Agricultural/business donor base reflects Central Valley demographics.' },
+      media:      { score: 64, note: 'Low national profile. Mixed local coverage.' },
+      civic:      { score: 78, note: 'Strong district presence — won by under 200 votes, driving engagement.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Tax relief for working Central Valley families and small farms.',
+        does: 'Limited voting record as freshman; supported Democratic tax bills aligned with campaign platform.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Supports ACA and lower drug costs for rural Californians.',
+        does: 'Voted with Democrats on healthcare issues to date. Record consistent with platform.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Supports Central Valley ag workers and union protections.',
+        does: 'Supported PRO Act provisions. Voted with labor allies. Matches platform.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Balance climate action with Central Valley water and ag needs.',
+        does: 'Voted with Republicans on SOME environmental rollbacks affecting irrigation. LCV flagged these. Progressive gap.',
+        align: 'mixed'
+      },
+      abortion: {
+        says: 'Pro-choice, supports reproductive rights.',
+        does: 'Consistent pro-choice votes.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Supports Central Valley ag workers and path to citizenship.',
+        does: 'Voted for Dreamer protections. Matches stated position.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Supports background checks; respects gun rights of rural Californians.',
+        does: 'Voted for background check legislation. Consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Supports voting rights and democratic institutions.',
+        does: 'Voted for Democratic democracy legislation. Consistent.',
+        align: 'match'
+      }
+    },
+    summary: "Gray is a clean swing-district freshman. His moderate positioning on environment (Central Valley ag priorities) creates the only real say-do gap — and that's largely consistent with his campaign promises.",
+    contradictions: [
+      {
+        headline: "Ran with the <em>Democratic Party brand</em> — votes moderate-to-conservative on environment",
+        severity: 'low',
+        personal: { label: 'Party Positioning', text: "Gray campaigned as a Democrat while emphasizing agricultural and rural concerns over national progressive themes." },
+        voting:   { label: 'Vote Pattern', text: "Voted with Republicans on some environmental regulation rollbacks, particularly water and irrigation rules. Flagged by LCV." },
+        evidence: "House Roll Call votes, LCV scorecard"
+      }
+    ],
+    consistency: [
+      "Delivered on Central Valley water, labor, and trade commitments.",
+      "Near 200-vote margin driving real constituent engagement — matches 'I'll show up' campaign rhetoric."
+    ],
+    sources: ['House Roll Call', 'LCV', 'ProPublica'],
+    sourceSlug: { govtrack: 'G000600', opensecrets: 'N00040912' },
+    limitations: {
+      headline: "Score reflects ~14 months of House voting record — too short for high-confidence evaluation.",
+      items: [
+        "<strong>Freshman status is the dominant limitation.</strong> Adam Gray has cast votes on a small subset of issues. Patterns observable now may not represent his career trajectory.",
+        "<strong>State legislative record (CA Assembly, 2012–2020) is documented but not directly federal-comparable.</strong> Some patterns translate; others reflect district-specific dynamics.",
+        "<strong>Central Valley agricultural priorities create tension with statewide California Democratic positions.</strong> What appears as moderation may be honest constituent representation; the rubric flags the gap without claiming intent.",
+        "<strong>Single House term in a swing district means strategic voting may dominate.</strong> Frontline Democrats often vote differently than safe-district Democrats; this is structural, not personal."
+      ],
+      confidence: "Lower Confidence. Score will firm up significantly with a second term."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // LAURA GILLEN
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'gillen',
+    name: 'Laura', nameItalic: 'Gillen',
+    party: 'D', chamber: 'House', state: 'New York',
+    title: 'U.S. Representative, D-NY4', term: 'Running 2026',
+    race: 'Lean D', raceClass: 'rating-lean-d',
+    economicFocus: {
+      tier: 'working',
+      verdict: 'Policies Favor Working-Class & Middle-Class Voters',
+      note: 'Votes support SALT relief for middle-class LI families, ACA preservation, prescription drug cost reduction, and labor protections. Economic record aligns with stated working-family priorities.'
+    },
+    scores: {
+      integrity:  { score: 74, note: 'Freshman voting record aligns with campaign commitments.' },
+      financial:  { score: 78, note: 'Clean record. Prior Hempstead Town Supervisor tenure documented.' },
+      donor:      { score: 70, note: 'Long Island standard donor profile. No dark money flags.' },
+      media:      { score: 66, note: 'Moderate profile. Positive coverage for replacing Santos legacy.' },
+      civic:      { score: 80, note: 'Deep Nassau County roots. Active district presence.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Restore SALT deduction for Long Island middle-class families.',
+        does: 'Has voted for SALT cap adjustment provisions. Matches stated priority.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Protect ACA and lower prescription drug costs.',
+        does: 'Voted with Democrats on prescription drug and ACA matters. Consistent.',
+        align: 'match'
+      },
+      workers: {
+        says: 'Pro-labor, supports LI working families.',
+        does: 'Voted for labor protections where raised. Consistent with platform.',
+        align: 'match'
+      },
+      climate: {
+        says: 'Supports climate action and Long Island coastal protection.',
+        does: 'Voted for climate funding. Matches platform.',
+        align: 'match'
+      },
+      abortion: {
+        says: 'Pro-choice, supports codifying Roe.',
+        does: 'Voted for Womens Health Protection Act. Consistent.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Supports comprehensive reform and border security.',
+        does: 'Limited record; aligned with Democratic caucus positions to date.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Supports background checks and assault weapons ban.',
+        does: 'Voted for background check and AWB legislation. Consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Ethics reform and voting rights are core commitments.',
+        does: 'Voted for democracy bills. Her "ethics reform" campaign theme matches her votes — though donor sectors bear watching.',
+        align: 'match'
+      }
+    },
+    summary: "Gillen's issue alignment is strong for a freshman — her prior local government record gives the platform-to-vote claims credibility. Her only flag is the ethics-rhetoric-vs-real-estate-donors pattern, which is more structural than vote-based.",
+    contradictions: [
+      {
+        headline: "Campaigned on <em>ethics reform</em> — real estate is her top donor sector",
+        severity: 'low',
+        personal: { label: 'Campaign Theme', text: "Made government ethics and accountability central to campaign, positioning against Santos legacy." },
+        voting:   { label: 'Donor Pattern', text: "Top donor sectors include real estate and legal — LI demographics, but sectors she legislates on. Pattern to watch." },
+        evidence: "FEC filings, OpenSecrets"
+      }
+    ],
+    consistency: [
+      "Prior Hempstead Town Supervisor record matches ethics reform campaign theme.",
+      "Healthcare votes align with campaign commitments on prescription drug costs."
+    ],
+    sources: ['FEC', 'OpenSecrets', 'Town of Hempstead'],
+    sourceSlug: { opensecrets: 'N00050094' },
+    limitations: {
+      headline: "Score reflects ~14 months of House voting record — too short for high-confidence evaluation.",
+      items: [
+        "<strong>Freshman status limits evaluative depth.</strong> Voting patterns observable in year one may not represent long-term trajectory.",
+        "<strong>Hempstead Town Supervisor record (2018–2021) is local-scale.</strong> Local government dynamics differ substantially from federal legislating.",
+        "<strong>Real-estate-donor pattern is structural to Long Island politics.</strong> Most NY-04 candidates of either party have similar donor profiles; isolating Gillen-specific patterns is difficult.",
+        "<strong>Frontline-district voting may reflect strategic positioning rather than personal conviction.</strong> The rubric flags votes; it doesn't infer motivation."
+      ],
+      confidence: "Lower Confidence. Score will firm up significantly with a second term."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // GABE EVANS
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'evans',
+    name: 'Gabe', nameItalic: 'Evans',
+    party: 'R', chamber: 'House', state: 'Colorado',
+    title: 'U.S. Representative, R-CO8', term: 'Running 2026',
+    race: 'Tossup', raceClass: 'rating-tossup',
+    economicFocus: {
+      tier: 'wealthy',
+      verdict: 'Policies Favor Wealthier Voters & Business Interests',
+      note: 'Voted with GOP against ACA expansion, against PRO Act, and with GOP tax positions favoring higher earners. Working-class rhetoric does not match distributional impact of his economic votes.'
+    },
+    scores: {
+      integrity:  { score: 70, note: 'Law enforcement background; public safety votes consistent with platform.' },
+      financial:  { score: 75, note: 'Freshman filings clean.' },
+      donor:      { score: 65, note: 'Standard CO Republican donor mix. Energy sector notable.' },
+      media:      { score: 60, note: 'Moderate CO profile. No ethics issues.' },
+      civic:      { score: 72, note: 'Active suburban Denver outreach.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Tax relief for Colorado working families.',
+        does: 'Voted for GOP tax positions favoring higher earners. Gap between stated working-class focus and distributional reality.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'Affordable healthcare without government control.',
+        does: 'Voted with GOP against ACA expansion measures. No alternative enacted.',
+        align: 'gap'
+      },
+      workers: {
+        says: 'Supports Colorado jobs and small business.',
+        does: 'Voted AGAINST PRO Act. Pro-business positions.',
+        align: 'mixed'
+      },
+      climate: {
+        says: 'Balanced energy approach.',
+        does: 'Voted to block climate regulations. Energy sector donors.',
+        align: 'gap'
+      },
+      abortion: {
+        says: 'Pro-life with exceptions.',
+        does: 'Consistent pro-life voting.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Strong border security.',
+        does: 'Voted for border enforcement. Matches law enforcement background.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Second Amendment defender; as former cop, supports law enforcement.',
+        does: 'Voted AGAINST red flag laws. Pro-gun-rights record.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Supports law enforcement and constitutional order.',
+        does: 'As former police officer, voted for Jan 6 clemency measures — including for those who assaulted Capitol Police. Direct contradiction.',
+        align: 'gap'
+      }
+    },
+    summary: "Evans has consistency on social/cultural issues but significant economic say-do gaps. The sharpest hypocrisy is the former police officer voting for clemency for people who attacked police — a direct biographical contradiction.",
+    contradictions: [
+      {
+        headline: "Former <em>police officer</em> — voted to support clemency for Jan 6 attackers of police",
+        severity: 'high',
+        personal: { label: 'Personal Biography', text: "Evans is a former Arvada police officer. Campaign heavily emphasized law enforcement background and tough-on-crime messaging." },
+        voting:   { label: 'Vote Record', text: "Voted with GOP caucus in support of measures granting clemency to January 6 defendants — including those who assaulted Capitol Police officers." },
+        evidence: "Evans campaign biography, House Roll Call on Jan 6 legislation"
+      }
+    ],
+    consistency: [
+      "Immigration enforcement votes align with LE background and campaign commitments."
+    ],
+    sources: ['House Roll Call', 'Evans campaign', 'Congress.gov'],
+    sourceSlug: { opensecrets: 'N00050173' },
+    limitations: {
+      headline: "Score reflects ~14 months of House voting record — too short for high-confidence evaluation.",
+      items: [
+        "<strong>Freshman status is the dominant limitation.</strong> Year-one voting patterns may not reflect career trajectory.",
+        "<strong>The 'former police officer voting for Jan 6 clemency' contradiction is biographical, not behavioral.</strong> Reasonable observers may consider biographical contradictions less weighty than direct say-do gaps.",
+        "<strong>State legislative record (CO House, 2023) is short and limited.</strong> Pre-federal data is thin.",
+        "<strong>Swing-district pressure may dominate position-taking.</strong> CO-08 is highly competitive; strategic votes may differ from underlying preferences."
+      ],
+      confidence: "Lower Confidence. Score will firm up significantly with a second term."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // MARIANNETTE MILLER-MEEKS
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'millermeeks',
+    name: 'Mariannette', nameItalic: 'Miller-Meeks',
+    party: 'R', chamber: 'House', state: 'Iowa',
+    title: 'U.S. Representative, R-IA1', term: 'Running 2026',
+    race: 'Lean R', raceClass: 'rating-lean-r',
+    economicFocus: {
+      tier: 'wealthy',
+      verdict: 'Policies Favor Wealthier Voters & Pharma/Insurance Industry',
+      note: 'Voted for ACA repeal (removing pre-existing condition protections), against Medicare drug negotiation while taking heavy pharma PAC money, against PRO Act, and for top-heavy tax positions. Iowa farmer/family rhetoric doesn\'t match the beneficiaries of her votes.'
+    },
+    scores: {
+      integrity:  { score: 66, note: 'Largely party-line but periodic health-policy breaks. 2020 certification votes contradict stated principles.' },
+      financial:  { score: 73, note: 'Filed on time. No STOCK Act violations.' },
+      donor:      { score: 55, note: 'Heavy pharma and insurance PAC — aligns with E&C committee.' },
+      media:      { score: 58, note: 'Respected for healthcare expertise, criticized on 2020 votes.' },
+      civic:      { score: 74, note: 'Regular Iowa engagement. Above-average town halls.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Tax cuts for Iowa families and farmers.',
+        does: 'Voted for GOP tax bills favoring higher earners. Classic distributional gap.',
+        align: 'gap'
+      },
+      healthcare: {
+        says: 'As a doctor, fights for accessible healthcare.',
+        does: 'Voted for ACA repeal. Voted AGAINST pre-existing condition protections outside ACA. Takes heavy pharma PAC money and voted against Medicare drug negotiation. Deep contradiction with physician identity.',
+        align: 'gap'
+      },
+      workers: {
+        says: 'Supports Iowa workers and farmers.',
+        does: 'Voted AGAINST PRO Act. Pro-business, not pro-labor.',
+        align: 'mixed'
+      },
+      climate: {
+        says: 'Supports all-of-the-above energy, including Iowa biofuels.',
+        does: 'Voted for biofuels support (Iowa priority) but against broader climate bills.',
+        align: 'mixed'
+      },
+      abortion: {
+        says: 'Pro-life.',
+        does: 'Consistent pro-life voting record.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Border security and reform.',
+        does: 'Voted for enforcement-heavy bills. Matches rhetoric.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Second Amendment defender.',
+        does: 'Voted AGAINST Safer Communities Act. Consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Constitutional originalist, rule of law.',
+        does: 'Voted to object to 2020 electoral certification on Jan 6, 2021 — hours after the Capitol was breached over the same claims. Major contradiction with stated principles.',
+        align: 'gap'
+      }
+    },
+    summary: "Miller-Meeks has the most documented contradictions in the cohort. Her physician background repeatedly clashes with healthcare votes, her committee aligns with donor sectors, and her constitutional principles conflict with Jan 6 votes.",
+    contradictions: [
+      {
+        headline: "A <em>physician</em> who voted to repeal pre-existing condition protections",
+        severity: 'high',
+        personal: { label: 'Personal Biography', text: "Former ophthalmologist and director of Iowa Department of Public Health. Cites medical background as healthcare policy authority." },
+        voting:   { label: 'Actual Votes', text: "Voted for multiple ACA repeal efforts. Voted against legislation codifying pre-existing condition protections outside ACA." },
+        evidence: "Miller-Meeks biography, House Roll Call ACA votes"
+      },
+      {
+        headline: "Receives <em>heavy pharma PAC money</em> — sits on committee regulating pharma",
+        severity: 'high',
+        personal: { label: 'Donor Reality', text: "Pharmaceutical and insurance PACs rank among top contributors. Six-figure totals from sectors her committee regulates." },
+        voting:   { label: 'Committee + Votes', text: "Serves on House Energy & Commerce with pharma jurisdiction. Voted against Medicare drug price negotiation." },
+        evidence: "OpenSecrets, E&C assignments, IRA roll calls"
+      },
+      {
+        headline: "Invokes <em>'constitutional principles'</em> — voted against certifying the 2020 election",
+        severity: 'high',
+        personal: { label: 'Public Position', text: "Frequently invokes constitutional originalism and electoral sanctity. Campaigns on rule of law." },
+        voting:   { label: 'Actual Vote', text: "Voted January 6, 2021 to object to Pennsylvania's electoral votes — hours after the Capitol was breached over those claims." },
+        evidence: "House Roll Call Jan 6 2021 objections"
+      }
+    ],
+    consistency: [
+      "Mental health and rural healthcare access: genuinely bipartisan work aligns with stated medical values."
+    ],
+    sources: ['OpenSecrets', 'House Roll Call', 'Congress.gov'],
+    sourceSlug: { govtrack: 'M001215', opensecrets: 'N00043717' },
+    limitations: {
+      headline: "Score reflects three House terms; the physician-vs-healthcare-votes pattern is heavily documented but interpretively contested.",
+      items: [
+        "<strong>Physician background creates higher accountability bar on healthcare votes.</strong> The rubric treats biographical contradictions (MD voting against IVF protections) as significant. Some observers consider professional background irrelevant to voting.",
+        "<strong>Iowa-1 swing-district pressure affects voting.</strong> Frontline incumbents often vote with party for safety; isolating personal vs. strategic motivation is difficult.",
+        "<strong>Jan 6 certification objection is heavily weighted.</strong> Some Republican voters consider this principled; the rubric treats it as a documented contradiction with constitutional-defense rhetoric.",
+        "<strong>Donor-committee jurisdiction overlap is structural.</strong> Most Energy & Commerce members have similar donor patterns; isolating personal influence is difficult."
+      ],
+      confidence: "Medium-High. Three terms provide reasonable data depth, though some contradiction interpretations are contested."
+    }
+  },
+
+  // ══════════════════════════════════════════════════════
+  // NICK BEGICH III
+  // ══════════════════════════════════════════════════════
+  {
+    id: 'begich',
+    name: 'Nick', nameItalic: 'Begich III',
+    party: 'R', chamber: 'House', state: 'Alaska',
+    title: 'U.S. Representative, R-AK-At Large', term: 'Running 2026',
+    race: 'Likely R', raceClass: 'rating-likely-r',
+    economicFocus: {
+      tier: 'wealthy',
+      verdict: 'Policies Favor Oil/Gas Industry & Higher Earners',
+      note: 'Every vote on energy legislation aligns with oil, gas, and fishing industry donor interests — his top contributing sectors. Standard GOP tax and labor positions. Alaska-economy-specific but donor-concentrated.'
+    },
+    scores: {
+      integrity:  { score: 68, note: 'Voting record consistent with Alaska-first themes, with notable GOP alignment.' },
+      financial:  { score: 74, note: 'Freshman filings clean. Family business complexity noted.' },
+      donor:      { score: 60, note: 'Oil/gas/fishing dominate — matches economy but concentration is high.' },
+      media:      { score: 65, note: 'Notable AK profile. Mixed coverage.' },
+      civic:      { score: 76, note: 'Active Alaska outreach. Native community engagement documented.' }
+    },
+    issues: {
+      taxes: {
+        says: 'Low taxes for Alaska families.',
+        does: 'Voted for GOP tax positions. Limited record.',
+        align: 'match'
+      },
+      healthcare: {
+        says: 'Affordable healthcare for rural Alaskans.',
+        does: 'Voted with GOP on healthcare. No Alaska-specific achievements yet.',
+        align: 'mixed'
+      },
+      workers: {
+        says: 'Alaska jobs first.',
+        does: 'Limited record. Pro-business votes.',
+        align: 'mixed'
+      },
+      climate: {
+        says: 'Alaska needs responsible resource development.',
+        does: 'Voted FOR every ANWR drilling and pipeline measure. 100% alignment with oil/gas donors. Little balance shown.',
+        align: 'gap'
+      },
+      abortion: {
+        says: 'Pro-life (personal view).',
+        does: 'Consistent with votes so far.',
+        align: 'match'
+      },
+      immigration: {
+        says: 'Border security.',
+        does: 'Voted for enforcement measures.',
+        align: 'match'
+      },
+      guns: {
+        says: 'Strong Second Amendment supporter.',
+        does: 'Pro-gun votes. Consistent.',
+        align: 'match'
+      },
+      democracy: {
+        says: 'Election integrity and constitutional order.',
+        does: 'Mixed record; voted with GOP on election-related bills. No major contradictions documented yet.',
+        align: 'mixed'
+      }
+    },
+    summary: "Begich shows classic donor-policy alignment on energy — the 'independent Alaska voice' rhetoric masks near-perfect party-line voting. His consistency on social issues is solid.",
+    contradictions: [
+      {
+        headline: "Campaigns on <em>Alaska independence</em> — votes with House GOP leadership 95%+ of the time",
+        severity: 'med',
+        personal: { label: 'Campaign Brand', text: "Ran on 'Alaska First' themes, emphasizing local values over national party politics." },
+        voting:   { label: 'Vote Record', text: "Has voted with House GOP leadership on over 95% of party-line votes. 'Independent Alaska voice' has matched standard GOP Caucus positions." },
+        evidence: "ProPublica vote alignment data, Begich campaign materials"
+      },
+      {
+        headline: "<em>Oil & gas</em> is his top donor industry — votes 100% favor their interests",
+        severity: 'med',
+        personal: { label: 'Donor Reality', text: "Oil, gas, and extractive industries are top contributing sectors — consistent with Alaska's economy, but concentration notable." },
+        voting:   { label: 'Pattern', text: "Every vote on energy legislation aligns with industry donor interests. ANWR drilling, pipelines, federal lands — complete alignment." },
+        evidence: "OpenSecrets Alaska breakdown, House Natural Resources votes"
+      }
+    ],
+    consistency: [
+      "Alaska Native engagement: genuinely followed through on campaign promises for consultation on federal land decisions."
+    ],
+    sources: ['OpenSecrets', 'ProPublica', 'House Roll Call'],
+    sourceSlug: { opensecrets: 'N00046760' },
+    limitations: {
+      headline: "Score reflects ~14 months of House voting record — too short for high-confidence evaluation.",
+      items: [
+        "<strong>Freshman status limits evaluative depth.</strong> Year-one patterns may not represent long-term trajectory.",
+        "<strong>Family political legacy creates interpretive complexity.</strong> Begich is from a prominent Alaska political family with members across both parties; his positioning may reflect family dynamics as much as personal conviction.",
+        "<strong>'Independent Alaska voice' rhetoric vs. party-line voting is documented.</strong> Reasonable observers may consider Alaska-specific energy and lands votes as substantive independence even within party-line patterns.",
+        "<strong>Alaska-at-large district has unique political dynamics.</strong> Ranked-choice voting and small population create incentives different from typical House districts."
+      ],
+      confidence: "Lower Confidence. Score will firm up significantly with a second term."
+    }
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════
+// COMPUTATIONS
+// ═══════════════════════════════════════════════════════════════
+
+function civicScore(p) {
+  return Math.round(Object.entries(WEIGHTS).reduce((s,[k,w]) => s + p.scores[k].score * w, 0));
+}
+
+function hypScore(p) {
+  const weights = { high: 30, med: 18, low: 8 };
+  const raw = p.contradictions.reduce((s, c) => s + (weights[c.severity] || 10), 0);
+  return Math.min(100, raw);
+}
+
+// THE KEY FORMULA: Trust = Accountability × 0.65 + (100 - Hypocrisy) × 0.35
+function trustScore(p) {
+  const c = civicScore(p);
+  const h = hypScore(p);
+  return Math.round((c * 0.65) + ((100 - h) * 0.35));
+}
+
+function trustInfo(s) {
+  if (s >= 85) return { grade:'A', label:'HIGHLY TRUSTWORTHY',  color:'var(--trust-a)' };
+  if (s >= 72) return { grade:'B', label:'TRUSTWORTHY',         color:'var(--trust-b)' };
+  if (s >= 58) return { grade:'C', label:'MIXED TRUST',         color:'var(--trust-c)' };
+  if (s >= 44) return { grade:'D', label:'LOW TRUST',           color:'var(--trust-d)' };
+  return              { grade:'F', label:'UNTRUSTWORTHY',       color:'var(--trust-f)' };
+}
+
+function scoreColor(s) {
+  if (s >= 75) return 'var(--green)';
+  if (s >= 55) return 'var(--yellow)';
+  return 'var(--red)';
+}
+
+function alignInfo(a) {
+  if (a === 'match') return { icon: '✓', label: 'Match',  cls: 'align-match', rowCls: 'match' };
+  if (a === 'mixed') return { icon: '≈', label: 'Mixed',  cls: 'align-mixed', rowCls: 'mixed' };
+  return                    { icon: '✗', label: 'Gap',    cls: 'align-gap',   rowCls: 'gap' };
+}
+
+// Map source name + politician → primary-source URL
+function sourceURL(source, p) {
+  const s = source.toLowerCase().trim();
+  const slug = (p.sourceSlug || {});
+
+  // Each politician's record may include sourceSlug overrides
+  if (s.includes('govtrack') && slug.govtrack) return `https://www.govtrack.us/congress/members/${slug.govtrack}`;
+  if (s.includes('opensecrets') && slug.opensecrets) return `https://www.opensecrets.org/members-of-congress/summary?cid=${slug.opensecrets}`;
+  if (s.includes('fec') && slug.fec) return `https://www.fec.gov/data/candidate/${slug.fec}/`;
+  if (s.includes('propublica') && slug.propublica) return `https://projects.propublica.org/represent/members/${slug.propublica}`;
+  if (s.includes('votesmart') && slug.votesmart) return `https://justfacts.votesmart.org/candidate/${slug.votesmart}`;
+  if (s.includes('senate.gov') && slug.senate) return slug.senate;
+  if (s.includes('house.gov') && slug.house) return slug.house;
+  if (s.includes('whitehouse.gov')) return 'https://www.whitehouse.gov/administration/';
+
+  // Generic fallbacks (link to the source's homepage if no specific page)
+  if (s === 'congress.gov') return 'https://www.congress.gov';
+  if (s === 'fec') return 'https://www.fec.gov';
+  if (s === 'fec filings') return 'https://www.fec.gov';
+  if (s === 'cbo') return 'https://www.cbo.gov';
+  if (s === 'tax policy center') return 'https://www.taxpolicycenter.org';
+  if (s === 'opensecrets') return 'https://www.opensecrets.org';
+  if (s === 'govtrack') return 'https://www.govtrack.us';
+  if (s === 'propublica') return 'https://projects.propublica.org/represent/';
+  if (s === 'propublica congress') return 'https://projects.propublica.org/represent/';
+  if (s === 'votesmart') return 'https://justfacts.votesmart.org';
+  if (s === 'senate financial disclosures') return 'https://efdsearch.senate.gov';
+  if (s === 'house financial disclosures') return 'https://disclosures-clerk.house.gov';
+
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATE + FILTER/SORT
+// ═══════════════════════════════════════════════════════════════
+
+let curFilter = 'all';
+let curSort = 'trust-high';
+
+function filter(f, el) {
+  curFilter = f;
+  document.querySelectorAll('.fchip[data-f]').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function sort(s, el) {
+  curSort = s;
+  document.querySelectorAll('.fchip[data-s]').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function getFiltered() {
+  let list = [...POLS];
+  if (curFilter === 'senate') list = list.filter(p => p.chamber === 'Senate');
+  else if (curFilter === 'house') list = list.filter(p => p.chamber === 'House');
+  else if (curFilter === 'executive') list = list.filter(p => p.chamber === 'Executive');
+  else if (curFilter === 'd') list = list.filter(p => p.party === 'D');
+  else if (curFilter === 'r') list = list.filter(p => p.party === 'R');
+
+  if (curSort === 'trust-high')  list.sort((a,b) => trustScore(b) - trustScore(a));
+  else if (curSort === 'trust-low')  list.sort((a,b) => trustScore(a) - trustScore(b));
+  else if (curSort === 'civic-high') list.sort((a,b) => civicScore(b) - civicScore(a));
+  else if (curSort === 'hyp-high')   list.sort((a,b) => hypScore(b) - hypScore(a));
+  else if (curSort === 'name')       list.sort((a,b) => a.nameItalic.localeCompare(b.nameItalic));
+  return list;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TAB SWITCHER
+// ═══════════════════════════════════════════════════════════════
+function switchTab(cardId, tabName, btn) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  card.querySelector(`.tab-panel[data-tab="${tabName}"]`).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════
+
+function renderIssues(p, group) {
+  const keys = group === 'economic' ? ECONOMIC_ISSUES : SOCIAL_ISSUES;
+  return keys.map(k => {
+    const issue = p.issues[k];
+    if (!issue) return '';
+    const ai = alignInfo(issue.align);
+    return `<div class="issue-row ${ai.rowCls}">
+      <div class="issue-name">${ISSUE_META[k].name}</div>
+      <div class="issue-says">
+        <div class="issue-says-label">SAYS</div>
+        ${issue.says}
+      </div>
+      <div class="issue-does">
+        <div class="issue-does-label">DOES</div>
+        ${issue.does}
+      </div>
+      <div class="issue-align ${ai.cls}">
+        <span class="align-icon">${ai.icon}</span>
+        ${ai.label}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderBenefitsTag(p) {
+  const f = p.economicFocus;
+  if (!f) return '';
+  const iconMap = {
+    low:     '⬇',
+    working: '✦',
+    mixed:   '≈',
+    wealthy: '⬆'
+  };
+  return `<div class="benefits-tag benefits-${f.tier}">
+    <div class="benefits-icon">${iconMap[f.tier] || '●'}</div>
+    <div class="benefits-body">
+      <div class="benefits-label">Bottom Line · Who Actually Benefits</div>
+      <div class="benefits-verdict">${f.verdict}</div>
+      <div class="benefits-note">${f.note}</div>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const list = getFiltered();
+  const wrap = document.getElementById('cardList');
+  wrap.innerHTML = '';
+
+  list.forEach((p, idx) => {
+    const cs  = civicScore(p);
+    const hs  = hypScore(p);
+    const ts  = trustScore(p);
+    const tInfo = trustInfo(ts);
+    const partyC = p.party === 'D' ? 'd' : 'r';
+    const partyBadge = p.party === 'D' ? 'party-d' : 'party-r';
+    const cardId = `card_${p.id}`;
+
+    // Issue alignment summary
+    const matches = Object.values(p.issues).filter(i => i.align === 'match').length;
+    const mixed   = Object.values(p.issues).filter(i => i.align === 'mixed').length;
+    const gaps    = Object.values(p.issues).filter(i => i.align === 'gap').length;
+
+    // Score grid for scorecard tab
+    const scoreGrid = Object.entries(WEIGHTS).map(([k,w]) => {
+      const sc = p.scores[k].score;
+      const col = scoreColor(sc);
+      return `<div class="score-item">
+        <div class="score-weight">${Math.round(w*100)}%</div>
+        <div class="score-label">${CRIT_LABELS[k]}</div>
+        <div class="score-val" style="color:${col}">${sc}<span style="font-size:0.85rem;color:#ccc">/100</span></div>
+        <div class="score-bar"><div class="score-fill" id="sf_${p.id}_${k}" style="background:${col}"></div></div>
+        <div class="score-note">${p.scores[k].note}</div>
+      </div>`;
+    }).join('');
+
+    // Contradictions
+    const contraHtml = p.contradictions.length ? p.contradictions.map(c => `
+      <div class="contra-item">
+        <div class="contra-severity sev-${c.severity}">${c.severity}</div>
+        <div class="contra-headline">${c.headline}</div>
+        <div class="contra-compare">
+          <div class="contra-side personal">
+            <strong>${c.personal.label}</strong>
+            ${c.personal.text}
+          </div>
+          <div class="contra-vs">VS</div>
+          <div class="contra-side voting">
+            <strong>${c.voting.label}</strong>
+            ${c.voting.text}
+          </div>
+        </div>
+        <div class="contra-evidence"><strong>Evidence:</strong>${c.evidence}</div>
+      </div>
+    `).join('') : '<div class="empty-state">No documented contradictions at this severity threshold.</div>';
+
+    const card = document.createElement('div');
+    card.className = 'pol-card';
+    card.id = cardId;
+    card.style.animationDelay = (idx * 0.06) + 's';
+    card.innerHTML = `
+      <div class="card-head ${partyC}">
+        <div class="card-title-block">
+          <div class="${partyBadge} card-partybadge">${p.party === 'D' ? 'Democrat' : 'Republican'} · ${p.chamber} · ${p.state}</div>
+          <div class="card-name">${p.name} <em>${p.nameItalic}</em></div>
+          <div class="card-submeta"><strong>${p.title}</strong> · ${p.term}</div>
+        </div>
+        <div class="trust-block">
+          <div class="trust-stamp" style="border-color:${tInfo.color};background:${tInfo.color}">
+            <div class="trust-label">Trust Rating</div>
+            <div class="trust-num">${ts}</div>
+            <div class="trust-grade" style="background:rgba(0,0,0,0.25)">${tInfo.grade} · ${tInfo.label}</div>
+          </div>
+          <div class="sub-metrics">
+            <div class="sub-metric">
+              <div class="sub-metric-label">Accountability</div>
+              <div class="sub-metric-bar"><div class="sub-metric-fill" id="scf_${p.id}" style="background:${scoreColor(cs)};width:${cs}%"></div></div>
+              <div class="sub-metric-num" style="color:${scoreColor(cs)}">${cs}</div>
+            </div>
+            <div class="sub-metric">
+              <div class="sub-metric-label">Hypocrisy</div>
+              <div class="sub-metric-bar"><div class="sub-metric-fill" id="shf_${p.id}" style="background:${hs >= 65 ? 'var(--red)' : hs >= 45 ? 'var(--yellow)' : 'var(--green)'};width:${hs}%"></div></div>
+              <div class="sub-metric-num" style="color:${hs >= 65 ? 'var(--red)' : hs >= 45 ? 'var(--yellow)' : 'var(--green)'}">${hs}</div>
+            </div>
+            <div class="sub-metric">
+              <div class="sub-metric-label">Issue Matches</div>
+              <div class="sub-metric-bar" style="position:relative;">
+                <div style="position:absolute;inset:0;display:flex;">
+                  <div style="background:var(--green);flex:${matches}"></div>
+                  <div style="background:var(--yellow);flex:${mixed}"></div>
+                  <div style="background:var(--red);flex:${gaps}"></div>
+                </div>
+              </div>
+              <div class="sub-metric-num" style="color:var(--ink);font-size:0.85rem">${matches}<span style="color:#bbb">/${matches+mixed+gaps}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="race-strip">
+        <div class="race-info"><strong>${p.chamber === 'Executive' ? 'Status' : '2026 Race'}:</strong> ${p.state} ${p.chamber}</div>
+        <div class="race-rating ${p.raceClass}">${p.race}</div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('${cardId}','issues',this)">
+          Issues <span class="tab-btn-count">${matches+mixed+gaps}</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('${cardId}','scores',this)">
+          Scorecard <span class="tab-btn-count">5</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('${cardId}','hypocrisy',this)">
+          Hypocrisy <span class="tab-btn-count">${p.contradictions.length}</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('${cardId}','consistency',this)">
+          Consistency <span class="tab-btn-count">${p.consistency.length}</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab('${cardId}','limits',this)">
+          Limits <span class="tab-btn-count" style="background:#b06010">${(p.limitations && p.limitations.items ? p.limitations.items.length : 0)}</span>
+        </button>
+      </div>
+
+      <div class="tab-panel active" data-tab="issues">
+        <div class="issues-panel">
+          <div class="issue-group">
+            <div class="issue-group-title">
+              Economic Issues
+              <span>Says vs. Does · Alignment</span>
+            </div>
+            ${renderBenefitsTag(p)}
+            ${renderIssues(p, 'economic')}
+          </div>
+          <div class="issue-group">
+            <div class="issue-group-title">
+              Social Issues
+              <span>Says vs. Does · Alignment</span>
+            </div>
+            ${renderIssues(p, 'social')}
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-tab="scores">
+        <div class="scores-panel">
+          <div class="score-grid">${scoreGrid}</div>
+          <div class="analysis-summary">
+            <div class="analysis-label">AI Analysis Summary</div>
+            <div class="analysis-text">${p.summary}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-tab="hypocrisy">
+        <div class="hyp-panel">${contraHtml}</div>
+      </div>
+
+      <div class="tab-panel" data-tab="consistency">
+        <div class="hyp-panel">
+          ${p.consistency.length
+            ? p.consistency.map(c => `<div class="consist-item">${c}</div>`).join('')
+            : '<div class="empty-state">No consistency items documented.</div>'}
+        </div>
+      </div>
+
+      <div class="tab-panel" data-tab="limits">
+        <div class="limits-panel">
+          <div class="limits-intro">Why this score might be wrong</div>
+          <div class="limits-headline">${p.limitations && p.limitations.headline ? p.limitations.headline : 'Known limitations of this evaluation.'}</div>
+          <ul class="limits-list">
+            ${(p.limitations && p.limitations.items ? p.limitations.items : []).map((it, i) => `
+              <li class="limits-item">
+                <div class="limits-icon">${i + 1}</div>
+                <div class="limits-body">${it}</div>
+              </li>
+            `).join('')}
+          </ul>
+          ${p.limitations && p.limitations.confidence ? `<div class="limits-meta"><strong>CONFIDENCE LEVEL:</strong> ${p.limitations.confidence}</div>` : ''}
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-meta"><strong>${matches}</strong> matches · <strong>${mixed}</strong> mixed · <strong>${gaps}</strong> gaps · AI-synthesized from public records</div>
+        <div class="footer-sources">${p.sources.map(s => {
+          const url = sourceURL(s, p);
+          return url
+            ? `<a href="${url}" target="_blank" rel="noopener" class="src-chip-link" title="View ${s} data for ${p.name} →"><span class="src-chip">${s}</span></a>`
+            : `<span class="src-chip">${s}</span>`;
+        }).join('')}</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+
+    // Animate score bars
+    setTimeout(() => {
+      Object.keys(WEIGHTS).forEach(k => {
+        const el = document.getElementById(`sf_${p.id}_${k}`);
+        if (el) el.style.width = p.scores[k].score + '%';
+      });
+    }, 120);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

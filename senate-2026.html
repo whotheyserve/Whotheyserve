@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who They Serve · 2026 Senate Candidates</title>
+<meta name="description" content="Who They Serve — a nonpartisan political accountability index. Every 2026 U.S. Senate candidate evaluated with the same rubric. Public records only.">
+<meta property="og:title" content="Who They Serve · 2026 Senate Candidates">
+<meta property="og:description" content="A nonpartisan political accountability index. Every 2026 Senate candidate evaluated with the same rubric.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111418;
+  --ink-soft: #2a2f38;
+  --text: #3a3f48;
+  --text-light: #6a7078;
+  --paper: #fafaf7;
+  --paper2: #f4f3ee;
+  --line: #d8d5cc;
+  --line-soft: #e8e5dc;
+  --accent: #2c5aa0;
+  --party-d: #1a3a8f;
+  --party-r: #8f1a1a;
+  --party-i: #5a4a8a;
+  --trust-a: #0f5e2f;
+  --trust-b: #2d7a45;
+  --trust-c: #b06010;
+  --trust-d: #c72c2c;
+  --trust-f: #7a0a0a;
+  --tier-low: #1a6b3c;
+  --tier-working: #1a3a8f;
+  --tier-mixed: #b06010;
+  --tier-wealthy: #c72c2c;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(250, 250, 247, 0.95);
+}
+.logo { display: flex; align-items: baseline; gap: 0.5rem; }
+.logo-mark {
+  font-family: var(--serif); font-weight: 900; font-size: 1.4rem;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.logo-sub {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-light);
+}
+nav { display: flex; gap: 1.5rem; align-items: center; }
+nav a {
+  font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
+  color: var(--text); text-decoration: none; transition: color 0.15s;
+}
+nav a:hover { color: var(--ink); }
+
+.hero {
+  max-width: 1200px; margin: 0 auto;
+  padding: 3rem 2rem 2rem;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+}
+.hero-title {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15;
+  color: var(--ink); letter-spacing: -0.025em; margin-bottom: 0.9rem;
+}
+.hero-lede {
+  font-size: 1rem; color: var(--text); line-height: 1.65;
+  max-width: 780px;
+}
+.hero-lede strong { color: var(--ink); font-weight: 600; }
+
+.method-strip {
+  max-width: 1200px; margin: 1rem auto 0;
+  padding: 1rem 2rem;
+  background: var(--paper2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 1.25rem;
+  flex-wrap: wrap;
+  font-family: var(--sans); font-size: 0.78rem; color: var(--text);
+}
+.method-strip strong {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink); font-weight: 600;
+}
+.method-divider { color: var(--line); }
+
+.filter-wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding: 1.25rem 2rem;
+  display: flex; gap: 0.6rem; align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.f-label {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-light);
+  margin-right: 0.25rem;
+}
+.fchip {
+  font-family: var(--sans); font-size: 0.76rem; font-weight: 500;
+  border: 1px solid var(--line); padding: 0.35rem 0.75rem;
+  background: var(--paper); color: var(--text);
+  cursor: pointer; transition: all 0.15s;
+  border-radius: 2px;
+}
+.fchip:hover { border-color: var(--ink); }
+.fchip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.search-box {
+  flex: 1; min-width: 180px; max-width: 260px;
+  font-family: var(--sans); font-size: 0.8rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink); outline: none;
+}
+.search-box:focus { border-color: var(--ink); }
+
+.content {
+  max-width: 1200px; margin: 0 auto;
+  padding: 2rem;
+}
+
+.race-group {
+  margin-bottom: 2.5rem;
+}
+
+.race-group-header {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+.race-group-state {
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 600;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.race-group-meta {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em;
+  color: var(--text-light); text-transform: uppercase;
+}
+
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 0.85rem;
+}
+
+.cand-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  padding: 1rem 1.15rem;
+  transition: border-color 0.15s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+.cand-card.party-d { border-left-color: var(--party-d); }
+.cand-card.party-r { border-left-color: var(--party-r); }
+.cand-card.party-i { border-left-color: var(--party-i); }
+.cand-card:hover { border-color: var(--ink); }
+
+.cand-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.cand-name {
+  font-family: var(--serif); font-weight: 600;
+  font-size: 1.15rem; line-height: 1.15;
+  color: var(--ink); letter-spacing: -0.015em;
+}
+.cand-role {
+  font-family: var(--mono); font-size: 0.58rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-light); margin-top: 0.2rem;
+}
+.cand-tag {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.15rem 0.4rem;
+  font-weight: 600; margin-top: 0.3rem;
+}
+.tag-incumbent { background: rgba(44,90,160,0.1); color: var(--accent); }
+.tag-challenger { background: rgba(106,112,120,0.12); color: var(--text-light); }
+
+.trust-stamp {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 0.4rem 0.6rem;
+  background: var(--ink);
+  color: white;
+  min-width: 70px;
+  border-radius: 2px;
+}
+.ts-label {
+  font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.1em;
+  text-transform: uppercase; opacity: 0.55;
+  margin-bottom: 0.1rem;
+}
+.ts-num {
+  font-family: var(--serif); font-weight: 700;
+  font-size: 1.85rem; line-height: 1;
+}
+.ts-grade {
+  font-family: var(--mono); font-size: 0.55rem;
+  letter-spacing: 0.08em; font-weight: 700;
+  margin-top: 0.15rem;
+  padding: 0.08rem 0.3rem;
+  background: rgba(255,255,255,0.15);
+  display: inline-block;
+}
+
+.trust-a { background: var(--trust-a); }
+.trust-b { background: var(--trust-b); }
+.trust-c { background: var(--trust-c); }
+.trust-d { background: var(--trust-d); }
+.trust-f { background: var(--trust-f); }
+.trust-na { background: #aaa; }
+
+.cand-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.metric {
+  padding: 0.35rem 0.5rem;
+  background: var(--paper2);
+  border: 1px solid var(--line-soft);
+}
+.metric-label {
+  font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-light);
+  font-weight: 600; margin-bottom: 0.15rem;
+}
+.metric-val {
+  font-family: var(--serif); font-size: 1rem; font-weight: 600;
+  color: var(--ink); line-height: 1;
+}
+
+.focus-tag {
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--sans); font-size: 0.72rem;
+  line-height: 1.3; font-weight: 500;
+  margin-bottom: 0.75rem;
+  border: 1px solid;
+}
+.focus-icon {
+  font-family: var(--serif); font-weight: 700;
+  font-size: 1rem; line-height: 1;
+}
+.focus-low { background: #e8f4ec; border-color: var(--tier-low); color: var(--tier-low); }
+.focus-working { background: #e6f0f9; border-color: var(--tier-working); color: var(--tier-working); }
+.focus-mixed { background: #faf0db; border-color: var(--tier-mixed); color: var(--tier-mixed); }
+.focus-wealthy { background: #faeaea; border-color: var(--tier-wealthy); color: var(--tier-wealthy); }
+.focus-na { background: var(--paper2); border-color: var(--line); color: var(--text-light); }
+
+.findings {
+  font-size: 0.78rem; line-height: 1.5;
+  color: var(--text);
+  margin-top: auto;
+}
+.findings li {
+  list-style: none; padding: 0.2rem 0;
+  display: flex; gap: 0.4rem; align-items: flex-start;
+}
+.findings li::before {
+  content: '·'; color: var(--text-light); flex-shrink: 0;
+  font-weight: 700; font-size: 1rem; line-height: 1.2;
+}
+.findings li strong { color: var(--ink); font-weight: 600; }
+
+.low-conf {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.08em;
+  text-transform: uppercase; font-weight: 600;
+  background: #f0ece0; color: #8a6220;
+  padding: 0.15rem 0.35rem;
+  margin-top: 0.3rem;
+}
+
+.cand-card.has-full-profile { cursor: pointer; }
+.cand-card.has-full-profile::after {
+  content: '↗';
+  position: absolute;
+  top: 0.5rem; right: 0.55rem;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.cand-card.has-full-profile:hover::after { opacity: 1; }
+
+.summary-section {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+}
+.summary-title {
+  font-family: var(--serif); font-size: 1.2rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+.summary-list {
+  list-style: none; padding: 0;
+}
+.summary-list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.86rem; line-height: 1.55;
+  color: var(--text);
+  display: flex; gap: 0.75rem; align-items: flex-start;
+}
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before {
+  content: '▸'; color: var(--accent);
+  flex-shrink: 0; font-weight: 600;
+}
+.summary-list strong { color: var(--ink); font-weight: 600; }
+
+footer {
+  background: var(--ink);
+  color: rgba(250,250,247,0.65);
+  padding: 1.5rem 2rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.foot-logo {
+  font-family: var(--serif); font-weight: 600;
+  font-size: 1rem; color: var(--paper);
+}
+.foot-note {
+  font-family: var(--mono); font-size: 0.55rem;
+  letter-spacing: 0.03em; color: rgba(250,250,247,0.4);
+  max-width: 640px; line-height: 1.65; text-align: right;
+}
+
+@media (max-width: 900px) {
+  .candidate-grid { grid-template-columns: 1fr; }
+  nav { gap: 0.75rem; }
+  .logo-sub { display: none; }
+  header { padding: 0.75rem 1rem; }
+  .content, .hero, .filter-wrap { padding-left: 1rem; padding-right: 1rem; }
+  .method-strip { padding-left: 1rem; padding-right: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-mark">Who They <em style="font-style:italic;font-weight:500;color:var(--accent);">Serve</em></span>
+    <span class="logo-sub">A Political Accountability Index · 2026 Senate</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="politicians.html">Full Database</a>
+    <a href="map.html">Map</a>
+    <a href="#summary">Summary</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Applying the same rubric · No exceptions by party</div>
+  <h1 class="hero-title">Every 2026 Senate candidate. Same evaluation.</h1>
+  <p class="hero-lede">
+    The Trustworthiness Rating is calculated the same way for every candidate running for a U.S. Senate seat in November 2026 — <strong>incumbents and challengers, Democrats and Republicans, safe seats and battlegrounds</strong>. The formula is public: Trust = (Accountability × 0.65) + ((100 − Hypocrisy) × 0.35), graded A through F. Each candidate is evaluated on their own voting record, public statements, donor profile, and documented say-do gaps. Candidates with limited public records are marked <strong>Lower Confidence</strong> accordingly.
+  </p>
+</section>
+
+<div class="method-strip">
+  <strong>Methodology:</strong>
+  <span>Same 5 criteria, same weights, same severity thresholds as all Who They Serve evaluations.</span>
+  <span class="method-divider">│</span>
+  <span><strong>Sources:</strong> Congress.gov · FEC · GovTrack · OpenSecrets · CBO · Tax Policy Center</span>
+  <span class="method-divider">│</span>
+  <span><strong>Updated:</strong> April 2026</span>
+</div>
+
+<div class="filter-wrap">
+  <span class="f-label">Filter:</span>
+  <button class="fchip active" data-f="all" onclick="filter('all',this)">All</button>
+  <button class="fchip" data-f="incumbent" onclick="filter('incumbent',this)">Incumbents</button>
+  <button class="fchip" data-f="challenger" onclick="filter('challenger',this)">Challengers</button>
+  <button class="fchip" data-f="d" onclick="filter('d',this)">Democrats</button>
+  <button class="fchip" data-f="r" onclick="filter('r',this)">Republicans</button>
+  <button class="fchip" data-f="battleground" onclick="filter('battleground',this)">Battlegrounds</button>
+
+  <span class="f-label" style="margin-left: 0.5rem;">Sort:</span>
+  <button class="fchip active" data-s="state" onclick="sort('state',this)">By State</button>
+  <button class="fchip" data-s="trust-high" onclick="sort('trust-high',this)">Trust High→Low</button>
+  <button class="fchip" data-s="trust-low" onclick="sort('trust-low',this)">Trust Low→High</button>
+
+  <input type="text" class="search-box" placeholder="Search candidate…" id="searchBox" oninput="applyFilters()"/>
+</div>
+
+<main class="content">
+  <div id="raceList"></div>
+
+  <div class="summary-section" id="summary">
+    <div class="summary-title">Patterns across the 2026 Senate cohort</div>
+    <ul class="summary-list">
+      <li><strong>Longer tenures reveal more contradictions.</strong> Senators with decades-long records accumulate more documented say-do gaps simply because there is more public record. Freshmen and first-time candidates appear to score lower on Hypocrisy Index because their records are shorter — they are flagged Lower Confidence.</li>
+      <li><strong>"Fiscal conservatism" is the most common rhetoric-reality gap.</strong> Multiple GOP incumbents rate Low Trust on the Taxes dimension — stated fiscal restraint consistently conflicts with votes for deficit-expanding tax cuts scored by CBO.</li>
+      <li><strong>"Working-class champion" rhetoric frequently masks wealthier-voter policy outcomes.</strong> This pattern appears across both parties but with different specifics — the evaluation surfaces the gap regardless of who is claiming it.</li>
+      <li><strong>First-term challengers show strong Trust Ratings on limited data.</strong> Without a voting record to contradict stated positions, hypocrisy exposure is low by default. This is transparently noted.</li>
+      <li><strong>Primary-challenged incumbents show distinct patterns.</strong> Cornyn (TX) and Cassidy (LA) face primary challenges that directly exploit their documented contradictions on specific votes.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-logo">Who They <em style="font-style:italic;font-weight:400;color:rgba(250,250,247,0.7);">Serve</em></div>
+    <div class="foot-note">
+      <strong>Nonpartisan methodology.</strong> Every candidate evaluated using identical rubric and severity thresholds. Lower Confidence flags applied where public record is limited. Full evaluation profiles available for select candidates; shorter records receive preliminary evaluations that will update as their public record grows.<br><br>
+      <a href="changelog.html" style="color:rgba(250,250,247,0.55);text-decoration:none;border-bottom:1px solid rgba(250,250,247,0.25);">METHODOLOGY v1.0 · LAST UPDATED APRIL 2026 · VIEW CHANGELOG →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const RACES = [
+  // BATTLEGROUNDS
+  {
+    state: 'Alaska', meta: 'Battleground · GOP-held', battleground: true,
+    candidates: [
+      { name: 'Dan Sullivan', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2015–present',
+        civic: 60, hyp: 54, trust: 58, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Oil/Gas & Wealthier Voters' },
+        findings: [
+          '<strong>Voted against IRA</strong> despite Alaska receiving major climate infrastructure investment.',
+          '<strong>Heavy oil/gas donor base</strong> — votes track industry priorities at near-perfect alignment.',
+          'Delivered on veterans issues consistent with Marine background.'
+        ]},
+      { name: 'Mary Peltola', party: 'D', status: 'challenger', role: 'Former U.S. Rep · AK At-Large (2022–2025)',
+        civic: 72, hyp: 26, trust: 70, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working-Class Alaskans' },
+        findings: [
+          '<strong>First Alaska Native in Congress</strong> — rhetoric on rural/Native issues matched voting record.',
+          'Moderate Democrat positioning — voted with GOP on some energy, fisheries issues per campaign pledges.',
+          '<strong>No major documented contradictions</strong> from House tenure.'
+        ]}
+    ]
+  },
+  {
+    state: 'Georgia', meta: 'Battleground · Dem-held', battleground: true,
+    candidates: [
+      { name: 'Jon Ossoff', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2021–present',
+        civic: 75, hyp: 22, trust: 77, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          '<strong>97% vote attendance</strong>; delivered infrastructure, CHIPS, IRA wins to Georgia.',
+          'Anti-PAC campaign rhetoric vs. $100M+ runoff raised concerns.',
+          'Filibuster reform position dormant since 2022.'
+        ], linkId: 'ossoff' },
+      { name: 'Mike Collins', party: 'R', status: 'challenger', role: 'U.S. Rep · GA-10 (2023–present)',
+        civic: 55, hyp: 48, trust: 53, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Business Interests' },
+        findings: [
+          'Voted with GOP caucus on tax and healthcare positions favoring higher earners.',
+          'Trucking company owner — standard business-aligned voting.',
+          'Limited Senate-level public positions yet.'
+        ], lowConfidence: true },
+      { name: 'Buddy Carter', party: 'R', status: 'challenger', role: 'U.S. Rep · GA-1 (2015–present)',
+        civic: 58, hyp: 52, trust: 55, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Pharma Industry' },
+        findings: [
+          '<strong>Pharmacist who voted against Medicare drug negotiation</strong> while taking pharma PAC funds.',
+          'Consistent conservative voting record aligned with GOP caucus.',
+          'Appropriations Committee donor-jurisdiction overlap documented.'
+        ]},
+      { name: 'Derek Dooley', party: 'R', status: 'challenger', role: 'Former college football coach · Political newcomer',
+        civic: null, hyp: null, trust: null, grade: 'NA',
+        focus: { tier: 'na', verdict: 'Insufficient Public Record' },
+        findings: [
+          '<strong>Political newcomer with no voting record.</strong>',
+          'Campaign positions align with standard Georgia GOP platform.',
+          'Evaluation will update as public record develops.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Iowa', meta: 'Battleground · Open seat · Ernst retiring', battleground: true,
+    candidates: [
+      { name: 'Ashley Hinson', party: 'R', status: 'challenger', role: 'U.S. Rep · IA-2 (2021–present)',
+        civic: 64, hyp: 38, trust: 63, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Voted against Bipartisan Safer Communities Act, unlike some GOP colleagues.',
+          'Former TV anchor — communication-forward profile.',
+          'Standard GOP caucus voting on taxes, healthcare, labor.'
+        ]},
+      { name: 'Rob Sand', party: 'D', status: 'challenger', role: 'Iowa State Auditor · 2019–present',
+        civic: 74, hyp: 20, trust: 73, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working-Class & Middle-Class Iowans' },
+        findings: [
+          '<strong>Only statewide elected Iowa Democrat</strong> — earned reputation for bipartisan waste-investigation work.',
+          'Prosecuted public corruption across party lines as State Auditor.',
+          'No Senate voting record to cross-check against stated positions.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Maine', meta: 'Battleground · GOP-held', battleground: true,
+    candidates: [
+      { name: 'Susan Collins', party: 'R', status: 'incumbent', role: 'U.S. Senator · 1997–present',
+        civic: 74, hyp: 47, trust: 66, grade: 'C',
+        focus: { tier: 'mixed', verdict: 'Favors Wealthier Voters — With Healthcare Exception' },
+        findings: [
+          '<strong>Kavanaugh/Roe gap</strong> remains most severe documented contradiction.',
+          'Only GOP senator to vote to convict Trump in both impeachments.',
+          '28 years of clean financial disclosures — exceptional procedural record.'
+        ], linkId: 'collins' },
+      { name: 'Janet Mills', party: 'D', status: 'challenger', role: 'Governor of Maine · 2019–present',
+        civic: 72, hyp: 28, trust: 71, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Mainers' },
+        findings: [
+          '<strong>Expanded Medicaid</strong> — matched campaign commitment.',
+          'Delivered on climate goals including net-zero targets on schedule.',
+          'Former Attorney General — long public record.'
+        ]},
+      { name: 'Graham Platner', party: 'D', status: 'challenger', role: 'Military veteran · First-time candidate',
+        civic: null, hyp: null, trust: null, grade: 'NA',
+        focus: { tier: 'na', verdict: 'Insufficient Public Record' },
+        findings: [
+          '<strong>Political newcomer — no voting record.</strong>',
+          'Military background; campaign themes around working-class issues.',
+          'Evaluation preliminary.'
+        ], lowConfidence: true },
+      { name: 'David Costello', party: 'D', status: 'challenger', role: 'Former MD Environment Deputy Secretary',
+        civic: null, hyp: null, trust: null, grade: 'NA',
+        focus: { tier: 'na', verdict: 'Insufficient Public Record' },
+        findings: [
+          'Environmental policy background.',
+          'No elected office record.',
+          'Evaluation preliminary.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Michigan', meta: 'Battleground · Open seat · Peters retiring', battleground: true,
+    candidates: [
+      { name: 'Haley Stevens', party: 'D', status: 'challenger', role: 'U.S. Rep · MI-11 (2019–present)',
+        civic: 71, hyp: 28, trust: 70, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          '<strong>Manufacturing and labor-focused voting record</strong> — matches Michigan-jobs campaign branding.',
+          'New Democrat Coalition member — moderate Dem profile.',
+          'Mixed on Israel-Gaza positioning.'
+        ]},
+      { name: 'Abdul El-Sayed', party: 'D', status: 'challenger', role: 'Former Detroit Health Dept Director · Physician',
+        civic: 70, hyp: 22, trust: 71, grade: 'B',
+        focus: { tier: 'low', verdict: 'Favors Low-Income & Working-Class Voters' },
+        findings: [
+          '<strong>Medicare-for-All advocate</strong>; physician with public health expertise.',
+          'Progressive positioning — 2018 gubernatorial bid established record.',
+          'No Senate voting record to cross-check.'
+        ], lowConfidence: true },
+      { name: 'Mike Rogers', party: 'R', status: 'challenger', role: 'Former U.S. Rep · MI-8 (2001–2015) · 2024 Senate nominee',
+        civic: 62, hyp: 48, trust: 60, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Defense Industry' },
+        findings: [
+          'Former House Intelligence Chair — defense-industry-aligned votes.',
+          '<strong>Lost 2024 Senate race</strong> to Slotkin by 0.3% — very close.',
+          'Trump alignment shifted dramatically from 2016 criticism.'
+        ]}
+    ]
+  },
+  {
+    state: 'Minnesota', meta: 'Battleground · Open seat · Smith retiring', battleground: true,
+    candidates: [
+      { name: 'Peggy Flanagan', party: 'D', status: 'challenger', role: 'Lt. Governor of Minnesota · 2019–present',
+        civic: 72, hyp: 22, trust: 72, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working-Class & Native American Communities' },
+        findings: [
+          '<strong>First Native American woman elected statewide in MN</strong>.',
+          'Delivered on campaign commitments for paid family leave, free school meals.',
+          'Consistent progressive record as LG matches campaign platform.'
+        ]},
+      { name: 'Angie Craig', party: 'D', status: 'challenger', role: 'U.S. Rep · MN-2 (2019–present)',
+        civic: 70, hyp: 28, trust: 69, grade: 'C',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Moderate Dem with labor/union backing.',
+          'Frontline district performance — won tough races.',
+          'Agriculture and healthcare focus matches MN-2 priorities.'
+        ]},
+      { name: 'Royce White', party: 'R', status: 'challenger', role: 'Former NBA player · 2024 Senate candidate',
+        civic: 42, hyp: 66, trust: 46, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters · Populist Rhetoric' },
+        findings: [
+          '<strong>Lost 2024 race to Klobuchar</strong> by 15 points.',
+          'Multiple documented controversial statements and positions — fringe populist positioning.',
+          'Campaign finance complaints filed in 2024.'
+        ]}
+    ]
+  },
+  {
+    state: 'New Hampshire', meta: 'Battleground · Open seat · Shaheen retiring', battleground: true,
+    candidates: [
+      { name: 'Chris Pappas', party: 'D', status: 'challenger', role: 'U.S. Rep · NH-1 (2019–present)',
+        civic: 72, hyp: 22, trust: 72, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Small-business owner background — delivers on fiscal moderation rhetoric.',
+          'Consistent pro-choice and LGBTQ-rights voting record.',
+          'No major documented contradictions.'
+        ]},
+      { name: 'Maggie Goodlander', party: 'D', status: 'challenger', role: 'U.S. Rep · NH-2 (2025–present)',
+        civic: 70, hyp: 20, trust: 71, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Freshman Rep — limited but consistent record.',
+          'Former DOJ antitrust official — pro-competition stance.',
+          'Short House tenure limits evaluation depth.'
+        ], lowConfidence: true },
+      { name: 'John E. Sununu', party: 'R', status: 'challenger', role: 'Former U.S. Senator · NH (2003–2009)',
+        civic: 66, hyp: 38, trust: 65, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters — Moderate Profile' },
+        findings: [
+          'Moderate GOP profile from prior Senate tenure.',
+          '<strong>Lost 2008 reelection to Shaheen</strong> — now seeking rematch seat.',
+          'Historical voting record on economic issues favored higher earners.'
+        ]},
+      { name: 'Scott Brown', party: 'R', status: 'challenger', role: 'Former U.S. Senator · MA (2010–2013) · Former NZ Ambassador',
+        civic: 58, hyp: 48, trust: 56, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          '<strong>Moved from Massachusetts to New Hampshire</strong> to run — carpetbagger criticism.',
+          'Prior MA Senate tenure showed moderate-conservative profile.',
+          'Ambassador to New Zealand under Trump I.'
+        ]}
+    ]
+  },
+  {
+    state: 'North Carolina', meta: 'Battleground · Open seat · Tillis retiring', battleground: true,
+    candidates: [
+      { name: 'Thom Tillis', party: 'R', status: 'retiring', role: 'U.S. Senator · 2015–Jan 2027 · NOT RUNNING',
+        civic: 63, hyp: 58, trust: 55, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Corporations' },
+        findings: [
+          '<strong>2019 border-emergency op-ed reversal</strong> remains defining contradiction.',
+          'Genuine bipartisan work on immigration and guns.',
+          'Retiring rather than face Trump-backed primary challenge.'
+        ], linkId: 'tillis' },
+      { name: 'Roy Cooper', party: 'D', status: 'challenger', role: 'Former Governor of North Carolina · 2017–2025',
+        civic: 76, hyp: 26, trust: 75, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class North Carolinians' },
+        findings: [
+          '<strong>Expanded Medicaid</strong> — delivered on multi-year campaign promise.',
+          'Two-term Governor, four-term Attorney General — long consistent record.',
+          'Vetoed record number of GOP legislation — matched stated policy priorities.'
+        ]},
+      { name: 'Michael Whatley', party: 'R', status: 'challenger', role: 'RNC Chair · 2024–2025 · Former NC GOP Chair',
+        civic: 52, hyp: 58, trust: 49, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters — Trump-Aligned' },
+        findings: [
+          '<strong>Echoed 2020 election-fraud claims</strong> as NC GOP Chair.',
+          'Trump-backed candidate; lobbying background.',
+          'Never held elected office — limited voting record.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Ohio', meta: 'Battleground · Special election · Husted appointed', battleground: true,
+    candidates: [
+      { name: 'Jon Husted', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2025–present (appointed after Vance → VP)',
+        civic: 62, hyp: 36, trust: 61, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Former OH Lt. Governor and Secretary of State — long state record.',
+          'Appointed 2025; Senate voting record still developing.',
+          'Cooperated with 2020 election certification — contrasts with Whatley pattern.'
+        ], lowConfidence: true },
+      { name: 'Sherrod Brown', party: 'D', status: 'challenger', role: 'Former U.S. Senator · 2007–2025',
+        civic: 80, hyp: 18, trust: 80, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working-Class Voters · Strong Labor Record' },
+        findings: [
+          '<strong>Decades of consistent pro-labor record</strong> — PRO Act, minimum wage, union protection.',
+          'Lost 2024 to Moreno by 3.5 points in Trump-won state.',
+          'Long record matches stated working-class commitments precisely.'
+        ]},
+      { name: 'Tim Ryan', party: 'D', status: 'challenger', role: 'Former U.S. Rep · OH-13 (2003–2023)',
+        civic: 68, hyp: 32, trust: 68, grade: 'C',
+        focus: { tier: 'working', verdict: 'Favors Working-Class Voters' },
+        findings: [
+          'Manufacturing-focused voting record — matched campaign branding.',
+          'Lost 2022 Senate race to Vance by 6 points.',
+          'Challenged Pelosi for House Dem leadership in 2016.'
+        ]}
+    ]
+  },
+
+  // GOP-HELD NON-BATTLEGROUND
+  {
+    state: 'Alabama', meta: 'Open seat · Tuberville running for governor',
+    candidates: [
+      { name: 'Tommy Tuberville', party: 'R', status: 'retiring', role: 'U.S. Senator · 2021–present · RUNNING FOR GOVERNOR',
+        civic: 48, hyp: 58, trust: 48, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          '<strong>Held military promotions for nearly a year</strong> over abortion policy dispute — unprecedented.',
+          'Former football coach; multiple documented factual misstatements about policy.',
+          'Now running for Alabama governor.'
+        ]},
+      { name: 'Dakarai Larriett', party: 'D', status: 'challenger', role: 'Business consultant · Political newcomer',
+        civic: null, hyp: null, trust: null, grade: 'NA',
+        focus: { tier: 'na', verdict: 'Insufficient Public Record' },
+        findings: [ 'No prior elected office.', 'Evaluation preliminary.', 'Safe R district — long-shot race.' ],
+        lowConfidence: true },
+      { name: 'Kyle Sweetser', party: 'D', status: 'challenger', role: 'Small business owner · Political newcomer',
+        civic: null, hyp: null, trust: null, grade: 'NA',
+        focus: { tier: 'na', verdict: 'Insufficient Public Record' },
+        findings: [ 'Notable as 2024 RNC speaker for Harris.', 'No prior elected office.', 'Evaluation preliminary.' ],
+        lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Arkansas', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Tom Cotton', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2015–present',
+        civic: 60, hyp: 52, trust: 57, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Defense Industry' },
+        findings: [
+          '<strong>Heavy defense-industry donors</strong> aligned with Armed Services Committee.',
+          'Consistently pro-Trump, hawkish positions — generally matches votes.',
+          'June 2020 NYT op-ed advocating military against protesters generated major controversy.'
+        ]}
+    ]
+  },
+  {
+    state: 'Florida', meta: 'Special election · Moody appointed',
+    candidates: [
+      { name: 'Ashley Moody', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2025–present (appointed after Rubio → cabinet)',
+        civic: 62, hyp: 32, trust: 62, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Former FL Attorney General — led 2020 election legal challenges.',
+          'Appointed 2025; limited Senate voting record.',
+          'Strong pro-Trump alignment.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Idaho', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Jim Risch', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2009–present',
+        civic: 66, hyp: 38, trust: 65, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Foreign Relations Committee Chair — long establishment record.',
+          'Consistent conservative voting — matches stated positions.',
+          'Idaho-specific delivery on forestry, mining, agriculture.'
+        ]}
+    ]
+  },
+  {
+    state: 'Kansas', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Roger Marshall', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2021–present',
+        civic: 56, hyp: 50, trust: 54, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Healthcare Industry' },
+        findings: [
+          '<strong>OB/GYN who voted against IVF protections</strong> and against insulin price cap.',
+          'Voted to object to 2020 electoral certification Jan 6, 2021.',
+          'Physician background vs. healthcare votes shows repeated gap.'
+        ]}
+    ]
+  },
+  {
+    state: 'Kentucky', meta: 'Open seat · McConnell retiring',
+    candidates: [
+      { name: 'Mitch McConnell', party: 'R', status: 'retiring', role: 'U.S. Senator · 1985–Jan 2027 · NOT RUNNING',
+        civic: 58, hyp: 68, trust: 48, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Corporate Interests' },
+        findings: [
+          '<strong>Merrick Garland blockade (2016) vs. Barrett rush (2020)</strong> — defining institutional contradiction.',
+          'Called Jan 6 "disgraceful" but voted to acquit Trump at impeachment.',
+          '40 years — extensive record with many documented say-do gaps.'
+        ]},
+      { name: 'Andy Barr', party: 'R', status: 'challenger', role: 'U.S. Rep · KY-6 (2013–present)',
+        civic: 58, hyp: 42, trust: 58, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Financial Industry' },
+        findings: [
+          '<strong>Financial Services Committee</strong> — bank/finance sector major donors.',
+          'Voted to object to 2020 electoral certification.',
+          'Standard GOP caucus positions on economic issues.'
+        ]},
+      { name: 'Daniel Cameron', party: 'R', status: 'challenger', role: 'Former KY Attorney General (2020–2024)',
+        civic: 60, hyp: 40, trust: 60, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          '<strong>Lost 2023 gubernatorial race to Beshear</strong>.',
+          'Breonna Taylor case handling generated significant controversy.',
+          'First Black AG in Kentucky history.'
+        ]}
+    ]
+  },
+  {
+    state: 'Louisiana', meta: 'GOP-held · Primary challenge',
+    candidates: [
+      { name: 'Bill Cassidy', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2015–present',
+        civic: 66, hyp: 40, trust: 64, grade: 'C',
+        focus: { tier: 'mixed', verdict: 'Favors Wealthier Voters — With Bipartisan Exceptions' },
+        findings: [
+          '<strong>One of 7 GOP senators to vote to convict Trump</strong> at 2021 impeachment.',
+          'Physician; genuinely participated in bipartisan healthcare work.',
+          'Being primaried by Trump-endorsed Julia Letlow.'
+        ]},
+      { name: 'Julia Letlow', party: 'R', status: 'challenger', role: 'U.S. Rep · LA-5 (2021–present) · Trump-endorsed',
+        civic: 62, hyp: 30, trust: 63, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Trump-endorsed primary challenger targeting Cassidy impeachment vote.',
+          'Appropriations-focused record; first elected 2021 after husband\'s COVID death.',
+          'Short tenure limits evaluation.'
+        ], lowConfidence: true },
+      { name: 'John Fleming', party: 'R', status: 'challenger', role: 'LA State Treasurer · Former U.S. Rep (2009–2017)',
+        civic: 56, hyp: 48, trust: 54, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Prior Congressional tenure showed very conservative profile.',
+          'Left House for 2016 Senate race (lost primary).',
+          'Long-standing Trump ally.'
+        ]}
+    ]
+  },
+  {
+    state: 'Mississippi', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Cindy Hyde-Smith', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2018–present',
+        civic: 58, hyp: 48, trust: 56, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          '<strong>2018 "public hanging" comment</strong> generated major controversy.',
+          'Consistent conservative voting — matches stated positions.',
+          'Appropriations Committee work includes MS-specific delivery.'
+        ]}
+    ]
+  },
+  {
+    state: 'Montana', meta: 'Battleground-adjacent · Open seat · Daines retiring', battleground: true,
+    candidates: [
+      { name: 'Ryan Zinke', party: 'R', status: 'challenger', role: 'U.S. Rep · MT-1 (2023–present) · Former Interior Secretary',
+        civic: 52, hyp: 62, trust: 50, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Oil/Gas Industry' },
+        findings: [
+          '<strong>Resigned as Interior Secretary under 18+ ethics investigations</strong> (2018).',
+          'Inspector General found multiple ethics violations.',
+          'Pattern of donor-aligned votes on public lands, energy.'
+        ]}
+    ]
+  },
+  {
+    state: 'Nebraska', meta: 'GOP-held · Strong independent challenger',
+    candidates: [
+      { name: 'Pete Ricketts', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2023–present (appointed)',
+        civic: 60, hyp: 42, trust: 59, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters · Wealthy Self-Funder' },
+        findings: [
+          'TD Ameritrade founder family — self-funded.',
+          'Former NE Governor — long record.',
+          'Consistent conservative positions; some Ricketts family foreign-policy-donor controversy.'
+        ]},
+      { name: 'Dan Osborn', party: 'I', status: 'challenger', role: 'Mechanic, former union leader · 2024 Senate candidate',
+        civic: 72, hyp: 22, trust: 72, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working-Class Voters' },
+        findings: [
+          '<strong>Got 47% as independent in 2024</strong> against Fischer — surprisingly strong performance.',
+          'Led 2021 Kellogg\'s strike — genuine working-class credentials.',
+          'No voting record — political newcomer.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'Oklahoma', meta: 'Open seat · Mullin running for governor',
+    candidates: [
+      { name: 'Markwayne Mullin', party: 'R', status: 'retiring', role: 'U.S. Senator · 2023–present · RUNNING FOR GOVERNOR',
+        civic: 54, hyp: 44, trust: 55, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Former House member; plumbing business background.',
+          'Standard GOP caucus votes on economic issues.',
+          'Now running for governor.'
+        ]},
+      { name: 'Kevin Hern', party: 'R', status: 'challenger', role: 'U.S. Rep · OK-1 (2018–present)',
+        civic: 58, hyp: 40, trust: 58, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          '<strong>Former McDonald\'s franchisee — wealthy self-funder</strong>.',
+          'Republican Study Committee chair — orthodoxy record.',
+          'Ways and Means Committee.'
+        ]}
+    ]
+  },
+  {
+    state: 'South Carolina', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Lindsey Graham', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2003–present',
+        civic: 54, hyp: 72, trust: 46, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          '<strong>Most documented position reversals in modern Senate</strong> — Trump, McCain legacy, judicial standards.',
+          '"Use my words against me" 2016 statement on SCOTUS confirmations vs. 2020 Barrett vote.',
+          'Consistent hawkish foreign policy is only through-line.'
+        ]}
+    ]
+  },
+  {
+    state: 'South Dakota', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Mike Rounds', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2015–present',
+        civic: 68, hyp: 32, trust: 68, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Former SD Governor — institutional record.',
+          'Voted to certify 2020 election — broke with some GOP colleagues.',
+          'Moderate establishment profile.'
+        ]}
+    ]
+  },
+  {
+    state: 'Tennessee', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Bill Hagerty', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2021–present',
+        civic: 62, hyp: 38, trust: 62, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Business Interests' },
+        findings: [
+          'Former Ambassador to Japan under Trump I.',
+          'Business/private equity background.',
+          'Standard GOP voting; limited legislative record.'
+        ]}
+    ]
+  },
+  {
+    state: 'Texas', meta: 'GOP-held · Primary challenge',
+    candidates: [
+      { name: 'John Cornyn', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2002–present',
+        civic: 61, hyp: 50, trust: 53, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Oil/Gas Industry' },
+        findings: [
+          '$2M+ oil/gas donors; 100% anti-climate vote alignment.',
+          '<strong>2022 Safer Communities Act</strong> — real bipartisan break.',
+          'Facing Paxton primary challenge.'
+        ], linkId: 'cornyn' },
+      { name: 'Ken Paxton', party: 'R', status: 'challenger', role: 'TX Attorney General · 2015–present',
+        civic: 34, hyp: 78, trust: 32, grade: 'F',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters · Ethics Record Concerns' },
+        findings: [
+          '<strong>Impeached by TX House 2023</strong>; acquitted by TX Senate.',
+          'Under SEC securities fraud investigation for years; state bar disciplinary cases.',
+          'Led 2020 Texas v. Pennsylvania election-overturn case (dismissed by SCOTUS).'
+        ]},
+      { name: 'Wesley Hunt', party: 'R', status: 'challenger', role: 'U.S. Rep · TX-38 (2023–present)',
+        civic: 60, hyp: 32, trust: 61, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'West Point graduate, Apache helicopter pilot.',
+          'Standard GOP caucus voting; short tenure.',
+          'Moderate communication style relative to hard-right colleagues.'
+        ], lowConfidence: true },
+      { name: 'Colin Allred', party: 'D', status: 'challenger', role: 'Former U.S. Rep · TX-32 (2019–2025)',
+        civic: 72, hyp: 22, trust: 72, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Former NFL player; civil rights attorney.',
+          'Lost 2024 Senate race to Cruz by 9 points.',
+          'Consistent moderate Dem voting record matched campaign positioning.'
+        ]},
+      { name: 'Jasmine Crockett', party: 'D', status: 'challenger', role: 'U.S. Rep · TX-30 (2023–present)',
+        civic: 70, hyp: 22, trust: 71, grade: 'B',
+        focus: { tier: 'low', verdict: 'Favors Low-Income & Working-Class Voters' },
+        findings: [
+          '<strong>Progressive voting record</strong> — consistent with campaign rhetoric.',
+          'Former public defender; criminal justice reform focus.',
+          'Short Senate-level record to evaluate.'
+        ], lowConfidence: true }
+    ]
+  },
+  {
+    state: 'West Virginia', meta: 'GOP-held safe',
+    candidates: [
+      { name: 'Shelley Moore Capito', party: 'R', status: 'incumbent', role: 'U.S. Senator · 2015–present',
+        civic: 68, hyp: 32, trust: 68, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Moderate GOP profile; Appropriations Committee.',
+          'Broke with party on some infrastructure, drug policy.',
+          'Coal/energy-aligned on climate votes.'
+        ]}
+    ]
+  },
+  {
+    state: 'Wyoming', meta: 'Open seat · Lummis retiring',
+    candidates: [
+      { name: 'Cynthia Lummis', party: 'R', status: 'retiring', role: 'U.S. Senator · 2021–present · NOT RUNNING',
+        civic: 60, hyp: 42, trust: 59, grade: 'C',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters' },
+        findings: [
+          'Crypto advocate — heavy industry donor base.',
+          'Voted to object to 2020 election certification Jan 6.',
+          'Retiring after single term.'
+        ]},
+      { name: 'Harriet Hageman', party: 'R', status: 'challenger', role: 'U.S. Rep · WY At-Large (2023–present)',
+        civic: 54, hyp: 48, trust: 54, grade: 'D',
+        focus: { tier: 'wealthy', verdict: 'Favors Wealthier Voters & Oil/Gas Industry' },
+        findings: [
+          '<strong>Primaried Liz Cheney with Trump backing</strong> (2022).',
+          'Natural resources attorney — industry-aligned record.',
+          'Voted to object to 2020 electoral certification when taking office.'
+        ]}
+    ]
+  },
+
+  // DEM-HELD NON-BATTLEGROUND
+  {
+    state: 'Colorado', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'John Hickenlooper', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2021–present',
+        civic: 72, hyp: 28, trust: 71, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Former CO Governor — long institutional record.',
+          'Moderate Dem profile; business-friendly but pro-labor.',
+          'Consistent delivery on campaign commitments.'
+        ]}
+    ]
+  },
+  {
+    state: 'Delaware', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'Chris Coons', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2010–present',
+        civic: 72, hyp: 32, trust: 71, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Close Biden ally; Foreign Relations senior member.',
+          '<strong>One of 7 Dems to vote against blocking Israel arms sales</strong> (Apr 2026).',
+          'Bipartisan work on climate, Africa policy.'
+        ]}
+    ]
+  },
+  {
+    state: 'Illinois', meta: 'Dem-held safe · Durbin retiring',
+    candidates: [
+      { name: 'Dick Durbin', party: 'D', status: 'retiring', role: 'U.S. Senator · 1997–Jan 2027 · NOT RUNNING',
+        civic: 76, hyp: 28, trust: 76, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          '<strong>Senate Majority Whip</strong> — 44 years in Congress.',
+          'Judiciary Committee chair; consistent pro-immigrant, pro-labor.',
+          'Smoking-ban original architect.'
+        ]},
+      { name: 'Juliana Stratton', party: 'D', status: 'challenger', role: 'IL Lt. Governor · 2019–present · Won primary',
+        civic: 72, hyp: 22, trust: 72, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'First Black woman elected LG in Illinois.',
+          'Won crowded primary including Reps. Krishnamoorthi, Kelly.',
+          'Civil rights attorney background.'
+        ]}
+    ]
+  },
+  {
+    state: 'Massachusetts', meta: 'Dem-held safe · Primary challenge',
+    candidates: [
+      { name: 'Ed Markey', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2013–present',
+        civic: 82, hyp: 15, trust: 82, grade: 'B',
+        focus: { tier: 'low', verdict: 'Favors Low-Income & Working-Class Voters' },
+        findings: [
+          '<strong>47 years in Congress — remarkable consistency</strong>.',
+          'Co-authored Green New Deal; strong labor and climate record.',
+          'Facing Moulton primary challenge over generational turnover.'
+        ], linkId: 'markey' },
+      { name: 'Seth Moulton', party: 'D', status: 'challenger', role: 'U.S. Rep · MA-6 (2015–present)',
+        civic: 66, hyp: 36, trust: 65, grade: 'C',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Marine combat veteran; moderate Dem profile.',
+          '2019 presidential run ended early.',
+          'Made controversial trans-athlete statements post-2024 election.'
+        ]}
+    ]
+  },
+  {
+    state: 'New Jersey', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'Cory Booker', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2013–present',
+        civic: 72, hyp: 30, trust: 71, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Former Newark mayor; criminal justice reform lead.',
+          '25-hour filibuster speech (Apr 2025) — broke Thurmond record.',
+          'Some corporate donor criticism from progressive left.'
+        ]}
+    ]
+  },
+  {
+    state: 'New Mexico', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'Ben Ray Luján', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2021–present',
+        civic: 72, hyp: 24, trust: 72, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Former House Assistant Speaker — institutional record.',
+          '2022 stroke recovery — returned to work effectively.',
+          'Hispanic Caucus leadership; consistent progressive record.'
+        ]}
+    ]
+  },
+  {
+    state: 'Oregon', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'Jeff Merkley', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2009–present',
+        civic: 78, hyp: 18, trust: 78, grade: 'B',
+        focus: { tier: 'low', verdict: 'Favors Low-Income & Working-Class Voters' },
+        findings: [
+          '<strong>Only Dem senator to endorse Sanders in 2016 primary</strong> — values-consistent.',
+          'Strong progressive record matches stated positions.',
+          'Filibuster reform advocate for years.'
+        ]}
+    ]
+  },
+  {
+    state: 'Rhode Island', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'Jack Reed', party: 'D', status: 'incumbent', role: 'U.S. Senator · 1997–present',
+        civic: 76, hyp: 22, trust: 76, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          '<strong>Armed Services Committee Chair</strong> — long institutional record.',
+          'West Point graduate, Army Ranger.',
+          'Consistent moderate-progressive voting.'
+        ]}
+    ]
+  },
+  {
+    state: 'Virginia', meta: 'Dem-held safe',
+    candidates: [
+      { name: 'Mark Warner', party: 'D', status: 'incumbent', role: 'U.S. Senator · 2009–present',
+        civic: 74, hyp: 28, trust: 73, grade: 'B',
+        focus: { tier: 'working', verdict: 'Favors Working & Middle-Class Voters' },
+        findings: [
+          'Intelligence Committee vice-chair — bipartisan reputation.',
+          'Former Governor and tech entrepreneur.',
+          'Some tension between tech-industry donors and privacy legislation.'
+        ]}
+    ]
+  }
+];
+
+let curFilter = 'all';
+let curSort = 'state';
+
+function gradeClass(g) {
+  if (!g || g === 'NA') return 'trust-na';
+  return 'trust-' + g.toLowerCase();
+}
+
+function partyClass(p) { return 'party-' + p.toLowerCase(); }
+
+function renderCard(c) {
+  const focusClass = c.focus && c.focus.tier ? 'focus-' + c.focus.tier : 'focus-na';
+  const focusIcon = { low: '⬇', working: '✦', mixed: '≈', wealthy: '⬆', na: '?' }[c.focus.tier] || '?';
+
+  const trustDisplay = c.trust !== null
+    ? `<div class="ts-num">${c.trust}</div><div class="ts-grade">${c.grade}</div>`
+    : `<div class="ts-num" style="font-size:1rem;">N/A</div><div class="ts-grade">—</div>`;
+
+  const metricsHTML = c.trust !== null ? `
+    <div class="cand-metrics">
+      <div class="metric"><div class="metric-label">Accountability</div><div class="metric-val">${c.civic}</div></div>
+      <div class="metric"><div class="metric-label">Hypocrisy</div><div class="metric-val">${c.hyp}</div></div>
+    </div>
+  ` : '';
+
+  const hasProfile = c.linkId ? 'has-full-profile' : '';
+  const linkAttr = c.linkId ? `onclick="window.open('politicians.html#${c.linkId}', '_blank')"` : '';
+
+  const tagHTML = c.status === 'incumbent'
+    ? '<span class="cand-tag tag-incumbent">Incumbent</span>'
+    : c.status === 'retiring'
+    ? '<span class="cand-tag tag-challenger">Retiring</span>'
+    : '<span class="cand-tag tag-challenger">Challenger</span>';
+
+  return `
+    <div class="cand-card ${partyClass(c.party)} ${hasProfile}" ${linkAttr}
+         data-party="${c.party.toLowerCase()}"
+         data-status="${c.status}"
+         data-trust="${c.trust || 0}"
+         data-search="${(c.name + ' ' + c.role).toLowerCase()}">
+      <div class="cand-top">
+        <div>
+          <div class="cand-name">${c.name}</div>
+          <div class="cand-role">${c.role}</div>
+          ${tagHTML}
+        </div>
+        <div class="trust-stamp ${gradeClass(c.grade)}">
+          <div class="ts-label">Trust</div>
+          ${trustDisplay}
+        </div>
+      </div>
+      ${metricsHTML}
+      <div class="focus-tag ${focusClass}">
+        <span class="focus-icon">${focusIcon}</span>
+        <span>${c.focus.verdict}</span>
+      </div>
+      <ul class="findings">
+        ${c.findings.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      ${c.lowConfidence ? '<div class="low-conf">Lower Confidence · Limited Record</div>' : ''}
+    </div>
+  `;
+}
+
+function renderRaceGroup(race) {
+  return `
+    <div class="race-group" data-battleground="${race.battleground ? 'true' : 'false'}">
+      <div class="race-group-header">
+        <div class="race-group-state">${race.state}</div>
+        <div class="race-group-meta">· ${race.meta}</div>
+      </div>
+      <div class="candidate-grid">
+        ${race.candidates.map(renderCard).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  let list = [...RACES];
+
+  if (curSort === 'state') {
+    list.sort((a, b) => a.state.localeCompare(b.state));
+    list.sort((a, b) => (b.battleground ? 1 : 0) - (a.battleground ? 1 : 0));
+  } else if (curSort === 'trust-high') {
+    list.sort((a, b) => {
+      const maxA = Math.max(...a.candidates.map(c => c.trust || 0));
+      const maxB = Math.max(...b.candidates.map(c => c.trust || 0));
+      return maxB - maxA;
+    });
+  } else if (curSort === 'trust-low') {
+    list.sort((a, b) => {
+      const minsA = a.candidates.filter(c => c.trust).map(c => c.trust);
+      const minsB = b.candidates.filter(c => c.trust).map(c => c.trust);
+      const minA = minsA.length ? Math.min(...minsA) : 100;
+      const minB = minsB.length ? Math.min(...minsB) : 100;
+      return minA - minB;
+    });
+  }
+
+  document.getElementById('raceList').innerHTML = list.map(renderRaceGroup).join('');
+  applyFilters();
+}
+
+function filter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.fchip[data-f]').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function sort(s, btn) {
+  curSort = s;
+  document.querySelectorAll('.fchip[data-s]').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchBox').value.toLowerCase().trim();
+
+  document.querySelectorAll('.cand-card').forEach(card => {
+    const p = card.dataset.party;
+    const st = card.dataset.status;
+    const sr = card.dataset.search;
+
+    let show = true;
+    if (curFilter === 'incumbent' && st !== 'incumbent' && st !== 'retiring') show = false;
+    if (curFilter === 'challenger' && st !== 'challenger') show = false;
+    if (curFilter === 'd' && p !== 'd') show = false;
+    if (curFilter === 'r' && p !== 'r' && p !== 'i') show = false;
+    if (q && !sr.includes(q)) show = false;
+
+    card.style.display = show ? '' : 'none';
+  });
+
+  document.querySelectorAll('.race-group').forEach(grp => {
+    const anyVisible = [...grp.querySelectorAll('.cand-card')].some(c => c.style.display !== 'none');
+    const isBattleground = grp.dataset.battleground === 'true';
+
+    let show = anyVisible;
+    if (curFilter === 'battleground' && !isBattleground) show = false;
+
+    grp.style.display = show ? '' : 'none';
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
